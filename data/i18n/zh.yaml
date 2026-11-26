@@ -610,6 +610,8 @@ datasets:
     note: "**Projection + image.** 131 个黏土样本，每个插入 0–8 颗石子，各 1800 个投影覆盖 360°，另有平场与暗场图像；处理后的真值版本在 Zenodo 5681008。数据分五个 Zenodo 存档发布（此链接为第 1 部分）。专为有监督异物检测而构建。"
   "Deep-sea bamboo corals (µCT)":
     note: "**Image only.** 两种深海竹珊瑚（Acanella arbuscula 5 个标本；Keratoisis sp. 4 个标本）的重建 8 位 TIFF 栈，体素 15/50 µm；没有原始投影（只能向作者索取）。共 103.51 GB。文档见 Williams et al., Sci Data 2024。"
+  "PhysX-ResUNet":
+    note: "**Image only.** 面向同轴金属–陶瓷钎焊组件多材料分割的工业 micro-CT 基准（OFHC 铜芯、氧化铝陶瓷套、Cusil-ABA 钎焊缝、钛包覆层）。两组 Nikon Metrology 锥束扫描（220 kVp，采集 4476 投影；215 kVp，采集 3042 投影，减少 32%），重建体 131 µm 体素，配 CAD 曲面网格（.stl）、专家 5 类标注，以及 PhysX-ResUNet 的 PyTorch 代码与预训练权重（1960 万参数）；只提供重建体，没有原始投影；下载数据文件需 IEEE DataPort 登录/订阅。"
 
 # ------------------------------------------------------- 基准与挑战赛
   "FleX-ray Walnut CBCT Collection (CWI)":

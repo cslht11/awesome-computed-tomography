@@ -265,6 +265,15 @@
   year: 2025
   note: "CT scans across 9 anatomies and 15 lesion types, built to test generalisation to unseen anatomy rather than a single organ. Released under CC BY-NC 4.0; accepted to ACM MM 2025."
 
+- name: PhysX-ResUNet
+  url: https://doi.org/10.21227/ky61-9813
+  homepage: https://ieee-dataport.org/documents/physx-resunet-multi-material-industrial-micro-ct-benchmark-cad-meshes-and-deep-learning
+  modality: cone-beam micro-CT
+  tasks: [segmentation]
+  license: CC BY 4.0
+  year: 2026
+  note: "**Image only.** Industrial micro-CT benchmark for multi-material segmentation of a coaxial metal–ceramic brazed assembly (OFHC copper core, alumina ceramic sleeve, Cusil-ABA braze seam, titanium cladding). Two Nikon Metrology cone-beam scans (220 kVp, 4,476 projections acquired; 215 kVp, 3,042 projections acquired, 32% fewer) with reconstructed volumes at 131 µm voxels, CAD surface meshes (.stl), expert 5-class annotations, and PyTorch code plus pre-trained weights for PhysX-ResUNet (19.6M parameters); reconstructed volumes only, no raw projections. Dataset files require an IEEE DataPort login/subscription to download."
+
 
 # ---- recovered from the review bibliography (landing pages checked before writing)
 - name: TomoBank

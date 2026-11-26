@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 715 papers | 62 toolkits | 83 datasets | 22 benchmarks | Updated 2026-11-21 |
+| 715 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-11-26 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -42,7 +42,7 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 
 ## Datasets
 
-[Browse all 83 entries on the website](https://computedtomography.org/?tab=datasets)
+[Browse all 84 entries on the website](https://computedtomography.org/?tab=datasets)
 
 ## Benchmarks
 
