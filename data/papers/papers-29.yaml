@@ -1,0 +1,9 @@
+# Batch: 2026-11-28 user-proposed MST laminography paper (user-proposed 2026-11-28, 1 paper).
+- id: "psf-compensated-cl"
+  abbr: "CL-PSF"
+  title: "PSF-compensated analytical reconstruction for improved image quality in cone-beam computed laminography"
+  year: 2026
+  venue: "Meas. Sci. Technol."
+  topics: [classical, other]
+  paper: "https://doi.org/10.1088/1361-6501/aeba09"
+  note: "Analytical CL reconstruction: derives a frequency-domain pseudoinverse filter from the point spread function of the cone-beam laminography geometry instead of borrowing CT's ramp filter; the approximation collapses to a scaled ramp filter, giving the first theoretical justification for the ramp filter in CL and showing when it fails. Projection weighting plus a complementary 2D spectral filter correct residual errors; three strategies suppress inter-slice aliasing. Validated on high-aspect-ratio electronic components (IGBT, PCB)."
