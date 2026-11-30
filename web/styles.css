@@ -542,6 +542,12 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
 .prose li::marker { color: var(--fg-faint); }
 .prose code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .88em; background: var(--surface); border-radius: 5px; padding: 1px 5px; }
 .prose a { color: var(--accent); }
+/* Links inside text blocks get an underline, not colour alone: axe-core
+   flags colour-only links in prose as link-in-text-block (serious, 85 nodes
+   across 12 pages in the 2026-11-30 audit). Table and card links are not
+   text-block links, so they keep the plain style. */
+.prose p a, .prose li a { text-decoration: underline; text-underline-offset: 3px; }
+.section-page p a { text-decoration: underline; text-underline-offset: 3px; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 8px 0 8px; }
 .card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--fg); transition: border-color .15s, box-shadow .15s; }

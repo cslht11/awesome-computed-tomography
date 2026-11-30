@@ -584,7 +584,7 @@
   paper: "https://doi.org/10.1109/access.2026.3652627"
 
 - id: "zero-shot-low-dose-ct-denoising-via-sinogram-flicking"
-  title: "Zero-Shot Low-dose CT Denoising via Sinogram Flicking"
+  title: "Physics-Aware Zero-Shot Learning for Low-Dose CT from a Single Sinogram"
   year: 2025
   topics: [low-dose, self-supervised]
   paper: "https://arxiv.org/abs/2504.07927"

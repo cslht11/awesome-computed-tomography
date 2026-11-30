@@ -1566,12 +1566,15 @@ def head_extra_static(cfg, base, langs, entry, name, title, desc, site_title):
     pages search engines see without them.
     """
     default = i18n.default_language(langs)
-    url = i18n.url_for(base, entry) + name + "/"
+    # name="" is the custom 404 page: it has no per-language URL, so its
+    # alternates are the two homepages (no trailing path to append).
+    url = i18n.url_for(base, entry) + (name + "/" if name else "")
     bits = ['<link rel="alternate" hreflang="%s" href="%s">'
-            % (esc(e["hreflang"]), esc(i18n.url_for(base, e) + name + "/"))
+            % (esc(e["hreflang"]),
+               esc(i18n.url_for(base, e) + (name + "/" if name else "")))
             for e in langs]
     bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
-                % esc(i18n.url_for(base, default) + name + "/"))
+                % esc(i18n.url_for(base, default) + (name + "/" if name else "")))
     bits += ['<meta property="og:type" content="website">',
              '<meta property="og:url" content="%s">' % esc(url),
              '<meta property="og:title" content="%s — %s">' % (esc(title), esc(site_title)),
@@ -1854,6 +1857,10 @@ def main():
             sys.exit(1)
         lineages = lineages_doc.get("lineages") or []
 
+    # The custom 404 page (built after the loop) reuses the English
+    # substitutions; keep them here so the loop below can capture them.
+    subs_en = None
+
     for entry in langs:
         code = entry["code"]
         ov = i18n.load(code)
@@ -1933,6 +1940,8 @@ def main():
             "{{UPDATED}}": esc(str(meta["last_updated"])),
         }
         subs.update(ui_subs(ov, shared))
+        if code == i18n.SOURCE:
+            subs_en = subs
 
         page = index_tpl.replace("{{HERO}}", hero_tpl).replace("{{ROOT}}", "./")
         for k, v in subs.items():
@@ -2317,6 +2326,43 @@ def main():
     if cfg.get("indexnow_key"):
         write(os.path.join(out, "%s.txt" % cfg["indexnow_key"]),
               cfg["indexnow_key"] + "\n")
+    # Custom 404 page. GitHub Pages serves /404.html for every unknown path,
+    # so one bilingual page at the site root covers both languages (there is
+    # no /zh/404.html: Pages never serves it). It is deliberately NOT in
+    # sitemap.xml — a 404 is not a page to index. Built with the English
+    # substitutions (subs_en); the body itself carries both languages.
+    assert subs_en is not None, "English substitutions missing; cannot build 404.html"
+    body_404 = (
+        '<h1>404 — Page not found</h1>'
+        '<p class="lede">This page does not exist, or it moved. '
+        'The directory is still here:</p>'
+        '<ul>'
+        '<li><a href="./">Awesome Computed Tomography — home</a></li>'
+        '<li><a href="topics/">Browse papers by topic</a></li>'
+        '<li><a href="' + esc(cfg["repo_url"]) + '">The repository on GitHub</a></li>'
+        '</ul>'
+        '<h2>页面不存在</h2>'
+        '<p>这个页面不存在，或者已经移动。目录还在：</p>'
+        '<ul>'
+        '<li><a href="./">Awesome Computed Tomography — 首页</a></li>'
+        '<li><a href="zh/">中文首页</a></li>'
+        '<li><a href="zh/topics/">按主题浏览</a></li>'
+        '</ul>'
+    )
+    html_404 = fill_page(tpl, body_404, "Page not found",
+                         "The page you asked for does not exist.",
+                         base, "", subs_en, "en/404", "")
+    # Like every standalone page, the 404 carries the favicon + share image
+    # and hreflang + og tags (the brand self-check requires them on every
+    # HTML file). It has no per-language URL, so head_extra_static gets
+    # name="" and its alternates are the two homepages.
+    html_404 = add_to_head(html_404, base, brand_assets.head_brand(base))
+    entry_en = next(e for e in langs if e["code"] == i18n.SOURCE)
+    html_404 = add_to_head(html_404, base, head_extra_static(
+        cfg, base, langs, entry_en, "", "Page not found",
+        "The page you asked for does not exist.",
+        top_for(i18n.load(i18n.SOURCE), i18n.SOURCE, "title", cfg["title"])))
+    write(os.path.join(out, "404.html"), html_404)
     # <lastmod> is the content date (data/meta.yaml last_updated), not the
     # build date: a rebuild that changes no data must not tell search engines
     # that every page changed today.

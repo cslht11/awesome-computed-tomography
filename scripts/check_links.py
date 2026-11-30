@@ -5,7 +5,9 @@
   with the entry title (catches wrong-ID / right-ID-wrong-paper mistakes).
 - All other URLs get an HTTP request with a browser user-agent.
   403 / 405 / 429 are reported as BLOCKED (reachable, but refuses bots) rather
-  than DEAD, because publisher sites routinely do this.
+  than DEAD, because publisher sites routinely do this. Hosts verified by
+  hand to do this are listed under KNOWN BOT-BLOCKING instead (see
+  KNOWN_BOT_403 below), so the weekly report stops asking for a re-check.
 
 Usage:  python scripts/check_links.py [--strict]
 
@@ -69,6 +71,30 @@ KNOWN_BOT_BLOCKING = {
     # Unreachable from outside its region since 2026-10-11 (see the note in
     # data/datasets.yaml); the entry also links a Kaggle mirror.
     "mosmed.ai": "unreachable from outside its region; entry has a mirror",
+}
+
+# URL prefixes that answer 403 to automated clients while serving browsers,
+# verified by hand on 2026-11-30 with the same browser user-agent this
+# script sends. A 403/405/429 from one of them is listed under KNOWN
+# BOT-BLOCKING, not BLOCKED (spot-check by hand), so the weekly report
+# stops asking a human to re-verify them every week. Any other status
+# (404, 500, ...) still counts. Add a prefix only with the evidence
+# beside it.
+KNOWN_BOT_403 = {
+    # All four sampled DOIs redirect to epubs.siam.org and return 403
+    # there; the DOIs themselves resolve (302 from doi.org).
+    "https://doi.org/10.1137/": "SIAM (epubs.siam.org) 403s automated clients",
+    # 403 with this script's browser UA, 200 with a default curl UA:
+    # the block is UA-based, not a dead link.
+    "https://gvirtualxray.sourceforge.io/": "SourceForge 403s browser-UA requests",
+    # 403 with this script's browser UA; the lab site is live.
+    "https://istar.jhu.edu/": "JHU I-STAR 403s automated clients",
+    # 403 with this script's browser UA; the profile page is live.
+    "https://medschool.umich.edu/profile/1686/jeffrey-fessler":
+        "Michigan Medicine 403s automated clients",
+    # 403 with this script's browser UA; the center page is live.
+    "https://www.mayo.edu/research/centers-programs/ct-clinical-innovation-center/overview":
+        "Mayo Clinic 403s automated clients",
 }
 
 # arXiv's API guidelines ask for at least 3 seconds between requests. Going
@@ -144,7 +170,7 @@ def main():
     out = []
     out.append("checking %d URLs ..." % len(rows))
     print(out[-1] + "\n")
-    bad, blocked, ok, warn = [], [], 0, []
+    bad, blocked, known, ok, warn = [], [], [], 0, []
     for fn, i, title, k, url in rows:
         m = re.match(r"https?://arxiv\.org/abs/(.+)$", url)
         if m:
@@ -177,7 +203,12 @@ def main():
             # the DOI itself is valid (verified separately against Crossref).
             ok += 1
         elif st in (403, 405, 429):
-            blocked.append((fn, i, title, url, st))
+            note = next((v for k, v in KNOWN_BOT_403.items()
+                         if url.startswith(k)), None)
+            if note:
+                known.append((fn, i, title, url, "%s (%s)" % (st, note)))
+            else:
+                blocked.append((fn, i, title, url, st))
         elif str(st).startswith("ERR") and urllib.parse.urlsplit(url).hostname in KNOWN_BOT_BLOCKING:
             blocked.append((fn, i, title, url, "%s (%s)" % (
                 st, KNOWN_BOT_BLOCKING[urllib.parse.urlsplit(url).hostname])))
@@ -197,6 +228,10 @@ def main():
     if blocked:
         out.append("\n--- BLOCKED (spot-check by hand) ---")
         for fn, i, title, url, st in blocked:
+            out.append("  %-16s %-5s %s" % (fn, st, url))
+    if known:
+        out.append("\n--- KNOWN BOT-BLOCKING (verified by hand, no action) ---")
+        for fn, i, title, url, st in known:
             out.append("  %-16s %-5s %s" % (fn, st, url))
     if warn:
         out.append("\n--- WARN ---")

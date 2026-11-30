@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 716 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-11-28 |
+| 716 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-11-30 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
