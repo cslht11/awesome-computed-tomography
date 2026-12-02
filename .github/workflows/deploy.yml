@@ -17,10 +17,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege: only the deploy job can write Pages or mint an OIDC
+# token. The build job (pip install, project scripts, node) runs with
+# read-only contents and no Pages/OIDC rights at all.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -29,18 +30,22 @@ concurrency:
 jobs:
   build:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changed.outputs.urls }}
+      host: ${{ steps.changed.outputs.host }}
+      key: ${{ steps.changed.outputs.key }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
 
@@ -55,21 +60,28 @@ jobs:
       - name: Build site
         run: python scripts/build_site.py
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
 
       # P0-2: the deploy must not ship what validation rejects. These are
-      # the same suites validate.yml runs; running them here makes a red
-      # test block the publish instead of merely mailing a failure after
-      # the fact. (build_site.py already fails both workflows on a JS
-      # syntax error via its built-in node --check.)
+      # the same suites validate.yml runs — test_search, test_seo and
+      # test_site_dom (jsdom) — and running them here makes a red test
+      # block the publish instead of merely mailing a failure after the
+      # fact. (build_site.py already fails both workflows on a JS syntax
+      # error via its built-in node --check.)
       - name: Test the search core
         run: node tests/test_search.js
 
       # Structured data and the changelog page, read from the same build.
       - name: Test structured data and the changelog page
         run: node tests/test_seo.js
+
+      # The rendered pages, driven in jsdom — same step as validate.yml.
+      - name: Test the rendered pages (jsdom)
+        run: |
+          npm install --prefix /tmp/ct-dom-test jsdom@31.0.1
+          NODE_PATH=/tmp/ct-dom-test/node_modules node tests/test_site_dom.js
 
       # build_site.py asserts canonical/og:url match the configured origin and
       # that no github.io URL leaks in when a custom domain is set; reaching
@@ -79,18 +91,25 @@ jobs:
 
       # Hash every sitemap page, ship the hashes as site/page-hashes.json,
       # and compare with the live copy: IndexNow gets only what changed.
+      # Host and key come from site.config.yml, not from a second copy
+      # here — the IndexNow job below reads them from these outputs.
       - name: List the URLs this deploy changes
         id: changed
         run: |
           URLS=$(python scripts/changed_urls.py site "$(python -c 'import yaml;print(yaml.safe_load(open("site.config.yml"))["url"])')")
           echo "urls=$URLS" >> "$GITHUB_OUTPUT"
+          echo "host=$(python -c 'import yaml,urllib.parse;print(urllib.parse.urlsplit(yaml.safe_load(open("site.config.yml"))["url"]).hostname)')" >> "$GITHUB_OUTPUT"
+          echo "key=$(python -c 'import yaml;print(yaml.safe_load(open("site.config.yml"))["indexnow_key"])')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: site
 
   deploy:
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -98,7 +117,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   # Tell IndexNow engines (Bing, Yandex, ...) which URLs changed. Best effort:
   # a failed ping never fails the deploy. Google does not use IndexNow; it
@@ -114,12 +133,13 @@ jobs:
       - name: Ping IndexNow with the changed URLs
         env:
           URLS: ${{ needs.build.outputs.changed }}
+          HOST: ${{ needs.build.outputs.host }}
+          KEY: ${{ needs.build.outputs.key }}
         run: |
           set -e
-          HOST=computedtomography.org
-          KEY=4bf21e09101203f8d88708830000689d
           sleep 30
           echo "URLs: $URLS"
-          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+          curl -sS --fail-with-body -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":$URLS}"
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":$URLS}" \
+            || echo "::warning::IndexNow ping failed — the sitemap still lists the changed URLs"

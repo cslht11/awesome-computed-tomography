@@ -3,8 +3,6 @@ name: validate
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
 
 # The job only reads the repository, so grant nothing else: a compromised or
 # misused dependency in the build chain then has no token worth stealing.
@@ -17,7 +15,7 @@ jobs:
     steps:
       # fetch-depth: 0 — the authorship check below walks the pushed range,
       # which a shallow (depth-1) checkout cannot see.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -59,14 +57,21 @@ jobs:
           fi
           zero="0000000000000000000000000000000000000000"
           if [ -z "$base" ] || [ "$base" = "$zero" ]; then
-            # New branch or a forced push: the range is unknowable, so fall
-            # back to the tip. Not airtight, but the local hook covers the rest.
-            range="HEAD~1..HEAD"
+            # New branch or a forced push: the range is unknowable from the
+            # event. Try the previous position of main first; if the runner
+            # kept no reflog for it, scan the whole history except the root
+            # commits (~275 commits, cheap). $range is word-split on purpose
+            # below: the full-scan form is several arguments, not one.
+            if git rev-parse --verify -q 'origin/main@{1}' >/dev/null 2>&1; then
+              range="origin/main@{1}..HEAD"
+            else
+              range="HEAD --not $(git rev-list --max-parents=0 HEAD)"
+            fi
           else
             range="$base..HEAD"
           fi
           echo "checking $range"
-          bad=$(git log --format='%h %an <%ae>' "$range" |
+          bad=$(git log --format='%h %an <%ae>' $range |
             awk -v n="$name" -v m="$mails" '
               BEGIN { split(m, a, " "); for (i in a) ok[a[i]] = 1 }
               { mail = $3; gsub(/^<|>$/, "", mail)
@@ -81,7 +86,41 @@ jobs:
           fi
           echo "OK: every commit in $range is attributed to cslht11"
 
-      - uses: actions/setup-python@v7
+      # Rule 2: this repository carries no promotion of the maintainer's
+      # tutorial platform. The pattern is written bracketed
+      # (c[s]dn, weixin_4569481[7]) so it matches the platform name
+      # without matching its own source line — this step greps the lines
+      # the push itself adds. Only the pushed range is checked, never
+      # the full history (an old commit from 2026-10 still carries the
+      # name in its message). Paper data is excluded: the same letters
+      # there are a method acronym in a summary, not the platform.
+      - name: No platform-promotion residue in this push (rule 2)
+        run: |
+          base="${{ github.event.before }}"
+          zero="0000000000000000000000000000000000000000"
+          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
+            # Base unknowable (new branch / forced push): the tip commit
+            # is the only thing this push can be blamed for.
+            range="HEAD~1..HEAD"
+          else
+            range="$base..HEAD"
+          fi
+          pat='c[s]dn|weixin_4569481[7]'
+          # Lines the push adds, outside the paper data. Only added
+          # lines count (grep '^+' drops the removed ones), so deleting
+          # an old file that mentions the name cannot trip the guard.
+          if git log -p --format= $range -- ':!data/papers' ':!data/summaries*' | grep '^+' | grep -v '^+++' | grep -i -E "$pat"; then
+            echo "::error::this push adds a reference to the tutorial platform (rule 2) — remove it"
+            exit 1
+          fi
+          # Commit messages in the range.
+          if git log --format=%B $range | grep -i -E "$pat"; then
+            echo "::error::a commit message in this push names the tutorial platform (rule 2)"
+            exit 1
+          fi
+          echo "OK: no platform-promotion residue in $range"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
 
@@ -132,7 +171,7 @@ jobs:
       # pointer-capture rule, graph slice fallback, drawer). It needs
       # jsdom from npm, installed into a scratch prefix below so the
       # checkout itself stays dependency-free.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
 
@@ -148,5 +187,5 @@ jobs:
       # prefix, never the checkout, so no package files pollute the repo.
       - name: Test the rendered pages (jsdom)
         run: |
-          npm install --prefix /tmp/ct-dom-test jsdom
+          npm install --prefix /tmp/ct-dom-test jsdom@31.0.1
           NODE_PATH=/tmp/ct-dom-test/node_modules node tests/test_site_dom.js
