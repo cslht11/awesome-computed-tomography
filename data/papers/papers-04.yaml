@@ -238,7 +238,7 @@
   title: "Effects of sparse sampling schemes on image quality in low-dose CT"
   year: 2013
   venue: "Med Phys"
-  topics: [sparse-view]
+  topics: [sparse-view, low-dose]
   paper: "https://doi.org/10.1118/1.4825096"
 
 - id: "l0-grad"
@@ -461,7 +461,7 @@
 - id: "isia"
   title: "An improved statistical iterative algorithm for sparse-view and limited-angle CT image reconstruction"
   year: 2017
-  venue: "Sci. Rep."
+  venue: "Sci Rep"
   topics: [sparse-view, limited-angle, classical]
   paper: "https://doi.org/10.1038/s41598-017-11222-z"
 
@@ -525,8 +525,9 @@
   abbr: "Noise2Match"
   title: "Noise2Match: Self-Supervised Low-Dose CT Denoising via Adaptive Inter-Slice Matching"
   year: 2026
+  venue: "TMI"
   topics: [low-dose, self-supervised, cbct]
-  paper: "https://arxiv.org/abs/2610.18379"
+  paper: "https://doi.org/10.1109/TMI.2026.3744092"
 
 - id: "radon-transforms-aleksandrov-fenchel"
   title: "Radon Transforms of Projection Functions and Aleksandrov-Fenchel Inequalities"
@@ -555,7 +556,7 @@
 
 - id: "smgan"
   abbr: "SMGAN"
-  title: "Structure-sensitive Multi-scale Deep Neural Network for Low-Dose CT Denoising"
+  title: "Structurally-Sensitive Multi-Scale Deep Neural Network for Low-Dose CT Denoising"
   year: 2018
   venue: "IEEE Access"
   topics: [low-dose]
@@ -573,7 +574,7 @@
   abbr: "TomoGAN"
   title: "TomoGAN: Low-Dose Synchrotron X-Ray Tomography with Generative Adversarial Networks"
   year: 2020
-  venue: "J Opt Soc Am A"
+  venue: "JOSA A"
   topics: [low-dose]
   paper: "https://doi.org/10.1364/JOSAA.375595"
   code: "https://github.com/lzhengchun/TomoGAN"
@@ -639,7 +640,7 @@
   title: "Self-Supervised Coordinate Projection Network for Sparse-View Computed Tomography"
   year: 2023
   venue: "TCI"
-  topics: [sparse-view]
+  topics: [sparse-view, self-supervised]
   paper: "https://doi.org/10.1109/TCI.2023.3281196"
   code: "https://github.com/iwuqing/SCOPE"
 
@@ -657,7 +658,7 @@
   title: "Dynamic cone-beam CT reconstruction using spatial and temporal implicit neural representation learning (STINR)"
   year: 2023
   venue: "PMB"
-  topics: [dynamic, cbct]
+  topics: [dynamic, cbct, inr]
   paper: "https://doi.org/10.1088/1361-6560/acb30d"
 
 - id: "dif-net"
@@ -717,7 +718,7 @@
   paper: "https://arxiv.org/abs/2211.10388"
 
 - id: "human-guided-shade-artifact-suppression-cbct-mdct"
-  title: "Human-Guided Shade Artifact Suppression in CBCT-to-MDCT Translation via Schrödinger Bridge with Conditional Diffusion"
+  title: "Human-Guided Shading Artifact Suppression in CBCT-to-MDCT Translation via Schrödinger Bridge with Conditional Diffusion"
   year: 2026
   venue: "TRPMS"
   topics: [cbct, diffusion]
@@ -729,7 +730,7 @@
   year: 1970
   venue: "J. Theor. Biol."
   topics: [classical]
-  paper: "https://doi.org/10.1016/0022-5193%2870%2990109-8"
+  paper: "https://doi.org/10.1016/0022-5193(70)90109-8"
   note: "The founding paper of iterative reconstruction."
 
 - id: "sirt-1972"
@@ -738,7 +739,7 @@
   year: 1972
   venue: "J. Theor. Biol."
   topics: [classical]
-  paper: "https://doi.org/10.1016/0022-5193%2872%2990180-4"
+  paper: "https://doi.org/10.1016/0022-5193(72)90180-4"
 
 - id: "cormack-1963"
   title: "Representation of a Function by Its Line Integrals, with Some Radiological Applications"
@@ -819,7 +820,7 @@
 - id: "grangeat-1991"
   title: "Mathematical framework of cone beam 3D reconstruction via the first derivative of the Radon transform"
   year: 1991
-  venue: "Lecture Notes in Math. 1497"
+  venue: "Lecture Notes in Math."
   topics: [classical, cbct]
   paper: "https://doi.org/10.1007/BFb0084509"
   note: "Grangeat's fundamental relation."
@@ -865,7 +866,7 @@
   abbr: "OS-SART"
   title: "Ordered-subset simultaneous algebraic reconstruction techniques (OS-SART)"
   year: 2004
-  venue: "J. X-ray Sci. Technol."
+  venue: "J. X-Ray Sci. Technol."
   topics: [classical, sparse-view]
   paper: "https://doi.org/10.3233/xst-2004-00110"
 
@@ -967,7 +968,7 @@
   title: "ADN: Artifact Disentanglement Network for Unsupervised Metal Artifact Reduction"
   year: 2020
   venue: "TMI"
-  topics: [metal-artifact]
+  topics: [metal-artifact, self-supervised]
   paper: "https://doi.org/10.1109/TMI.2019.2933425"
   code: "https://github.com/liaohaofu/adn"
   note: "First unsupervised MAR approach."
@@ -1147,7 +1148,7 @@
   title: "InDuDoNet+: A deep unfolding dual domain network for metal artifact reduction in CT images"
   year: 2023
   venue: "Med Image Anal"
-  topics: [metal-artifact]
+  topics: [metal-artifact, unrolling]
   paper: "https://doi.org/10.1016/j.media.2022.102729"
   note: "Deep unfolding dual-domain network for CT metal artifact reduction."
 
@@ -1201,7 +1202,7 @@
   note: "Single prompted transformer handling diverse sparse-view and limited-angle settings via view-aware prompting."
 
 - id: "wcdps"
-  title: "Wavelet-Consistent Diffusion Posterior Sampling for Limited-Angle and Sparse CT"
+  title: "Wavelet-Consistent Diffusion Posterior Sampling for Limited-Angle and Sparse-View CT Reconstruction"
   year: 2026
   venue: "ICASSP"
   topics: [limited-angle, sparse-view, diffusion]
@@ -1266,9 +1267,10 @@
 - id: "tap-ct"
   abbr: "TAP-CT"
   title: "TAP-CT: 3D Task-Agnostic Pretraining of Computed Tomography Foundation Models"
-  year: 2025
+  year: 2026
+  venue: "MIDL"
   topics: [related]
-  paper: "https://arxiv.org/abs/2512.00872"
+  paper: "https://proceedings.mlr.press/v315/veenboer26a.html"
   note: "Self-supervised 3D CT representation learning with ViT and DINOv2 (not reconstruction); included as a user-approved scope exception."
 
 - id: "force"
@@ -1284,7 +1286,7 @@
   abbr: "AMIFound"
   title: "An all-in-one foundation model for multimodal medical image restoration and enhancement"
   year: 2026
-  venue: "Nat. Mach. Intell."
+  venue: "Nat Mach Intell"
   topics: [metal-artifact, related]
   paper: "https://doi.org/10.1038/s42256-026-01310-z"
   code: "https://github.com/caoluyang0830/All-in-One-Medical-Image-Restoration"
@@ -1305,7 +1307,6 @@
   year: 2025
   topics: [sparse-view, low-dose]
   paper: "https://arxiv.org/abs/2508.17816"
-  code: "https://github.com/yqx7150/UniSino"
   note: "Physics-driven foundation model standardizing CT data directly in the sinogram domain across undersampling and noise; the official repo currently contains only a README with no implementation."
 
 - id: "founddiff"
@@ -1388,7 +1389,7 @@
   abbr: "AllFreqNet"
   title: "AllFreqNet: A unified frequency-enhanced all-in-one framework for medical image restoration"
   year: 2026
-  venue: "Knowledge-Based Systems"
+  venue: "Knowl Based Syst"
   topics: [low-dose, metal-artifact, related]
   paper: "https://doi.org/10.1016/j.knosys.2026.116882"
   note: "Unified CT denoising, CT metal artifact reduction, MRI super-resolution, and PET synthesis with multi-scale mixture-of-experts and region-conditioned frequency prompts; no public code found."
@@ -1457,7 +1458,7 @@
   abbr: "PDuMSRNet"
   title: "Prompt Guiding Multi-Scale Adaptive Sparse Representation-driven Network for Low-Dose CT MAR"
   year: 2026
-  venue: "MedIA"
+  venue: "Med Image Anal"
   topics: [metal-artifact, low-dose]
   paper: "https://doi.org/10.1016/j.media.2025.103870"
   code: "https://github.com/shibaoshun/PDuMSRNet"
@@ -1532,7 +1533,7 @@
   abbr: "HeadCT-FM"
   title: "3D foundation model for generalizable disease detection in head computed tomography"
   year: 2026
-  venue: "Nat. Biomed. Eng."
+  venue: "Nat Biomed Eng"
   topics: [related]
   paper: "https://doi.org/10.1038/s41551-026-01668-w"
   code: "https://github.com/NYUMedML/headCT_foundation"
@@ -1572,7 +1573,7 @@
 - id: "industrial-ct-dual-mar"
   title: "Metal Artifact Correction in Industrial CT Images Based on a Dual-Domain Joint Deep Learning Framework"
   year: 2024
-  venue: "Applied Sciences"
+  venue: "Appl. Sci."
   topics: [metal-artifact, other]
   paper: "https://doi.org/10.3390/app14083261"
   code: "https://github.com/jiang-16/gan_jiang"
@@ -1666,7 +1667,7 @@
   abbr: "CT-CLIP/CT-CHAT"
   title: "Generalist Foundation Models from a Multimodal Dataset for 3D Computed Tomography"
   year: 2026
-  venue: "Nature Biomedical Engineering"
+  venue: "Nat Biomed Eng"
   topics: [related]
   paper: "https://doi.org/10.1038/s41551-025-01599-y"
   code: "https://github.com/ibrahimethemhamamci/CT-CLIP"

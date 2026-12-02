@@ -30,7 +30,6 @@ import i18n  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-README = os.path.join(ROOT, "README.md")
 
 REPO = "cslht11/awesome-computed-tomography"
 BADGE = "https://awesome.re/badge.svg"
@@ -197,7 +196,7 @@ def canonical_keys(e):
         u = str(e.get(f) or "")
         for m in re.finditer(r"arxiv\.org/abs/([A-Za-z0-9.\-/]+)", u, re.I):
             out.add("arxiv:" + re.sub(r"v\d+$", "", m.group(1)))
-        for m in re.finditer(r"10\.\d{4,9}/[^\s\"'<>()\[\],;]+", u):
+        for m in re.finditer(r"10\.\d{4,9}/[^\s\"'<>\[\],;]+", u):
             out.add("doi:" + m.group(0).lower().rstrip("."))
     return out
 
@@ -557,15 +556,15 @@ SITE_URL = site_url()
 
 
 def render_topic_grid(papers, meta, ov, site_base, cols=3):
-    # Same 3-column grid as before, but each cell now links to the site with
-    # that topic already selected instead of to an in-page anchor: the
-    # per-topic paper lists live on the website, not in the README.
+    # Same 3-column grid as before, but each cell now links to the topic's
+    # own hub page on the site (/topics/<id>/), where the per-topic paper
+    # lists live — not in the README, and not to a homepage tab filter.
     cells = []
     for t in meta["topics"]:
         n = sum(1 for e in papers if t["id"] in e["topics"])
         if n:
             nm = ov.topic(t["id"]).get("name") or t["name"]
-            cells.append("[%s](%s?tab=papers&topic=%s) <sub>%d</sub>" % (nm, site_base, t["id"], n))
+            cells.append("[%s](%stopics/%s/) <sub>%d</sub>" % (nm, site_base, t["id"], n))
     while len(cells) % cols:
         cells.append("")
     rows = [cells[i:i + cols] for i in range(0, len(cells), cols)]
