@@ -7,3 +7,33 @@
   topics: [classical, other]
   paper: "https://doi.org/10.1088/1361-6501/aeba09"
   note: "Analytical CL reconstruction: derives a frequency-domain pseudoinverse filter from the point spread function of the cone-beam laminography geometry instead of borrowing CT's ramp filter; the approximation collapses to a scaled ramp filter, giving the first theoretical justification for the ramp filter in CL and showing when it fails. Projection weighting plus a complementary 2D spectral filter correct residual errors; three strategies suppress inter-slice aliasing. Validated on high-aspect-ratio electronic components (IGBT, PCB)."
+
+# Batch: 2026-12-02 sweep papers, batch 1 (4 papers: routediff, learned-warm-starts, breathsplat, dps-trabecular-bone).
+- id: "routediff"
+  abbr: "RouteDiff"
+  title: "RouteDiff: Low-Dose CT Denoising via Fidelity-Refinement Routing and Hypergraph State Regulation"
+  year: 2026
+  topics: [low-dose]
+  paper: "https://arxiv.org/abs/2611.18786"
+  note: "Submitted to Knowledge-Based Systems (2026-11-21 sweep): state-aware dual-route diffusion for low-dose CT denoising — a conservative fidelity route and a detail-oriented refinement route fused pixel-wise by a confidence map, with hypergraph state regulation and estimate-anchored re-entry. Best PSNR/SSIM on four datasets at the baseline's ten network evaluations (Mayo 2020 40.95 dB, Mayo 2016 45.18 dB); highest downstream segmentation Dice 80.92%. No code."
+- id: "learned-warm-starts"
+  abbr: "Learned Warm Starts"
+  title: "Accelerating Variational Cone-Beam CT Reconstruction with Learned Warm Starts"
+  year: 2026
+  topics: [cbct]
+  paper: "https://arxiv.org/abs/2611.18801"
+  note: "Submitted to IEEE ISBI 2027 (2026-11-21 sweep): neural-network-guided warm start for variational CBCT reconstruction — FDK reconstruction refined by an image-domain network, used solely to initialize model-based optimization, leaving the forward model, data-fidelity term, regularization and optimization scheme unchanged. More than 3x faster on SynthRAD2025 pelvic CT at comparable image quality. No code."
+- id: "breathsplat"
+  abbr: "BreathSplat"
+  title: "BreathSplat: Grounding One Smooth Motion in the Breathing Phase for 4D Cone-Beam CT"
+  year: 2026
+  topics: [cbct, dynamic, gaussian]
+  paper: "https://arxiv.org/abs/2611.33392"
+  note: "User-approved frontier exception (2026-11-28 sweep): dynamic Gaussian representation for 4D-CBCT reconstruction, with B-spline motion in space and time grounded in the respiratory phase read from conventional surrogates, so projections at the same phase across breathing cycles constrain the same anatomy and motion. Outperforms recent dynamic methods on simulated lung scans, including methods given the ground-truth phase; qualitatively clearer on two real patient scans. No code."
+- id: "dps-trabecular-bone"
+  abbr: "DPS Trabecular Bone"
+  title: "Diffusion Posterior Sampling for Mitigation of Spatially-Variant System Blur in Ultra-High-Resolution CT of Trabecular Bone"
+  year: 2026
+  topics: [diffusion]
+  paper: "https://arxiv.org/abs/2611.29219"
+  note: "Known team (2026-11-28 sweep): diffusion posterior sampling deblurring of ultra-high-resolution CT trabecular bone, restoring off-center structural detail and texture-feature reproducibility to isocenter. Diffusion prior trained on isocenter patches from four human femora; reproducible texture features (CCC>0.80) at 90/130/160 mm rise from 13/2/1 to 33/35/29 (KnownBlur) and 40/36/16 (Blind) on a held-out femur. Post-reconstruction deblurring on five femora only. No code."
