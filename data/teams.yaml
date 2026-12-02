@@ -468,6 +468,7 @@
 
 - id: stfc-cil
   name: "Tomographic Imaging / Core Imaging Library (CIL) Group"
+  name_zh: "STFC 层析成像 / 核心成像库（CIL）研究组"
   institution: "Science and Technology Facilities Council (STFC)"
   city: "Harwell / Manchester"
   country: "United Kingdom"
@@ -497,6 +498,7 @@
 
 - id: kaist-bispl
   name: "BISPL (Bio Imaging & Signal Processing Lab)"
+  name_zh: "KAIST 生物成像与信号处理实验室（BISPL）"
   institution: "Korea Advanced Institute of Science and Technology (KAIST)"
   city: "Daejeon"
   country: "South Korea"
@@ -693,7 +695,7 @@
   country: "USA"
   region: north-america
   pi: ["Lei Xing"]
-  homepage: "https://profiles.med.stanford.edu/lei-xing"
+  homepage: "https://med.stanford.edu/xinglab/"
   focus: [sparse-view, inr, metal-artifact, cbct, low-dose]
   status: active
   intro: >

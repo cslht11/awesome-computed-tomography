@@ -3,7 +3,7 @@
 #
 # scripts/resource_pages.py decides which rows of data/datasets.yaml and
 # data/benchmarks.yaml get a page of their own. Every fact on those pages is
-# read from the directory record itself (note, modality, tasks, licence, year,
+# read from the directory record itself (note, modality, tasks, license, year,
 # links) or from data/papers.yaml; nothing here adds facts. A row gets a page
 # only when it has real content:
 #
@@ -104,8 +104,8 @@ strings:
     home: Home
     indexTitle: "CT Reconstruction Datasets and Benchmarks"
     indexCrumb: "Datasets & benchmarks"
-    indexDesc: "Open CT reconstruction datasets and benchmarks: projection and image data, modality, licence and the papers and topics that use each one."
-    indexLede: "{n_ds} datasets and {n_bm} benchmarks from the directory have a page of their own, with the data they contain, their licence, the topics they belong to and the papers in the directory that use them."
+    indexDesc: "Open CT reconstruction datasets and benchmarks: projection and image data, modality, license and the papers and topics that use each one."
+    indexLede: "{n_ds} datasets and {n_bm} benchmarks from the directory have a page of their own, with the data they contain, their license, the topics they belong to and the papers in the directory that use them."
     indexRest: "Another {n_rest} entries, mostly segmentation and detection collections with no reconstruction topic or paper in the directory yet, are listed in the full [dataset table](/?tab=datasets) and [benchmark table](/?tab=benchmarks)."
     indexGuide: "Not sure which one to use? Read the guide [how to choose a CT reconstruction dataset](/guides/choosing-a-ct-reconstruction-dataset/)."
     datasets: Datasets
@@ -118,7 +118,7 @@ strings:
     colName: Name
     colData: Data
     colModality: Modality
-    colLicense: Licence
+    colLicense: License
     colYear: Year
     colTasks: Tasks
     colPaper: Paper
@@ -128,7 +128,7 @@ strings:
     factData: Data
     factModality: Modality
     factTasks: Tasks
-    factLicense: "Licence (of the dataset)"
+    factLicense: "License (of the dataset)"
     factYear: Year
     factLink: Official page
     factHomepage: Homepage
@@ -148,7 +148,7 @@ strings:
     guides: Guides
     entryGuidesLede: "Guides that compare this entry with the alternatives."
     backIndex: "All datasets and benchmarks"
-    source: "Everything on this page comes from the directory record (last content update {updated}). Licence terms and access conditions can change: check the official page before you download or redistribute the data."
+    source: "Everything on this page comes from the directory record (last content update {updated}). License terms and access conditions can change: check the official page before you download or redistribute the data."
     official: "official page"
     preprint: preprint
     guidesTitle: "CT Reconstruction Guides"

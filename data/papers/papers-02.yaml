@@ -19,7 +19,7 @@
   abbr: "PDE"
   title: "A regional adaptive variational PDE model for computed tomography image reconstruction"
   year: 2019
-  venue: "PR"
+  venue: "Pattern Recognit."
   topics: [classical]
   paper: "https://doi.org/10.1016/j.patcog.2019.03.009"
 
@@ -123,7 +123,7 @@
 
 - id: "dse"
   abbr: "DSE"
-  title: "Deep Scatter Estimation (DSE): Feasibility of Using a Deep Convolutional Neural Network for Scatter Estimation in X-Ray Computed Tomography"
+  title: "Deep scatter estimation (DSE): feasibility of using a deep convolutional neural network for real-time x-ray scatter prediction in cone-beam CT"
   year: 2018
   venue: "SPIE MI"
   topics: [scatter, unrolling]
@@ -136,7 +136,7 @@
   venue: "TMI"
   topics: [unrolling]
   paper: "https://doi.org/10.1109/tmi.2018.2805692"
-  code: "https://github.com/maybe198376/LEARN"
+  code: "https://github.com/WANG-AXIS/LEARN"
 
 - id: "lpd"
   abbr: "LPD"
@@ -205,7 +205,6 @@
   venue: "TMI"
   topics: [low-dose]
   paper: "https://doi.org/10.1109/tmi.2018.2827462"
-  code: "https://github.com/SSinyu/WGAN-VGG"
 
 - id: "a-review-on-deep-learning-in-medical-image-reconstruction"
   title: "A review on deep learning in medical image reconstruction"
@@ -251,7 +250,7 @@
   abbr: "LoDoPaB-CT"
   title: "LoDoPaB-CT, a benchmark dataset for low-dose computed tomography reconstruction"
   year: 2021
-  venue: "Scientific Data"
+  venue: "Sci Data"
   topics: [low-dose]
   paper: "https://doi.org/10.1038/s41597-021-00893-z"
   code: "https://github.com/jleuschn/lodopab_tech_ref"
@@ -263,7 +262,6 @@
   venue: "TMI"
   topics: [low-dose]
   paper: "https://doi.org/10.1109/tmi.2017.2715284"
-  code: "https://github.com/SSinyu/RED-CNN"
 
 - id: "senp"
   abbr: "SENP"
@@ -348,7 +346,7 @@
 - id: "limited-angle-cbct-reconstruction-via-geometry-integrated-cy"
   title: "Limited-Angle CBCT Reconstruction via Geometry-Integrated Cycle-domain Denoising Diffusion Probabilistic Models"
   year: 2025
-  topics: [diffusion, geometry, limited-angle]
+  topics: [diffusion, geometry, limited-angle, cbct]
   paper: "https://arxiv.org/abs/2506.13545"
 
 - id: "splat-based-metal-artifact-reduction-in-cone-beam-ct-via-pol"
@@ -377,7 +375,7 @@
 - id: "data-efficient-limited-angle-ct-using-deep-priors-and-regula"
   title: "Data-Efficient Limited-Angle CT Using Deep Priors and Regularization"
   year: 2025
-  venue: "LNCS"
+  venue: "SCIA"
   topics: [limited-angle, unrolling]
   paper: "https://doi.org/10.1007/978-3-031-95918-9_26"
 

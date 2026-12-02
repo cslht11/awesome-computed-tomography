@@ -554,7 +554,7 @@
   url: https://zenodo.org/records/5504523
   modality: micro-CT
   tasks: [reconstruction]
-  license: CC0
+  license: CC0 1.0
   note: "**Projection + image.** Micro-CT of mid-Cretaceous lagonomegopid spiders in Burmese amber: raw Micro-CT TIFFs + 3D reconstruction. A paleontology specimen scan, not designed as a reconstruction benchmark. Dryad DOI 10.5061/dryad.7m0cfxpv0."
 
 - name: Walnut micro-CT (Saarland)

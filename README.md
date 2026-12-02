@@ -7,7 +7,7 @@
 
 **A curated, verified list of CT reconstruction research** — papers, toolkits, datasets and benchmarks for CT, CBCT and micro-CT.
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-computedtomography.org-3f51b5?style=flat-square)](https://computedtomography.org/) [![Papers](https://img.shields.io/badge/papers-723-555?style=flat-square)](#papers) [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-555?style=flat-square)](#license)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-computedtomography.org-3f51b5?style=flat-square)](https://computedtomography.org/) [![Papers](https://img.shields.io/badge/papers-724-555?style=flat-square)](#papers) [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-555?style=flat-square)](#license)
 
 **[Website](https://computedtomography.org/)** · [Papers](#papers) · [Toolkits](#toolkits) · [Datasets](#datasets) · [Benchmarks](#benchmarks) · [Learning](#learning) · [Research Teams](#research-teams) · [Knowledge Graph](#knowledge-graph)
 
@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 723 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-12-02 |
+| 724 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-12-02 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -28,13 +28,13 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 
 | | | |
 | --- | --- | --- |
-| [Surveys & Reviews](https://computedtomography.org/?tab=papers&topic=survey) <sub>34</sub> | [Classical & Iterative Reconstruction](https://computedtomography.org/?tab=papers&topic=classical) <sub>90</sub> | [Sparse-View CT](https://computedtomography.org/?tab=papers&topic=sparse-view) <sub>235</sub> |
-| [Limited-Angle Tomography](https://computedtomography.org/?tab=papers&topic=limited-angle) <sub>70</sub> | [Interior, ROI & Truncation](https://computedtomography.org/?tab=papers&topic=interior) <sub>12</sub> | [Low-Dose CT Denoising](https://computedtomography.org/?tab=papers&topic=low-dose) <sub>142</sub> |
-| [Metal Artifact Reduction](https://computedtomography.org/?tab=papers&topic=metal-artifact) <sub>62</sub> | [Spectral & Dual-Energy CT](https://computedtomography.org/?tab=papers&topic=spectral) <sub>47</sub> | [Cone-Beam CT](https://computedtomography.org/?tab=papers&topic=cbct) <sub>117</sub> |
-| [Helical & Multislice CT](https://computedtomography.org/?tab=papers&topic=helical) <sub>8</sub> | [Dynamic & 4D CT](https://computedtomography.org/?tab=papers&topic=dynamic) <sub>33</sub> | [Scatter Correction](https://computedtomography.org/?tab=papers&topic=scatter) <sub>12</sub> |
-| [Geometry Calibration & Motion Compensation](https://computedtomography.org/?tab=papers&topic=geometry) <sub>29</sub> | [Deep Unrolling & Model-Based Learning](https://computedtomography.org/?tab=papers&topic=unrolling) <sub>83</sub> | [Self-Supervised & Untrained Methods](https://computedtomography.org/?tab=papers&topic=self-supervised) <sub>56</sub> |
-| [Diffusion & Generative Priors](https://computedtomography.org/?tab=papers&topic=diffusion) <sub>88</sub> | [Implicit Neural Representations](https://computedtomography.org/?tab=papers&topic=inr) <sub>33</sub> | [Gaussian Splatting](https://computedtomography.org/?tab=papers&topic=gaussian) <sub>36</sub> |
-| [Other Topics](https://computedtomography.org/?tab=papers&topic=other) <sub>51</sub> | [Related: Beyond Reconstruction](https://computedtomography.org/?tab=papers&topic=related) <sub>25</sub> |  |
+| [Surveys & Reviews](https://computedtomography.org/topics/survey/) <sub>35</sub> | [Classical & Iterative Reconstruction](https://computedtomography.org/topics/classical/) <sub>90</sub> | [Sparse-View CT](https://computedtomography.org/topics/sparse-view/) <sub>236</sub> |
+| [Limited-Angle Tomography](https://computedtomography.org/topics/limited-angle/) <sub>71</sub> | [Interior, ROI & Truncation](https://computedtomography.org/topics/interior/) <sub>12</sub> | [Low-Dose CT Denoising](https://computedtomography.org/topics/low-dose/) <sub>143</sub> |
+| [Metal Artifact Reduction](https://computedtomography.org/topics/metal-artifact/) <sub>62</sub> | [Spectral & Dual-Energy CT](https://computedtomography.org/topics/spectral/) <sub>47</sub> | [Cone-Beam CT](https://computedtomography.org/topics/cbct/) <sub>124</sub> |
+| [Helical & Multislice CT](https://computedtomography.org/topics/helical/) <sub>8</sub> | [Dynamic & 4D CT](https://computedtomography.org/topics/dynamic/) <sub>33</sub> | [Scatter Correction](https://computedtomography.org/topics/scatter/) <sub>12</sub> |
+| [Geometry Calibration & Motion Compensation](https://computedtomography.org/topics/geometry/) <sub>30</sub> | [Deep Unrolling & Model-Based Learning](https://computedtomography.org/topics/unrolling/) <sub>86</sub> | [Self-Supervised & Untrained Methods](https://computedtomography.org/topics/self-supervised/) <sub>62</sub> |
+| [Diffusion & Generative Priors](https://computedtomography.org/topics/diffusion/) <sub>89</sub> | [Implicit Neural Representations](https://computedtomography.org/topics/inr/) <sub>34</sub> | [Gaussian Splatting](https://computedtomography.org/topics/gaussian/) <sub>36</sub> |
+| [Other Topics](https://computedtomography.org/topics/other/) <sub>51</sub> | [Related: Beyond Reconstruction](https://computedtomography.org/topics/related/) <sub>25</sub> |  |
 
 ## Toolkits
 
@@ -50,7 +50,7 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 
 ## Learning
 
-[Browse all 36 entries on the website](https://computedtomography.org/?tab=learning)
+[Browse all 35 entries on the website](https://computedtomography.org/?tab=learning)
 
 ## Research Teams
 
@@ -58,7 +58,7 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 
 ## Knowledge Graph
 
-The library as a relationship map, split into small pages that load fast: a team backbone, datasets and the papers that use them, and one graph per topic — 1,004 nodes and 6,677 relations projected from the collections above and enriched with OpenAlex author and citation data. [Explore the knowledge graph](https://computedtomography.org/graph/)
+The library as a relationship map, split into small pages that load fast: a team backbone, datasets and the papers that use them, and one graph per topic — all projected from the collections above and enriched with OpenAlex author and citation data. [Explore the knowledge graph](https://computedtomography.org/graph/)
 
 ## Contact
 
@@ -70,6 +70,6 @@ The content (`data/`, this README and the rendered pages) is licensed under [CC 
 
 - **Attribution**: credit this list when you use it.
 - **NonCommercial**: no commercial use. For commercial use, ask first.
-- **ShareAlike**: adaptations must be shared under the same licence.
+- **ShareAlike**: adaptations must be shared under the same license.
 
 Code (`scripts/`, `web/`, `.github/`, `assets/`, `site.config.yml`) is [MIT](LICENSE) — including the client scripts the build copies into `site/`. License columns describe the listed projects, not this one, and each entry points to a paper rather than copying it.

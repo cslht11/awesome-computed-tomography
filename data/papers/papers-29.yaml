@@ -60,3 +60,11 @@
   topics: [sparse-view]
   paper: "https://arxiv.org/abs/2611.36508"
   note: "User-approved frontier exception (2026-12-01 sweep): task-constrained sparse-view CT reconstruction that pairs projection consistency with lesion-aware constraints so nodule measurement survives reconstruction. On LIDC-IDRI/LUNA16 at 60 views: 36.4 dB PSNR, 0.951 SSIM, 1.04 mm nodule-diameter MAE and 0.790 nodule Dice, beating the strongest comparator FLIC (36.0 dB, 1.23 mm, 0.750); diameter MAE is best at 30-120 views, and removing the lesion term raises MAE to 1.25 mm and missed lesions from 8 to 14. The authors state the results do not establish a dose reduction or clinical deployment readiness. No code."
+# Moved from learning.yaml 2026-12-02 (audit fix): survey paper on Deep Image Prior for CT;
+# arXiv 2602.14709 (Arridge, Barbano, Denker, Kereta), v2 2026-02-23.
+- id: "deep-image-prior-for-computed-tomography-reconstruction"
+  title: "Deep Image Prior for Computed Tomography Reconstruction"
+  year: 2026
+  topics: [survey, self-supervised]
+  paper: "https://arxiv.org/abs/2602.14709"
+  note: "Comprehensive overview of the Deep Image Prior framework for CT reconstruction (formulation, overfitting mitigation, computational improvements), tested on real micro-CT measurements."

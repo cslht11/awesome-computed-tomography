@@ -180,11 +180,11 @@
   license: GPL-3.0
   stars: 281
   tags: [differentiable, PyTorch, radon]
-  note: Differentiable Radon transform and filtered backprojection in PyTorch.
+  note: Differentiable Radon transform and filtered backprojection in PyTorch. Unmaintained since 2022; needs old PyTorch/CUDA — see the community fork carterbox/torch-radon.
 
 - name: LION
   group: learning
-  repo: CambridgeCIA/LION
+  repo: cat-imaging/LION
   language: Python
   license: GPL-3.0
   stars: 64
@@ -206,7 +206,7 @@
   repo: tschoonj/xraylib
   homepage: https://github.com/tschoonj/xraylib/wiki
   language: C / Python
-  license: See repository
+  license: BSD-3-Clause
   stars: 174
   tags: [physics, cross-sections, spectroscopy]
   note: X-ray matter interaction cross sections, fluorescence yields and Compton profiles; the physics layer for realistic simulation.
@@ -256,7 +256,7 @@
   group: classical
   repo: jnagy1/IRtools
   language: MATLAB
-  license: See repository
+  license: BSD-3-Clause
   stars: 91
   tags: [regularisation, Krylov, hybrid-methods, teaching]
   note: Iterative Regularization Tools — hybrid Krylov methods, Tikhonov, TV and general-form regularisation, shipped with large-scale tomography test problems. From Hansen's group.
@@ -283,7 +283,7 @@
   group: correction
   repo: nghia-vo/sarepy
   language: Python
-  license: See repository
+  license: Apache-2.0
   stars: 63
   tags: [ring-artifact, post-processing]
   note: Numerical techniques for ring-artefact removal in tomography — the most complete open collection of stripe/ring filters.
@@ -311,7 +311,7 @@
   group: learning
   repo: adler-j/learned_primal_dual
   language: Python
-  license: See repository
+  license: No licence file
   stars: 110
   tags: [unrolling, primal-dual, reference]
   note: Reference implementation of Learned Primal-Dual reconstruction — the canonical unrolled primal-dual scheme, originally applied to CT.
@@ -320,17 +320,17 @@
   group: learning
   repo: adler-j/learned_gradient_tomography
   language: Python
-  license: See repository
+  license: No licence file
   stars: 96
   tags: [unrolling, learned-gradient, reference]
-  note: Reference implementation of learned gradient descent for ill-posed tomography (Adler & Öktem); the origin of many later unrolled CT networks. Last commit November 2021.
+  note: Reference implementation of learned gradient descent for ill-posed tomography (Adler & Öktem); the origin of many later unrolled CT networks. Last commit August 2018.
 
 # ---------------------------------------------------------------- data augmentation & simulation
 - name: Physics-ArX
   group: simulation
   repo: nadeemlab/Physics-ArX
   language: Python
-  license: See repository
+  license: No licence file
   stars: 79
   tags: [augmentation, noise-model, artefact-model, radiotherapy]
   note: Physics-based data-augmentation library that injects realistic CT/CBCT noise, scatter and artefact models into existing images to build paired training data.
@@ -339,7 +339,7 @@
   group: simulation
   repo: smuzd/LD-CT-simulation
   language: MATLAB
-  license: See repository
+  license: No licence file
   stars: 59
   tags: [low-dose, simulation, noise]
   note: Low-dose CT simulator that converts high-dose images into realistic low-dose counterparts using a validated noise model. Last commit April 2017.
@@ -347,7 +347,7 @@
 - name: CBCT Scatter Correction Tool
   group: correction
   repo: YangkangJiang/Cone-beam-CT-scatter-correction-tool
-  license: See repository
+  license: No licence file
   stars: 16
   tags: [scatter, cbct, correction]
   note: One of the very few open tools for cone-beam CT scatter estimation and correction; distributed as a prebuilt Windows executable, with no source in the repository.
@@ -363,12 +363,12 @@
   tags: [platform, visualisation, DICOM, segmentation]
   note: The dominant open platform for medical image computing; used to inspect, segment and register CT volumes and to prototype reconstruction pipelines as extensions.
 
-- name: voxenra
+- name: VoxPlane
   group: platforms
-  repo: l5769389/voxenra
+  repo: junforge-dev/voxplane
   language: Python
   license: See repository
-  stars: 284
+  stars: 308
   tags: [viewer, DICOM, visualisation]
   note: Cross-platform DICOM viewer for CT, MRI and PET/CT with multiplanar reformatting, 3D volume rendering and fusion — handy for eyeballing reconstruction output.
 
@@ -407,7 +407,6 @@
 - name: pyHST2
   group: engines
   url: https://gitlab.esrf.fr/tomotools/pyhst2
-  homepage: https://ftp.esrf.fr/scisoft/PYHST2/
   language: C / Python
   license: See repository
   tags: [synchrotron, phase-contrast, reconstruction]
@@ -434,7 +433,7 @@
   group: learning
   repo: guanhuaw/MIRTorch
   language: Python
-  license: See source
+  license: BSD-3-Clause
   stars: 148
   tags: [differentiable, GPU, iterative, reconstruction]
   note: A PyTorch-powered differentiable image reconstruction and optimization toolbox for medical imaging.
@@ -443,7 +442,7 @@
   group: simulation
   repo: gjadick/xtomosim
   language: Python
-  license: See source
+  license: No licence file
   stars: 1
   tags: [simulation, x-ray, physics]
   note: An X-ray computed tomography physical simulator in Python by Giavanna Jadick.
@@ -454,7 +453,7 @@
   homepage: https://sypsyp97.github.io/diffct/
   language: Python / CUDA
   license: Apache-2.0
-  stars: 28
+  stars: 65
   tags: [differentiable, GPU, projector, FBP, FDK, arbitrary-trajectory]
   note: "Differentiable CUDA CT projectors from FAU (Maier group): arbitrary per-view trajectories, autograd through volume and acquisition geometry, exact-adjoint project/backproject pairs, multi-GPU/multi-node. Technical report 2026-10-14 (doi:10.20944/preprints202605.1446.v2)."
 
@@ -546,7 +545,7 @@
 - name: GATE 10 (opengate)
   group: simulation
   repo: OpenGATE/opengate
-  homepage: http://www.opengatecollaboration.org
+  homepage: https://gate.uca.fr/
   language: Python
   license: LGPL-3.0
   stars: 158
@@ -589,4 +588,4 @@
   license: GPL-3.0-or-later
   stars: 1
   tags: [simulation, GPU, cone-beam, fan-beam, analytic, iterative]
-  note: GPU (CUDA) Python library from the Australian National University for simulating X-ray CT transmission experiments and reconstructing real or simulated data, with a CLI for common operations. Out-of-core forward projection for arbitrary flat-panel geometries over voxelised volumes and FORBILD phantoms (exact line integrals); out-of-core analytic reconstruction for fan-beam circular scans and cone-beam cylindrical scans; in-core Landweber and SIRT iterative reconstruction for arbitrary geometries. Single GPU and square-pixel flat-panel data only for now, and the author describes it as a research code sandbox subject to breaking changes. First stable release v0.1.0 (Nov 2026); also on PyPI.
+  note: GPU (CUDA) Python library from the Australian National University for simulating X-ray CT transmission experiments and reconstructing real or simulated data, with a CLI for common operations. Out-of-core forward projection for arbitrary flat-panel geometries over voxelised volumes and FORBILD phantoms (exact line integrals); out-of-core analytic reconstruction for fan-beam circular scans and cone-beam cylindrical scans; in-core Landweber and SIRT iterative reconstruction for arbitrary geometries. Single GPU and square-pixel flat-panel data only for now, and the author describes it as a research code sandbox subject to breaking changes. First stable release v0.1.0 (Nov 2026); also on PyPI. Latest v0.1.8 (30 Nov 2026).

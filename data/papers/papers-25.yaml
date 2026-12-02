@@ -19,7 +19,7 @@
   abbr: "SR4ZCT"
   title: "SR4ZCT: Self-supervised Through-plane Resolution Enhancement for CT Images with Arbitrary Resolution and Overlap"
   year: 2023
-  venue: "MLMIR"
+  venue: "MLMI"
   topics: [self-supervised, other]
   paper: "https://doi.org/10.1007/978-3-031-45673-2_6"
   code: "https://github.com/jiayangshi/SR4ZCT"
@@ -208,8 +208,9 @@
   paper: "https://arxiv.org/abs/2610.39359"
 - id: "xsv-ct"
   abbr: "xSV-CT"
-  title: "Extremely Sparse-View CT from 2D Projections via Pose-Aware Diffusion Priors"
+  title: "Extremely Sparse-View Computed Tomography from 2D Projections via Pose-Aware Diffusion Priors"
   year: 2026
+  venue: "NeurIPS"
   topics: [sparse-view, diffusion]
   paper: "https://arxiv.org/abs/2610.38319"
 - id: "ffai"
@@ -220,21 +221,21 @@
   paper: "https://arxiv.org/abs/2610.39517"
 - id: "rdbm-mar"
   abbr: "RDBM-MAR"
-  title: "RDBM-MAR: Image-Domain CT Metal Artifact Reduction Using an Endpoint-Conditioned Diffusion Bridge"
+  title: "Image-Domain CT Metal Artifact Reduction Using an Endpoint-Conditioned Diffusion Bridge"
   year: 2026
   topics: [metal-artifact, diffusion]
   paper: "https://arxiv.org/abs/2610.36319"
   note: "User-approved scope inclusion (2026-10-31): image-domain metal artifact reduction, not projection reconstruction."
 - id: "driftrecon"
   abbr: "DriftRecon"
-  title: "DriftRecon: Guidance-Coupled Nullspace Drifting for One-Step Medical Image Reconstruction"
+  title: "Guidance-Coupled Nullspace Drifting for One-Step Medical Image Reconstruction"
   year: 2026
   topics: [sparse-view, diffusion]
   paper: "https://arxiv.org/abs/2610.38953"
   note: "User-approved scope inclusion (2026-10-31): general CT+MRI method, included for its nullspace-drifting reconstruction formulation."
 - id: "epc-rawdc"
   abbr: "EPC-RawDC"
-  title: "EPC-RawDC: Equivariant Physics Constrained 3D Diffusion with Raw Data Consistency for CBCT to CT"
+  title: "EPC-RawDC: Equivariant Physics Constrained 3D Diffusion with Raw Data Consistency for CBCT to CT Image Synthesis"
   year: 2026
   topics: [cbct, diffusion]
   paper: "https://arxiv.org/abs/2610.40046"

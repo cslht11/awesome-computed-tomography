@@ -139,21 +139,6 @@ ui:
   tableDescription: "Description"
 
   # ---- footer and no-script fallback
-  footer1: >-
-    **{title}** — {tagline}. {papers} papers (updated {updated}),
-    including {preprints} preprints;
-    {toolkits} toolkits, {datasets} datasets, {benchmarks} benchmarks,
-    {learning} learning resources.
-  footer2: >-
-    Every paper link was resolved against Crossref, arXiv or the publisher's own
-    record, and every URL was checked. Source of truth: `data/*.yaml` in
-    [{repo}]({repo_url}); the README is generated from the same files, so the
-    two never disagree.
-  footer3: >-
-    Contributions welcome — see
-    [CONTRIBUTING.md]({repo_url}/blob/main/CONTRIBUTING.md). Content
-    [{content_license}]({content_license_url}), code
-    [{code_license}]({code_license_url}). Page generated {build_date}.
   noscript: >-
     JavaScript is disabled, so search and filters are unavailable. The full list
     of {papers} papers is still shown above in plain HTML, and
@@ -203,7 +188,7 @@ ui:
   pageGraphTitle: "Knowledge Graph"
   pageGraphDesc: "How everything in this CT reconstruction directory connects, as small per-category graphs: a team backbone, dataset relations, and one graph per topic."
   pageToolkitsTitle: "CT Reconstruction Toolkits"
-  pageToolkitsDesc: "{toolkits} open-source toolkits and libraries for CT reconstruction: reconstruction engines, differentiable operators, simulators and viewers, with language, licence and GitHub stars."
+  pageToolkitsDesc: "{toolkits} open-source toolkits and libraries for CT reconstruction: reconstruction engines, differentiable operators, simulators and viewers, with language, license and GitHub stars."
   pageBenchmarksTitle: "CT Reconstruction Benchmarks & Challenges"
   pageBenchmarksDesc: "{benchmarks} CT reconstruction benchmarks and challenges (low-dose, sparse-view, limited-angle, metal artifacts and more), with year, tasks and what each one evaluates."
   pageLearningTitle: "Learning CT Reconstruction"
@@ -305,7 +290,7 @@ ui:
   ldPapersName: "CT reconstruction papers"
   ldPapersDesc: "{papers} papers on CT image reconstruction, papers without a peer-reviewed venue marked as preprints. Each record gives the venue, the year, its topics and links to the paper and, where available, its code, project page and data."
   ldDatasetsName: "CT datasets"
-  ldDatasetsDesc: "{datasets} CT datasets for reconstruction research, each listed with its modality, the tasks it supports, its licence and notes on what it contains."
+  ldDatasetsDesc: "{datasets} CT datasets for reconstruction research, each listed with its modality, the tasks it supports, its license and notes on what it contains."
   ldBenchmarksName: "CT reconstruction benchmarks and challenges"
   ldBenchmarksDesc: "{benchmarks} benchmarks and challenges for CT reconstruction, each listed with its year, the tasks it covers and notes on what it asks for."
 
@@ -347,8 +332,8 @@ readme:
   graphBody: >-
     The library as a relationship map, split into small pages that load
     fast: a team backbone, datasets and the papers that use them, and one
-    graph per topic — 1,004 nodes and 6,677 relations projected from the
-    collections above and enriched with OpenAlex author and citation data.
+    graph per topic — all projected from the collections above and enriched
+    with OpenAlex author and citation data.
     [Explore the knowledge graph]({url})
   licenseHeading: "License"
   # ---- hero / navigation
@@ -378,13 +363,13 @@ readme:
     an [issue](https://github.com/{repo}/issues) or email
     **[heitieya@163.com](mailto:heitieya@163.com)**.
 
-  # ---- licence block, itemised so each clause can stand alone
+  # ---- license block, itemised so each clause can stand alone
   licenseIntro: >-
     The content (`data/`, this README and the rendered pages) is licensed under
     [CC BY-NC-SA 4.0](LICENSE-content):
   licenseAttribution: "**Attribution**: credit this list when you use it."
   licenseNonCommercial: "**NonCommercial**: no commercial use. For commercial use, ask first."
-  licenseShareAlike: "**ShareAlike**: adaptations must be shared under the same licence."
+  licenseShareAlike: "**ShareAlike**: adaptations must be shared under the same license."
   licenseCodeColumn: >-
     Code (`scripts/`, `web/`, `.github/`, `assets/`, `site.config.yml`) is
     [MIT](LICENSE) — including the client scripts the build copies into `site/`.
@@ -414,20 +399,20 @@ pages:
     <p>Checks catch broken links and mismatched records, not every mistake. A venue, a year or a category can still be wrong. If a detail matters for your work, follow the link and rely on the original paper.</p>
 
     <h2>What it is not</h2>
-    <p>An entry is a pointer to someone else’s work. The one-line summary that appears when you point at a paper’s title is there to help you decide whether the paper is worth opening; many of those summaries quote the paper’s own abstract, and quoted text stays its authors’ and publishers’ — it is not covered by this site’s licence. Titles, venues and links are facts about papers that belong to their authors and publishers; inclusion is not an endorsement by them, and is not a claim that results have been reproduced here. Nothing on this site is medical advice.</p>
+    <p>An entry is a pointer to someone else’s work. The one-line summary that appears when you point at a paper’s title is there to help you decide whether the paper is worth opening; many of those summaries quote the paper’s own abstract, and quoted text stays its authors’ and publishers’ — it is not covered by this site’s license. Titles, venues and links are facts about papers that belong to their authors and publishers; inclusion is not an endorsement by them, and is not a claim that results have been reproduced here. Nothing on this site is medical advice.</p>
 
     <h2>Maintenance</h2>
     <p>The list is curated and maintained by <a href="https://github.com/cslht11" target="_blank" rel="noopener">cslht11</a> and updated continuously, with new arXiv papers, corrected venues and repaired links. It does not accept outside pull requests. Suggestions and corrections are welcome through the <a href="{{ROOT}}contact/">contact page</a>, and each one is checked before anything is added. Every change is recorded, dated, in the <a href="{{ROOT}}changelog/">changelog</a>.</p>
     <p>The same data is published as the <a href="{{REPO_URL}}" target="_blank" rel="noopener">GitHub README</a> and as <a href="{{ROOT}}data.json">data.json</a>. Both are generated from the same source files, so they never disagree with this site.</p>
 
-    <h2>Licence and reuse</h2>
+    <h2>License and reuse</h2>
     <p>The content (the curated records, the README and the rendered pages) is licensed under <a href="{{CONTENT_LICENSE_URL}}" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>:</p>
     <ul>
       <li><strong>Attribution.</strong> Credit “Awesome Computed Tomography” and link to computedtomography.org.</li>
       <li><strong>NonCommercial.</strong> No commercial use. For commercial use, email <a href="mailto:heitieya@163.com">heitieya@163.com</a> first.</li>
-      <li><strong>ShareAlike.</strong> If you adapt the list, share your version under the same licence.</li>
+      <li><strong>ShareAlike.</strong> If you adapt the list, share your version under the same license.</li>
     </ul>
-    <p>The site’s code is MIT. Licence columns in the toolkit and dataset tables describe those projects, not this list.</p>
+    <p>The site’s code is MIT. License columns in the toolkit and dataset tables describe those projects, not this list.</p>
 
     <h2>Citing</h2>
     <p>The list changes continuously, so cite a fixed snapshot: the repository URL together with a commit hash, or the page URL with the date you accessed it.</p>
@@ -437,15 +422,15 @@ pages:
     {{TOPIC_LINKS}}
 
     <h2 id="datasets-guides">Datasets, benchmarks and guides</h2>
-    <p>The datasets and benchmarks used in CT reconstruction research have pages of their own, with the data each one ships, its licence and the papers in the directory that use it. The guides answer common questions, such as which dataset to start with, from the same verified records.</p>
+    <p>The datasets and benchmarks used in CT reconstruction research have pages of their own, with the data each one ships, its license and the papers in the directory that use it. The guides answer common questions, such as which dataset to start with, from the same verified records.</p>
     {{GUIDE_LINKS}}
 
     <h2 id="faq">Frequently asked questions</h2>
     <section class="faq">
     <h3>Which datasets are best for sparse-view CT?</h3>
-    <p>The most widely used are LoDoPaB-CT and the Mayo Clinic LDCT-and-Projection-data, from which sparse sinograms are simulated, and the AAPM DL-Sparse-View CT challenge data, which isolates the sparse-view problem with noiseless 128-view sinograms. For measured rather than simulated data, use 2DeteCT, the FleX-ray walnut collection or SparseBeads. The <a href="{{ROOT}}topics/sparse-view/">sparse-view CT topic page</a> lists them next to the key papers, and the <a href="{{ROOT}}?tab=datasets">dataset table</a> has all {{N_DATASETS}} datasets.</p>
+    <p>The most widely used are LoDoPaB-CT and the Mayo Clinic LDCT-and-Projection-data, from which sparse sinograms are simulated, and the AAPM DL-Sparse-View CT challenge data, which isolates the sparse-view problem with noiseless 128-view sinograms. For measured rather than simulated data, use 2DeteCT, the FleX-ray walnut collection or SparseBeads. The <a href="{{ROOT}}topics/sparse-view/">sparse-view CT topic page</a> lists them next to the key papers, and the <a href="{{ROOT}}datasets/">dataset table</a> has all {{N_DATASETS}} datasets.</p>
     <h3>Which open-source toolkits are used for low-dose CT research?</h3>
-    <p>For reconstruction, the ASTRA Toolbox, TIGRE, ODL and the Core Imaging Library (CIL) provide projectors and iterative solvers, and DeepInverse and LION add learned and unrolled methods in PyTorch. To create realistic low-dose data from full-dose images, use the LD-CT simulator. See the <a href="{{ROOT}}topics/low-dose/">low-dose CT topic page</a> and the <a href="{{ROOT}}?tab=toolkits">toolkit table</a>.</p>
+    <p>For reconstruction, the ASTRA Toolbox, TIGRE, ODL and the Core Imaging Library (CIL) provide projectors and iterative solvers, and DeepInverse and LION add learned and unrolled methods in PyTorch. To create realistic low-dose data from full-dose images, use the LD-CT simulator. See the <a href="{{ROOT}}topics/low-dose/">low-dose CT topic page</a> and the <a href="{{ROOT}}toolkits/">toolkit table</a>.</p>
     <h3>How are entries verified?</h3>
     <p>Every paper link is resolved against Crossref, arXiv or the publisher’s own record and the title is matched against that record, and every URL is checked. Venues are confirmed from the DOI, and papers without a peer-reviewed venue are marked as preprints. The checks catch broken links and mismatched records, not every mistake, so rely on the original paper for any detail that matters.</p>
     <h3>How often is the list updated?</h3>

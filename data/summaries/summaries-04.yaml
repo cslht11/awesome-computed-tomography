@@ -170,7 +170,7 @@ wavresnet: >-
   To address this problem, here we propose a novel framelet-based denoising algorithm using wavelet residual network which synergistically combines the expressive power of deep learning and the performance guarantee from the framelet-based denoising algorithms.
 
 wgan-vgg: >-
-  In this paper, we introduce a new CT image denoising method based on the generative adversarial network (GAN) with Wasserstein distance and perceptual similarity. The Wasserstein distance is a key concept of the optimal transform theory, and promises to improve the performance of the GAN.
+  In this paper, we introduce a new CT image denoising method based on the generative adversarial network (GAN) with Wasserstein distance and perceptual similarity. The Wasserstein distance is a key concept of the optimal transform theory, and promises to improve the performance of the GAN. Unofficial PyTorch re-implementation by SSinyu: https://github.com/SSinyu/WGAN-VGG
 
 when-are-diffusion-priors-helpful-in-sparse-reconstruction-a: >-
   Diffusion models demonstrate state-of-the-art performance on image generation, and are gaining traction for sparse medical image reconstruction tasks. We make comparisons on low-dose chest wall computed tomography (CT) for fat mass quantification.
@@ -464,7 +464,7 @@ amir: >-
   AMIR tackles task interference in all-in-one image restoration via task-adaptive routing: a routing instruction module steers inputs to distinct spatial and channel pathways in a U-Net. One model handles MRI super-resolution, CT denoising on the NIH AAPM-Mayo dataset and PET synthesis, matching single-task performance.
 
 unisino: >-
-  UniSino is a foundation model for universal CT sinogram standardization that operates directly in the projection domain. Its physics-informed training generalizes across undersampling patterns, achieving superior reconstruction quality on four benchmark datasets in single and mixed undersampling cases.
+  UniSino is a foundation model for universal CT sinogram standardization that operates directly in the projection domain. Its physics-informed training generalizes across undersampling patterns, achieving superior reconstruction quality on four benchmark datasets in single and mixed undersampling cases. Code announced, not yet released.
 
 founddiff: >-
   FoundDiff is a foundational diffusion model for generalizable low-dose CT denoising across dose levels and anatomies. It first uses DA-CLIP, a dose- and anatomy-aware contrastive model perceiving dose variation and salient anatomy, then DA-Diff, a diffusion model that adaptively denoises based on that perception.

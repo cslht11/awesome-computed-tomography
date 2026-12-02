@@ -107,7 +107,7 @@
 
 - name: "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report"
   url: "https://arxiv.org/abs/2605.13555"
-  year: 2026
+  year: 2025
   tasks: [cbct, synthetic-ct, reconstruction]
   note: "Synthetic CT generation from CBCT and MRI — the 2025 edition of SynthRAD, with the accompanying report documenting the tasks, data and results. Same CBCT-to-CT focus as the 2023 edition, where scatter, truncation and beam hardening dominate the input."
 

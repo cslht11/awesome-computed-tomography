@@ -18,7 +18,7 @@
 - id: "cycle-free-cyclegan"
   title: "Cycle-Free CycleGAN Using Invertible Generator for Unsupervised Low-Dose CT Denoising"
   year: 2021
-  venue: "IEEE Trans. Comput. Imaging"
+  venue: "TCI"
   topics: [low-dose, self-supervised]
   paper: "https://doi.org/10.1109/TCI.2021.3129369"
   note: "A cycle-free CycleGAN with a single generator and a single discriminator that still guarantees cycle consistency via an invertible generator, removing the extra discriminator and AdaIN code generator; uses only 24% of the learnable parameters and trains twice as fast, with a better complexity-quality tradeoff across dose levels."
@@ -26,7 +26,7 @@
 - id: "cardiac-cyclegan-noise-disentanglement"
   title: "CycleGAN denoising of extreme low-dose cardiac CT using wavelet-assisted noise disentanglement"
   year: 2021
-  venue: "Med. Image Anal."
+  venue: "Med Image Anal"
   topics: [low-dose]
   paper: "https://doi.org/10.1016/j.media.2021.102209"
   note: "Unsupervised denoising by wavelet-extracted high-frequency noise signals trained with CycleGAN on unpaired low-dose and high-dose CT, subtracting the estimated noise from the input; on 4%-dose cardiac CT, radiologist visual grading and SNR show image quality far above low-dose CT and baseline CycleGAN."
@@ -35,14 +35,14 @@
   title: "Unsupervised CT Metal Artifact Learning Using Attention-Guided β-CycleGAN"
   year: 2021
   venue: "TMI"
-  topics: [metal-artifact]
+  topics: [metal-artifact, self-supervised]
   paper: "https://doi.org/10.1109/TMI.2021.3101363"
   note: "A β-CycleGAN from optimal-transport theory for proper feature-space disentanglement, with convolutional block attention (CBAM) layers in the generator focusing on metal artifacts; achieves better metal artifact reduction while preserving original detail texture, without paired metal-free and metal-corrupted images."
 
 - id: "adain-tunable-cyclegan"
   title: "AdaIN-Based Tunable CycleGAN for Efficient Unsupervised Low-Dose CT Denoising"
   year: 2021
-  venue: "IEEE Trans. Comput. Imaging"
+  venue: "TCI"
   topics: [low-dose, self-supervised]
   paper: "https://doi.org/10.1109/TCI.2021.3050266"
   note: "A single-generator tunable CycleGAN using adaptive instance normalization (AdaIN) layers: the baseline low-to-routine-dose generator switches to high-to-low-dose by changing only the AdaIN code, minimizing extra memory and weights, and interpolating AdaIN codes explores intermediate denoising levels; about half the parameters of prior CycleGAN methods with better performance."

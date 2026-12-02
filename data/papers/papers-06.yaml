@@ -13,7 +13,7 @@
   title: "Multi-Material Decomposition Using Spectral Diffusion Posterior Sampling"
   year: 2025
   venue: "TBME"
-  topics: [spectral]
+  topics: [spectral, diffusion]
   paper: "https://doi.org/10.1109/TBME.2025.3543747"
   note: "One unsupervised diffusion prior combined with any analytic physical system model, plus jumpstart sampling, Jacobian approximation and multi-step likelihood updates, for one-step reconstruction and multi-material decomposition; mean density error below 1% in uniform regions."
 
@@ -38,7 +38,7 @@
   title: "Reference-Free Learning-Based Similarity Metric for Motion Compensation in Cone-Beam CT"
   year: 2022
   venue: "PMB"
-  topics: [dynamic]
+  topics: [dynamic, cbct, geometry]
   paper: "https://doi.org/10.1088/1361-6560/ac749a"
   note: "DL-VIF is a reference-free similarity metric learned by a CNN from motion-artifact features in real anatomy, embedded in an autofocus motion-compensation framework; it beats gradient entropy on post-compensation SSIM gain and variance in simulation and cadaver studies."
 

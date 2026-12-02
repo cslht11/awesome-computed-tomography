@@ -57,32 +57,37 @@
   topics: [sparse-view, self-supervised]
   paper: "https://arxiv.org/abs/2607.10898"
   note: "Unified framework decomposing splitting-based self-supervised sparse-view CT into partitioning, preprocessing and inference; multi-partition splitting and alternative inference; validated on simulated LoDoPaB-CT and real 2DeteCT data."
+# ml-spnp: code link https://github.com/antoinedepaepe/ml-spnp returned 404 on 2026-11-10, re-verified still 404 at 18:45 CST the same day (announced, not yet live) - code field stays blank until the repo goes live.
 - id: "ml-spnp"
   abbr: "ML-SPnP"
   title: "Multilevel Stochastic Plug-and-Play for Sparse-View CT Reconstruction"
   year: 2026
   topics: [sparse-view, unrolling]
   paper: "https://arxiv.org/abs/2606.24567"
-  note: "Multilevel stochastic Plug-and-Play on wavelet multiresolution spaces for sparse-view CT; comparable quality to stochastic PnP with less reconstruction time; convergence guarantees. Code link https://github.com/antoinedepaepe/ml-spnp returned 404 on 2026-11-10, re-verified still 404 at 18:45 CST the same day (announced, not yet live) - code field stays blank until the repo goes live."
+  note: "Multilevel stochastic Plug-and-Play on wavelet multiresolution spaces for sparse-view CT; comparable quality to stochastic PnP with less reconstruction time; convergence guarantees."
 - id: "psct-net"
   abbr: "PSCT-Net"
   title: "PSCT-Net: Geometry-Aware Pediatric Skull CT Reconstruction via Differentiable Back-Projection and Attention-Guided Refinement"
   year: 2026
+  venue: "MICCAI Workshop"
   topics: [sparse-view, cbct]
   paper: "https://arxiv.org/abs/2606.19867"
-  code: "https://dydevelop.github.io/PSCT-Net/"
+  code: "https://github.com/DYDevelop/PSCT-Net"
+  project: "https://dydevelop.github.io/PSCT-Net/"
   note: "Accepted at MICCAI Workshop 2026 (PedAItrics). Geometry-aware 3D pediatric skull CT from sparse bi-planar X-rays via differentiable back-projection, attention-guided projection and bidirectional Mamba; private PedSkull-CT cohort."
 - id: "tracing-oracle"
   abbr: "TrO"
   title: "Tracing the Oracle: Improving Diffusion Timestep Scheduling for 3D CT Reconstruction"
   year: 2026
+  venue: "ECML PKDD"
   topics: [diffusion, sparse-view]
-  paper: "https://arxiv.org/abs/2606.06236"
+  paper: "https://doi.org/10.1007/978-3-032-37654-1_33"
   note: "Accepted to ECML-PKDD 2026. Plug-and-play diffusion timestep scheduling via dynamic programming against a densely-sampled oracle trajectory; combined with DDS, improves 3D CT fidelity and efficiency, especially with at most 10 sampling steps."
 - id: "gradient-step-pnp-dental"
   abbr: "Gradient Step PnP Dental CBCT"
   title: "Gradient Step Plug-and-Play Model for Dental Cone-Beam CT Reconstruction"
   year: 2026
+  venue: "ICIFXCT"
   topics: [cbct, unrolling]
   paper: "https://arxiv.org/abs/2605.28124"
   note: "CT Meeting 2026. Gradient-step denoiser trained on simulated noisy fan-beam acquisitions, integrated into a plug-and-play gradient-step algorithm for dental CBCT; validated on synthetic data and qualitatively on real images."
@@ -90,8 +95,9 @@
   abbr: "FAST-DIP"
   title: "Fractional-gradient Sparsity with Autoencoding Sequential Deep Image Prior for 3D CT Reconstruction"
   year: 2026
+  venue: "CVPRW"
   topics: [sparse-view, self-supervised]
-  paper: "https://arxiv.org/abs/2605.24670"
+  paper: "https://openaccess.thecvf.com/content/CVPR2026W/VISION26/html/Yuan_Fractional-Gradient_Sparsity_with_Autoencoding_Sequential_Deep_Image_Prior_for_3D_CVPRW_2026_paper.html"
   note: "Fractional l1/l2 gradient sparsity along slices with autoencoding sequential DIP for 3D CT; explicit inter-slice consistency with monotonic-descent and convergence analysis; improves over existing DIP approaches."
 - id: "frequencyct"
   abbr: "FrequencyCT"
@@ -99,8 +105,7 @@
   year: 2026
   topics: [low-dose, self-supervised]
   paper: "https://arxiv.org/abs/2605.10583"
-  code: "https://github.com/yqx7150/FrequencyCT"
-  note: "First zero-shot self-supervised pseudo-sample generation in the frequency domain for LDCT denoising (regional low-frequency anchoring, phase-preserving high-frequency perturbations); evaluated on multiple public and real datasets."
+  note: "First zero-shot self-supervised pseudo-sample generation in the frequency domain for LDCT denoising (regional low-frequency anchoring, phase-preserving high-frequency perturbations); evaluated on multiple public and real datasets. Code announced, not yet released."
 - id: "neighbor2inverse"
   abbr: "Neighbor2Inverse"
   title: "Neighbor2Inverse: Self-Supervised Denoising for Low-Dose Region-of-Interest Phase Contrast CT"
@@ -148,17 +153,19 @@
 - id: "hybrid-2d-3d-cnn"
   abbr: "Hybrid 2D-3D CNN"
   title: "Artifact Reduction in Undersampled 3D Cone-Beam CTs using a Hybrid 2D-3D CNN Framework"
-  year: 2026
+  year: 2025
+  venue: "IEEE NSS/MIC"
   topics: [sparse-view, cbct]
-  paper: "https://arxiv.org/abs/2602.08727"
+  paper: "https://doi.org/10.1109/NSS/MIC/RTSD57106.2025.11287452"
   code: "https://github.com/J-3TO/2D-3DCNN_sparseview/"
   note: "IEEE NSS/MIC/RTSD 2025 (DOI 10.1109/NSS/MIC/RTSD57106.2025.11287452). Hybrid 2D-3D CNN (2D U-Net slice features + 3D decoder) for artifact reduction in undersampled 3D CBCT; substantially improves inter-slice consistency with low overhead."
 - id: "principled-confidence-ct"
   abbr: "Principled Confidence Estimation"
   title: "Principled Confidence Estimation for Deep Computed Tomography"
   year: 2026
+  venue: "ICML"
   topics: [other]
-  paper: "https://arxiv.org/abs/2602.05812"
+  paper: "https://proceedings.mlr.press/v306/gatzner26a.html"
   note: "Principled confidence estimation for deep CT reconstruction via sequential likelihood mixing, with theoretical coverage guarantees; deep methods yield substantially tighter confidence regions than classical ones and enable hallucination detection."
 - id: "vsgc"
   abbr: "VSGC"
@@ -172,8 +179,9 @@
   abbr: "DuFal"
   title: "DuFal: Dual-Frequency-Aware Learning for High-Fidelity Extremely Sparse-view CBCT Reconstruction"
   year: 2026
+  venue: "TMLR"
   topics: [sparse-view, cbct]
-  paper: "https://arxiv.org/abs/2601.15416"
+  paper: "https://openreview.net/forum?id=2wAZjAtK16"
   note: "Published in Transactions on Machine Learning Research (TMLR, J2C Certification). Dual-frequency-aware learning with global/local high-frequency-enhanced Fourier neural operators; significantly outperforms SOTA in high-frequency anatomical preservation on LUNA16 and ToothFairy under extremely sparse views."
 - id: "flic"
   abbr: "FLIC"

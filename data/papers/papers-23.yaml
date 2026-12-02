@@ -3,7 +3,7 @@
   abbr: "FDA-Recon"
   title: "FDA-Recon: Faithful and Data-Adaptive Reconstruction for Limited-Angle CBCT"
   year: 2026
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, cbct]
   paper: "https://doi.org/10.1109/TIM.2026.3679175"
   note: "An unsupervised three-stage method — target-to-source data adaptation, source-data image restoration, and prior-image-constrained target-domain fidelity reconstruction — with deep learning and spiral-Mamba in the first two stages; validated on real head-and-neck data for artifact reduction and structure recovery."
@@ -21,7 +21,7 @@
   abbr: "MsDu-Nets"
   title: "Multistage Dual-Domain Networks With Informative Prior and Self-Augmentation for Dual-Energy Limited-Angle CT Reconstruction"
   year: 2024
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, spectral]
   paper: "https://doi.org/10.1109/TIM.2024.3413140"
   note: "A multistage dual-domain network connecting sinogram and image domains per stage via FBP, with an informative prior from concatenating dual-energy projection data with Parker-weighted backprojection reconstructions and self-augmentation mitigating streak artifacts; requires only 180° scans."
@@ -30,7 +30,7 @@
   abbr: "MJCNet"
   title: "Coarse-to-Fine Learning for Planning CT-Enhanced Limited-Angle CBCT Reconstruction"
   year: 2024
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, cbct]
   paper: "https://doi.org/10.1109/TIM.2024.3406810"
   note: "A multidimensional joint cascaded network (MJCNet): a coarse 2D stage with two encoders removes artifacts slice by slice using planning-CT priors, and a refinement 3D dense attention network improves detail and removes inter-slice artifacts."
@@ -39,7 +39,7 @@
   abbr: "LARGE-DiffNet"
   title: "Cone-Beam Computed Tomography Limited-Angle Image Reconstruction Using Planning CT-Guided Deep Diffusion Model"
   year: 2025
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, cbct, diffusion]
   paper: "https://doi.org/10.1109/TIM.2025.3568976"
   note: "Unlike handcrafted regularizers (local smoothness, sparsity), a planning-CT-guided deep diffusion model learns distribution-level priors of ideal CBCT images; validated on clinical CBCT data for limited-angle image quality and registration accuracy in image-guided radiotherapy."
@@ -48,7 +48,7 @@
   abbr: "SPEAR-Net"
   title: "SPEAR-Net: Self-Prior Enhanced Artifact Removal Network for Limited-Angle DECT"
   year: 2023
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, spectral]
   paper: "https://doi.org/10.1109/TIM.2023.3260280"
   note: "With IP-Net, two DIP-Nets and DSP-Net, SPEAR-Net exploits dual quarter-scan priors and completes limited-angle projections via forward projection, for self-prior enhanced artifact removal in limited-angle dual-energy CT."
@@ -57,7 +57,7 @@
   abbr: "TIME-Net"
   title: "TIME-Net: Transformer-Integrated Multi-Encoder Network for limited-angle artifact removal in dual-energy CBCT"
   year: 2023
-  venue: "Med. Image Anal."
+  venue: "Med Image Anal"
   topics: [limited-angle, cbct, spectral]
   paper: "https://doi.org/10.1016/j.media.2022.102650"
   note: "Three encoders (image, prior, Transformer), low- and high-energy decoders, and a feature fusion module compressing features into a compact shared representation for differential learning; two complementary quarter scans yield high-quality dual-energy CBCT, with virtual non-contrast imaging and iodine quantification demonstrated as clinical applications."
@@ -66,7 +66,7 @@
   abbr: "LWCDNet"
   title: "LWCDNet: An Interpretable Learning Weighted Convolutional Dictionary Network for Metal Artifact Reduction in CT Images"
   year: 2025
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [metal-artifact]
   paper: "https://doi.org/10.1109/TIM.2025.3555697"
   note: "An interpretable network built on the iterative soft-thresholding algorithm, with learned weighted convolutional dictionary units representing artifact features, a lightweight residual network improving tissue attenuation recovery, and metal-mask-based discriminative representation and constraints across components; validated on synthetic and clinical datasets."
@@ -75,7 +75,7 @@
   abbr: "DCDL-GS"
   title: "Deep convolutional dictionary learning network for sparse view CT reconstruction with a group sparse prior"
   year: 2024
-  venue: "Comput. Methods Programs Biomed."
+  venue: "CMPB"
   topics: [sparse-view]
   paper: "https://doi.org/10.1016/j.cmpb.2024.108010"
   note: "An interpretable deep iterative model (DCDL-GS) integrating projection data with image priors, combining convolutional dictionary learning with a non-local group sparse prior inside a statistical iterative reconstruction framework, with a new group thresholding operation, FBP reconstruction and fast sliding-window non-local similarity operations."
@@ -84,7 +84,7 @@
   abbr: "MVSS-PCR"
   title: "MVSS-PCR: A Multiview Subsampling Approach With Prior-Constrained Reconstruction for Self-Supervised CT Denoising"
   year: 2026
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [low-dose, self-supervised]
   paper: "https://doi.org/10.1109/TIM.2026.3671923"
   note: "Multiview sinogram subsampling (MVSS) aggregates multi-view sinograms to improve training-target alignment and mitigate pixel misalignment in self-supervised subsampling, a globally-searched non-local means module compensates for convolutions' weak long-range modeling to provide higher-quality training targets, and a prior-constrained iterative reconstruction framework with adaptive step adjustment ensures data consistency, fine-structure recovery and faster convergence."

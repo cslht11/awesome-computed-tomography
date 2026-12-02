@@ -3,7 +3,7 @@
   abbr: "PRIOR"
   title: "PRIOR: Prior-Regularized Iterative Optimization Reconstruction For 4D CBCT"
   year: 2022
-  venue: "IEEE J. Biomed. Health Inform."
+  venue: "JBHI"
   topics: [cbct, dynamic]
   paper: "https://doi.org/10.1109/JBHI.2022.3201232"
   note: "Combining physics-based modeling with data-driven methods for severely streaky 4D CBCT, where each phase has extremely sparse projections; the dedicated PRIOR-Net mines static information from a prior image reconstructed from fully sampled projections to improve each phase, validated on simulated and clinical 4D CBCT with good streak suppression, soft-tissue recovery and detail preservation."
@@ -30,7 +30,7 @@
   abbr: "SEA-Net"
   title: "SEA-Net: Structure-Enhanced Attention Network for Limited-Angle CBCT Reconstruction of Clinical Projection Data"
   year: 2023
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, cbct]
   paper: "https://doi.org/10.1109/TIM.2023.3318712"
   note: "For limited-angle CBCT from real clinical projection data, comparing image-domain, data-domain and hybrid deep learning approaches, SEA-Net uses a dedicated structure-enhancement subnetwork for texture preservation and spatial attention to highlight regions tied to the non-uniform wedge-artifact distribution; claimed as the first feasibility study of limited-angle CBCT on clinical projection data."
@@ -39,7 +39,7 @@
   abbr: "Cas-PRED"
   title: "Cas-PRED: A Limited-Angle Cone Beam CT Reconstruction Research Based on Prior Information"
   year: 2024
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [limited-angle, cbct]
   paper: "https://doi.org/10.1109/TIM.2023.3335513"
   note: "A cascaded prior residual encoder-decoder network using full-angle CT reconstructions as prior information to guide training, addressing noise and artifacts from limited-angle data and the cost of cone-beam forward/backprojection in conventional iterative (e.g. total variation) reconstruction; reports PSNR 33.69 ± 0.90 dB, SSIM 0.9557 ± 0.0029, RMSE 22.73 ± 1.56 on [0°, 150°] reconstructions."
@@ -74,6 +74,6 @@
   title: "Metal artifact reduction in 2D CT images with self-supervised cross-domain learning"
   year: 2021
   venue: "PMB"
-  topics: [metal-artifact]
+  topics: [metal-artifact, self-supervised]
   paper: "https://doi.org/10.1088/1361-6560/ac195c"
   note: "A self-supervised cross-domain framework removing the need for perfectly paired metal-artifact and clean CT images of identical anatomy: the network first restores the metal-trace region (from forward-projecting the metal mask) in the metal-free sinogram, a new FBP reconstruction loss encourages more complete completion, and a residual-learning image refinement module reduces secondary artifacts; metal-trace replacement with a CNN prior sinogram preserves detail and fidelity."

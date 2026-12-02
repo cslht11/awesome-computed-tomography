@@ -1,6 +1,6 @@
 # Batch: WANG-AXIS team sweep #1（中文速读，忠实翻译，技术术语/缩写保留英文）。
 uswin-limited-angle-cardiac: >-
-  U-Swin 将 U-Net 与 Swin transformer 结合用于有限角度心脏 CT：U-Net 恢复因投影缺失而丢失的结构，transformer 捕捉全局特征分布。在合成 XCAT 数据与临床 Stanford COCA 心脏 CT 数据上，该方法在 120° 与 90° 有限角度下均优于已有深度学习方法，有望更好地“冻结”跳动的心脏。
+  U-Swin 将 U-Net 与 Swin transformer 结合用于有限角心脏 CT：U-Net 恢复因投影缺失而丢失的结构，transformer 捕捉全局特征分布。在合成 XCAT 数据与临床 Stanford COCA 心脏 CT 数据上，该方法在 120° 与 90° 有限角下均优于已有深度学习方法，有望更好地“冻结”跳动的心脏。
 
 lama-dual-domain-sparse-view: >-
   LAMA 是从变分模型导出的可学习交替极小化算法，其非光滑非凸正则项在图像域和正弦图域均被参数化为深度网络。结合平滑技术与残差学习，该方法声称复杂度更低、内存效率更高、具有可证明的收敛性，并在多个基准 CT 数据集上大幅优于现有方法。

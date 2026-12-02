@@ -18,7 +18,7 @@
 - id: "photon-counting-learned-forward"
   title: "Photon-Counting CT Reconstruction With a Learned Forward Operator"
   year: 2022
-  venue: "IEEE Trans. Comput. Imaging"
+  venue: "TCI"
   topics: [spectral]
   paper: "https://doi.org/10.1109/TCI.2022.3183405"
   code: "https://github.com/emastr/learned_ct_reconstruction"
@@ -27,8 +27,8 @@
 - id: "helical-learned-primal-dual"
   title: "3D Helical CT Reconstruction With a Memory Efficient Learned Primal-Dual Architecture"
   year: 2024
-  venue: "IEEE Trans. Comput. Imaging"
-  topics: [low-dose, helical]
+  venue: "TCI"
+  topics: [low-dose, helical, unrolling]
   paper: "https://doi.org/10.1109/TCI.2024.3463485"
   note: "Adapts the Learned Primal-Dual architecture to 3D helical CT by splitting the helical trajectory into segments and applying unrolled LPD iterations per segment, enabling training and testing on full-size low-dose clinical data on a single 24GB GPU — claimed as the first unrolled deep-learning architecture applied to such data."
 
@@ -36,7 +36,7 @@
   title: "Sparse view tomographic reconstruction of elongated objects using learned primal-dual networks"
   year: 2025
   venue: "Eng. Appl. Artif. Intell."
-  topics: [sparse-view]
+  topics: [sparse-view, unrolling]
   paper: "https://doi.org/10.1016/j.engappai.2025.112295"
   note: "Learned iterative reconstruction with Learned Primal-Dual networks for sequential-scan geometry, accumulating information across adjacent slices rather than reconstructing each slice alone; with only five source positions, log reconstruction is accurate enough to identify knots, heartwood and sapwood, assessed by a knot-segmentation U-Net. Publisher title uses 'learned primal-dual networks' (KTH list abbreviated it to 'learned-dual')."
 

@@ -43,7 +43,7 @@
 
 - id: "dm4ct"
   abbr: "DM4CT"
-  title: "DM4CT: Benchmarking Diffusion Models for CT Reconstruction"
+  title: "DM4CT: Benchmarking Diffusion Models for Computed Tomography Reconstruction"
   year: 2026
   venue: "ICLR"
   topics: [diffusion, survey]
@@ -61,7 +61,7 @@
 
 - id: "gr-gaussian"
   abbr: "GR-Gaussian"
-  title: "GR-Gaussian: Graph-Based Radiative Gaussian Splatting for Sparse-View Tomography"
+  title: "GR-Gaussian: Graph-Based Radiative Gaussian Splatting for Sparse-View Tomographic Reconstruction"
   year: 2026
   venue: "TCI"
   topics: [gaussian, sparse-view]
@@ -113,7 +113,7 @@
 
 - id: "diffnaf"
   abbr: "DiffNAF"
-  title: "Iterative Diffusion-Refined Neural Attenuation Fields for Multi-Source Stationary Tomography"
+  title: "Iterative Diffusion-Refined Neural Attenuation Fields for Multi-Source Stationary CT Reconstruction: NAF Meets Diffusion Model"
   year: 2026
   venue: "TCI"
   topics: [inr, diffusion]
@@ -131,7 +131,7 @@
 
 - id: "spener"
   abbr: "Spener"
-  title: "Unsupervised Self-Prior Embedding Neural Representation for Sparse-View CT Reconstruction"
+  title: "Unsupervised Self-Prior Embedding Neural Representation for Iterative Sparse-View CT Reconstruction"
   year: 2025
   venue: "AAAI"
   topics: [inr, sparse-view, self-supervised]
@@ -158,6 +158,7 @@
 - id: "data-driven-filter-design-in-fbp-transforming-ct-reconstru"
   title: "Data-Driven Filter Design in FBP: Transforming CT Reconstruction with Trainable Fourier Series"
   year: 2024
+  venue: "ICIFXCT"
   topics: [unrolling]
   paper: "https://arxiv.org/abs/2401.16039"
   code: "https://github.com/sypsyp97/Trainable-Fourier-Series"
@@ -199,7 +200,7 @@
 
 - id: "epi-naf"
   abbr: "Epi-NAF"
-  title: "Epi-NAF: Enhancing Neural Attenuation Fields for Limited-Angle CT with Epipolar Consistency"
+  title: "EPI-NAF: Enhancing Neural Attenuation Fields for Limited-Angle CT with Epipolar Consistency Conditions"
   year: 2025
   venue: "ISBI"
   topics: [inr, limited-angle, geometry]
@@ -208,6 +209,7 @@
 - id: "extreme-few-view-ct-reconstruction-using-deep-inference"
   title: "Extreme Few-view CT Reconstruction using Deep Inference"
   year: 2019
+  venue: "NeurIPS Workshop"
   topics: [sparse-view]
   paper: "https://arxiv.org/abs/1910.05375"
 
@@ -293,7 +295,7 @@
   code: "https://github.com/yqx7150/SWORD"
 
 - id: "synergizing-physics-model-based-and-data-driven-methods-fo"
-  title: "Synergizing Physics/Model-based and Data-driven Methods for Low-Dose CT"
+  title: "Physics-/Model-Based and Data-Driven Methods for Low-Dose Computed Tomography: A survey"
   year: 2023
   venue: "SPM"
   topics: [low-dose]
@@ -618,7 +620,7 @@
 
 - id: "dctr"
   abbr: "DCTR"
-  title: "Dynamic CT Reconstruction From Limited Views With Implicit Neural Representations"
+  title: "Dynamic CT Reconstruction from Limited Views with Implicit Neural Representations and Parametric Motion Fields"
   year: 2021
   venue: "ICCV"
   topics: [inr, dynamic, limited-angle]
@@ -685,7 +687,6 @@
   venue: "ICCV"
   topics: [self-supervised]
   paper: "https://doi.org/10.1109/iccv48922.2021.00197"
-  code: "https://github.com/vccimaging/IntraTomo"
 
 - id: "lmfi"
   abbr: "LMFI"

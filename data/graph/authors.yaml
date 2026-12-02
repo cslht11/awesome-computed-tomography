@@ -10822,3 +10822,33 @@ detector-gap-interpolation:
   - name: Franz Pfeiffer
     openalex_author_id: https://openalex.org/A5022885146
   matched_by: arxiv
+acus:
+  openalex: https://openalex.org/W7236636556
+  authors:
+  - name: Zihan Deng
+    openalex_author_id: https://openalex.org/A5107179998
+  - name: Chuanzhi Xu
+    openalex_author_id: https://openalex.org/A5162887203
+  - name: Quankeng Huang
+    openalex_author_id: https://openalex.org/A5102777534
+  - name: Yujie Liu
+    openalex_author_id: https://openalex.org/A5162860873
+  - name: Zhenzhen Gong
+    openalex_author_id: https://openalex.org/A5060920517
+  - name: Junjie Huang
+    openalex_author_id: https://openalex.org/A5158559625
+  - name: Tianye Niu
+    openalex_author_id: https://openalex.org/A5089612662
+  - name: Lequan Yu
+    openalex_author_id: https://openalex.org/A5012581106
+  matched_by: arxiv
+psf-compensated-cl:
+  openalex: https://openalex.org/W7223797280
+  authors:
+  - name: Chengxiang Wang
+    openalex_author_id: https://openalex.org/A5011852066
+  - name: Wei Bo Yu
+    openalex_author_id: https://openalex.org/A5083293294
+  - name: Baodong Liu
+    openalex_author_id: https://openalex.org/A5004551670
+  matched_by: doi

@@ -239,7 +239,7 @@ integration-of-spectral-ct-with-pet-and-spect-bringing-tissu: >-
   Molecular imaging has been transformed by integrating positron emission tomography (PET) or single-photon emission computed tomography (SPECT) with x-ray computed tomography (CT). Its ability to characterize tissue composition remains underutilized.
 
 intratomo: >-
-  IntraTomo is a self-supervised framework combining a sinogram-prediction module, which represents the density field as a neural network learned from the incomplete sinogram, with a geometry-refinement module using local and non-local priors, applied iteratively.
+  IntraTomo is a self-supervised framework combining a sinogram-prediction module, which represents the density field as a neural network learned from the incomplete sinogram, with a geometry-refinement module using local and non-local priors, applied iteratively. Code announced, not yet released.
 
 iradonmap: >-
   Radon transform is widely used in physical and life sciences and one of its major applications is the X-ray computed tomography (X-ray CT), which is significant in modern health examination. In this paper, we propose a novel unified framework for Radon inversion via deep learning (DL).
@@ -317,7 +317,7 @@ leng-2008: >-
   This paper achieves high temporal resolution (about 100 ms) and streak-free 4D-CBCT by reconstructing each respiratory phase with prior image constrained compressed sensing (PICCS), using a fully sampled prior image to constrain reconstructions from only 10-20 projections.
 
 leveraging-image-editing-foundation-models-for-data-efficien: >-
-  We propose a paradigm shift: reframing artifact reduction as an in-context reasoning task by adapting a general-purpose vision-language diffusion foundation model via parameter-efficient Low-Rank Adaptation (LoRA).
+  We propose a paradigm shift: reframing artifact reduction as an in-context reasoning task by adapting a general-purpose vision-language diffusion foundation model via parameter-efficient Low-Rank Adaptation (LoRA). Code announced, not yet released.
 
 limited-angle-cbct-reconstruction-via-geometry-integrated-cy: >-
   We propose a limited-angle (LA) geometry-integrated cycle-domain (LA-GICD) framework for CBCT reconstruction, comprising two denoising diffusion probabilistic models (DDPMs) connected via analytic cone-beam forward and back projectors.

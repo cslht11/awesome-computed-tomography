@@ -10,7 +10,7 @@
 - id: "task-specific-sampling-sparse-view"
   title: "Learning Task-Specific Sampling Strategy for Sparse-View CT Reconstruction"
   year: 2025
-  venue: "IEEE Trans. Instrum. Meas."
+  venue: "TIM"
   topics: [sparse-view]
   paper: "https://doi.org/10.1109/tim.2025.3554318"
   note: "A multi-task deep learning framework learns optimal sampling strategies per downstream clinical task around a shared reconstruction network, improving imaging quality and downstream performance across scan types and tasks."

@@ -31,7 +31,7 @@
   code: "https://github.com/imamahasane/DACD"
 
 - id: "k-neas-scalable-multi-material-ct-reconstruction-using-neura"
-  title: "$K$-NeAS: Scalable Multi-Material CT Reconstruction Using Neural SDFs"
+  title: "K-NeAS: Scalable Multi-Material CT Reconstruction Using Neural SDFs"
   year: 2026
   venue: "Off-Grid Workshop"
   topics: [spectral]
@@ -83,7 +83,6 @@
   venue: "CVPRW"
   topics: [metal-artifact]
   paper: "https://arxiv.org/abs/2604.05934"
-  code: "https://github.com/ahmetemirdagi/CT-EditMAR"
 
 - id: "unsupervised-metal-artifact-reduction-in-dental-cbct-using-f"
   title: "Unsupervised Metal Artifact Reduction in Dental CBCT using Fine-tuned Cycle-Consistent Adversarial Networks"
@@ -118,7 +117,7 @@
 
 - id: "voxelsynth3d-interpretable-volumetric-image-domain-metal-art"
   abbr: "VoxelSynth3D"
-  title: "VoxelSynth3D: Interpretable Volumetric Image-Domain Metal Artifact Reduction with a Paired Synthetic CLINIC-Metal Benchmark"
+  title: "VoxelSynth3D: Interpretable Volumetric Image-Domain Metal Artifact Reduction with a Paired Synthetic CLINIC Benchmark"
   year: 2026
   venue: "BHI"
   topics: [metal-artifact]
@@ -211,7 +210,7 @@
   title: "Efficient Monte Carlo Based Scatter Artifact Reduction in Cone-Beam Micro-CT"
   year: 2006
   venue: "TMI"
-  topics: [scatter]
+  topics: [scatter, cbct]
   paper: "https://doi.org/10.1109/tmi.2006.872328"
 
 - id: "zhu-2006"
@@ -225,7 +224,7 @@
   title: "A General Framework and Review of Scatter Correction Methods in Cone-Beam CT: Part 2 — Scatter Estimation Approaches"
   year: 2011
   venue: "Med Phys"
-  topics: [scatter, survey]
+  topics: [scatter, survey, cbct]
   paper: "https://doi.org/10.1118/1.3589140"
 
 - id: "maier-2019"
@@ -247,7 +246,7 @@
   title: "Prior Image Constrained Compressed Sensing (PICCS): A Method to Accurately Reconstruct Dynamic CT Images from Highly Undersampled Projection Data Sets"
   year: 2008
   venue: "Med Phys"
-  topics: [dynamic]
+  topics: [dynamic, sparse-view]
   paper: "https://doi.org/10.1118/1.2836423"
 
 - id: "leng-2008"
@@ -261,21 +260,21 @@
   title: "On-the-Fly Motion-Compensated Cone-Beam CT Using an A Priori Model of the Respiratory Motion"
   year: 2009
   venue: "Med Phys"
-  topics: [dynamic]
+  topics: [dynamic, cbct]
   paper: "https://doi.org/10.1118/1.3115691"
 
 - id: "bergner-2010"
   title: "An Investigation of 4D Cone-Beam CT Algorithms for Slowly Rotating Scanners"
   year: 2010
   venue: "Med Phys"
-  topics: [dynamic]
+  topics: [dynamic, cbct]
   paper: "https://doi.org/10.1118/1.3480986"
 
 - id: "gao-2012"
   title: "4D Cone Beam CT via Spatiotemporal Tensor Framelet"
   year: 2012
   venue: "Med Phys"
-  topics: [dynamic]
+  topics: [dynamic, cbct]
   paper: "https://doi.org/10.1118/1.4762288"
 
 - id: "3d-field-of-junctions"
@@ -392,7 +391,6 @@
   venue: "ICLR"
   topics: [sparse-view, inr]
   paper: "https://arxiv.org/abs/2602.02356"
-  code: "https://github.com/Wangduo-Xie/NAB_CT_reconstruction"
 
 - id: "neuromorphic-xray-ct"
   title: "Neuromorphic X-Ray Computed Tomography"
@@ -475,6 +473,7 @@
 - id: "deep-pseudo-proximal-map"
   title: "Deep Pseudo-Proximal Map: A Self-Supervised Data-Fitting Agent for Iterative Reconstruction"
   year: 2026
+  venue: "Asilomar"
   topics: [self-supervised]
   paper: "https://arxiv.org/abs/2609.30727"
 
@@ -841,7 +840,8 @@
   venue: "TCI"
   topics: [self-supervised, sparse-view]
   paper: "https://doi.org/10.1109/tci.2022.3233188"
-  code: "https://educateddip.github.io/docs.educated_deep_image_prior/"
+  code: "https://github.com/educating-dip/educated_deep_image_prior"
+  project: "https://educateddip.github.io/docs.educated_deep_image_prior/"
 
 - id: "multi-scale-learned-iterative-2020"
   title: "Multi-Scale Learned Iterative Reconstruction"

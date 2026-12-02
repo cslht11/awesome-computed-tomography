@@ -47,7 +47,7 @@
   title: "Deep-Learning-Based Metal Artefact Reduction With Unsupervised Domain Adaptation Regularization for Practical CT Images"
   year: 2023
   venue: "TMI"
-  topics: [metal-artifact]
+  topics: [metal-artifact, self-supervised]
   paper: "https://doi.org/10.1109/TMI.2023.3244252"
   note: "Unsupervised domain adaptation regularization (UDAMAR) added to a typical image-domain supervised method, aligning feature spaces to shrink the simulation-to-real artifact gap while learning from labeled simulated and unlabeled real data; beats comparisons on dental and torso data."
 
