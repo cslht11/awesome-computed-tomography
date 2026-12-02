@@ -37,3 +37,26 @@
   topics: [diffusion]
   paper: "https://arxiv.org/abs/2611.29219"
   note: "Known team (2026-11-28 sweep): diffusion posterior sampling deblurring of ultra-high-resolution CT trabecular bone, restoring off-center structural detail and texture-feature reproducibility to isocenter. Diffusion prior trained on isocenter patches from four human femora; reproducible texture features (CCC>0.80) at 90/130/160 mm rise from 13/2/1 to 33/35/29 (KnownBlur) and 40/36/16 (Blind) on a held-out femur. Post-reconstruction deblurring on five femora only. No code."
+
+# Batch: 2026-12-02 sweep papers, batch 2 (3 papers: flowslide-gs, calibgs, lesionguard-ct).
+- id: "flowslide-gs"
+  abbr: "FlowSlide-GS"
+  title: "FlowSlide-GS: Residual-Guided Periodic Gaussian Transport for 4D CT Reconstruction"
+  year: 2026
+  topics: [dynamic, gaussian, sparse-view]
+  paper: "https://arxiv.org/abs/2611.35384"
+  note: "User-approved frontier exception (2026-12-01 sweep): sparse-view 4D-CT reconstruction with shared periodic Gaussian transport for respiratory motion — projection-loss gradients select Gaussian primitives for directional correction, and a masked periodic residual dictionary refines selected phase centers with the shared model frozen, so a local correction does not degrade other phases; a calibration step refines normalized projections from same-phase training residuals. Across 13 public and 10 private cases with prepared or simulated projections, mean volumetric PSNR improves by 1.65 dB (public) and 0.59 dB (private) over the authors' own reproduction of X2-Gaussian. No code."
+- id: "calibgs"
+  abbr: "CalibGS"
+  title: "Self-Calibrating Gaussian Splatting for Sparse-View Cone-Beam CT under Geometric Misalignment"
+  year: 2026
+  topics: [cbct, gaussian, sparse-view]
+  paper: "https://arxiv.org/abs/2611.35796"
+  note: "User-approved frontier exception (2026-12-01 sweep): self-calibrating Gaussian splatting for sparse-view CBCT under geometric misalignment — jointly reconstructs the volume and estimates the shared physical scanner geometry, with residual geometry coordinates decoupling geometric parameters, object-shift compensation removing the geometry-versus-Gaussian ambiguity, and reconstruction-independent epipolar consistency as a complementary constraint. Under large systematic misalignment it beats the strongest baseline by more than 8 dB on simulation data; validated on industrial micro-CT and laboratory CBCT, and the recovered scanner-level geometry can be reused directly for full-view analytical reconstruction. No code."
+- id: "lesionguard-ct"
+  abbr: "LesionGuard-CT"
+  title: "LesionGuard-CT: Task-Constrained Sparse-View Reconstruction for Reliable Pulmonary Nodule Measurement"
+  year: 2026
+  topics: [sparse-view]
+  paper: "https://arxiv.org/abs/2611.36508"
+  note: "User-approved frontier exception (2026-12-01 sweep): task-constrained sparse-view CT reconstruction that pairs projection consistency with lesion-aware constraints so nodule measurement survives reconstruction. On LIDC-IDRI/LUNA16 at 60 views: 36.4 dB PSNR, 0.951 SSIM, 1.04 mm nodule-diameter MAE and 0.790 nodule Dice, beating the strongest comparator FLIC (36.0 dB, 1.23 mm, 0.750); diameter MAE is best at 30-120 views, and removing the lesion term raises MAE to 1.25 mm and missed lesions from 8 to 14. The authors state the results do not establish a dose reduction or clinical deployment readiness. No code."
