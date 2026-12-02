@@ -269,6 +269,14 @@ async function testEnglish() {
   ok("filter: matched text is marked",
     doc.querySelectorAll("#papers-list .p-title mark").length > 0);
 
+  /* A query ranks by relevance: the sort box follows it and says so. */
+  ok("sort: a query switches the sort box to Relevance",
+     doc.getElementById("sort").value === "rel");
+  const help = doc.getElementById("sort-help");
+  ok("sort: the relevance helper shows while a query is active",
+     help && help.hidden === false && /relevance/i.test(help.textContent),
+     help ? help.textContent : "—");
+
   typeInput(win, q, "sparse zzqqzz");
   await wait(150);
   ok("filter: one junk word still returns results (strict AND used to empty the list)",
@@ -295,6 +303,43 @@ async function testEnglish() {
   typeInput(win, gq, "denoising");
   await wait(250);
   ok("top box: a paper match offers \"show all papers\"", !!doc.querySelector("#gres .gall"));
+
+  /* A query also filters the Datasets table (not only papers), with a
+     count and a clear-search button; clearing restores the full table. */
+  doc.querySelector('#tabs button[data-tab="datasets"]').click();
+  const totalDs = doc.querySelectorAll("#t-datasets table tbody tr").length;
+  typeInput(win, q, "LoDoPaB");
+  await wait(150);
+  const shownDs = doc.querySelectorAll("#t-datasets table tbody tr").length;
+  const note = doc.getElementById("note-datasets");
+  ok("datasets tab: a query filters the table",
+     shownDs >= 1 && shownDs < totalDs, shownDs + " of " + totalDs + " rows");
+  ok("datasets tab: the filter note shows the count",
+     note && note.hidden === false && /matched/.test(note.textContent),
+     note ? note.textContent : "—");
+  note.querySelector("button").click();
+  await wait(150);
+  ok("datasets tab: clear-search restores the full table",
+     doc.querySelectorAll("#t-datasets table tbody tr").length === totalDs);
+  ok("datasets tab: the note hides once the query is cleared",
+     note.hidden === true);
+
+  /* Back/forward changes the URL without touching the page: the list must
+     follow the address bar, not the stale query. jsdom refuses
+     history.replaceState on a file:// page (SecurityError), so the plain
+     URL is set with reconfigure instead — the handler under test only
+     reads location.search when popstate fires. */
+  doc.querySelector('#tabs button[data-tab="papers"]').click();
+  typeInput(win, q, "mamba");
+  await wait(150);
+  const filtered = paperTitles(win).length;
+  dom.reconfigure({ url: "http://localhost/" });
+  win.dispatchEvent(new win.PopStateEvent("popstate"));
+  ok("popstate: going back to the plain URL restores the full list",
+     paperTitles(win).length > 300 && paperTitles(win).length > filtered,
+     paperTitles(win).length + " rows (was " + filtered + ")");
+  ok("popstate: the sort box is back to Newest",
+     doc.getElementById("sort").value === "new");
 
   win.close();
 }

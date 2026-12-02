@@ -194,18 +194,6 @@ def js_ui(overlay):
     return dict((k, overlay.ui(k)) for k in sorted(JS_UI))
 
 
-def available():
-    """Language codes that have an overlay file, English first."""
-    if not os.path.isdir(I18N_DIR):
-        return [SOURCE]
-    codes = [os.path.splitext(f)[0] for f in sorted(os.listdir(I18N_DIR))
-             if f.endswith(".yaml")]
-    if SOURCE in codes:
-        codes.remove(SOURCE)
-        codes.insert(0, SOURCE)
-    return codes
-
-
 # ------------------------------------------------------------------ registry
 def languages(meta):
     """The language registry declared in ``data/meta.yaml``.
@@ -226,6 +214,11 @@ def languages(meta):
         e.setdefault("html", code)
         e.setdefault("hreflang", code)
         e.setdefault("og_locale", code)
+        # Open Graph wants a locale with a region ("en_US", "zh_CN"); the
+        # registry in data/meta.yaml still says just "en", so normalise it
+        # here, once, instead of at every head builder.
+        if e["og_locale"] == "en":
+            e["og_locale"] = "en_US"
         # `path` is the URL prefix under the site root: "" for the default
         # language, "<code>/" for the others.
         e.setdefault("path", "" if code == SOURCE else "%s/" % code)

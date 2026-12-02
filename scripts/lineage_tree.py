@@ -117,7 +117,7 @@ def layout(nodes):
         if par is None:
             continue
         px, py, pw, ph = pos[par]
-        cx, cy, cw, ch = pos[n["key"]]
+        cx, cy, cw, _ch = pos[n["key"]]
         x1, y1 = px + pw / 2.0, py + ph
         x2, y2 = cx + cw / 2.0, cy
         bus = (y1 + y2) / 2.0

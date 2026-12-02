@@ -6,6 +6,54 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2026-12-02 — 审计修复 B 批：仓库规则、数据纠错、站点修复、中文 note
+<!-- en: Audit fixes batch B: repository rules, data corrections, site fixes, Chinese notes -->
+
+### 新增
+
+- **第 724 篇论文**：DIP 综述 "Deep Image Prior for Computed Tomography Reconstruction"（arXiv 2602.14709）从 Learning 移入 Papers（综述类论文归属论文库）。
+- **论文中文 note 全覆盖**：补齐 255 条缺失翻译，261 条论文 note 现全部有中文版，缺口归零。
+
+### 删除
+
+- **PR 模板**（`.github/PULL_REQUEST_TEMPLATE.md`），2026-11-30 新增：它与“本列表不接受外部 PR”的规则相抵触，且 2026-10-10 的条目已记录模板被删除。
+- **敏感与损坏文件删除**：删除 `papers_draft.yaml`（含带签名的 token 链接）、`build_supp.py` 与 `import_existing.py`（含本地 Windows 路径与用户名），以及三个无引用且在原位置是坏的工具包采集 shell 脚本（`collect.sh`、`verify.sh`、`verify_core.sh`）。
+
+### 变更
+
+- **CI 的 action 钉到 commit SHA**（`validate.yml`、`deploy.yml`、`links.yml`）：每个 `actions/*` 步骤现钉住完整 commit SHA 并在注释中保留大版本号，不再使用浮动的大版本标签。
+- **部署权限收紧**（`deploy.yml`）：`pages: write` 与 `id-token: write` 现只属于 deploy 作业，build 作业仅有 `contents: read`。手动触发仅限 `main` 分支；部署构建现与验证一样跑 jsdom 页面套件（`test_site_dom.js`）。IndexNow 改从 `site.config.yml` 读取 host 与 key，不再在工作流里另写一份，并以 `--fail-with-body` 推送、失败时显式告警。
+- **`SECURITY.md`**：私密漏洞报告渠道改为邮箱（该 GitHub 功能未开启）；依赖描述现提及 Node.js 与统计 beacon。
+- **许可证**：`LICENSE` 现说明仅适用于代码；`LICENSE-content` 把 `hooks/` 与 `tests/` 列入代码范围。
+- **钩子与维护者措辞**：`hooks/pre-commit` 不再点名旧身份；`MAINTENANCE.md` 现写明列表由 `cslht11` 一人维护，两个被接受的作者邮箱在各处表述一致。
+- **`.gitignore`**：忽略 `node_modules/`、`*.log`、编辑器目录与 CI 生成的 `*-report.txt`；工具工作区模式改为通用写法。
+- **更新日志补记**：下方 2026-11-30 条目，以及英文版 2026-10-16 作者规则条目移至同组最前。
+- **数据纠错**（论文、工具包、数据集）：13 篇已正式发表的论文补上 venue、年份与正式版链接；12 个标题按正式版修正；venue 写法统一；代码链接修正（非官方复现取消链接、空仓库清空）；工具包信息刷新（LION 迁移、VoxPlane 改名、星数与许可证）；中文术语统一，补约 20 个漏标专题。
+- **站点修复**：自定义 404 改绝对路径；96 个自指 `?tab=` 链接改指真实页面；统计脚本覆盖全部页面；数据集 JSON-LD 补 creator 与 license，基准页类型改为 CreativeWork；标题与描述缩短；搜索增加相关度排序、非论文标签过滤、中文查询召回；顶栏增加 Topics 与 Guides 入口；面包屑显示页面名；增加跳到主要内容链接与焦点样式。
+
+### 修复
+
+- **`hooks/pre-push` 白名单**：现接受两个作者邮箱（`cslht11@users.noreply.github.com` 与 `heitieya@163.com`），新分支只检查远端尚无的提交——旧钩子会拒绝所有连接器推送。
+- **`validate.yml` 的 force-push 回退**：推送范围无法确定时，作者检查现先试 `origin/main@{1}..HEAD`，拿不到时全量扫描历史，而非只查末端提交。
+- **链接检查 5xx 重试**（`scripts/check_links.py`）：HTTP 500/502/503 现按网络异常重试，不再一次就报死链；问题定位改用条目 `id`，不再用指向已不存在的 `papers.yaml` 的合并下标；每周 issue 正文不再吞掉 `KNOWN BOT-BLOCKING` 段。
+- **CI 防推广内容回流守卫**（`validate.yml`）：新增一步，推送若加入平台推广内容（规则 2）或提交说明提及平台即失败；论文数据除外，其中相同字母是方法缩写。
+
+## 2026-11-30 — 审计修复 A 批：自定义 404、链接下划线、SECURITY.md
+<!-- en: Audit fixes batch A: custom 404, link underlines, SECURITY.md -->
+
+### 新增
+
+- **自定义 404 页面。**`build_site.py` 现在为缺失页面渲染 `site/404.html`，GitHub Pages 会对任何不匹配的路径返回它。
+- **`SECURITY.md`。**如何报告漏洞，以及构建实际依赖什么。
+- **PR 模板**（`.github/PULL_REQUEST_TEMPLATE.md`），供维护者自己的 PR 使用。（它与“不接受外部 PR”的规则相抵触，已于 2026-12-02 再次删除。）
+
+### 修复
+
+- **正文中的链接加下划线**（`web/styles.css`），链接不再只靠颜色识别。
+- **arXiv 2504.07927 标题**按 v2 标题修正（`data/papers/papers-02.yaml`）。
+- **链接检查白名单**（`scripts/check_links.py`）：5 个对自动化客户端返回 403、但对浏览器正常服务的 URL 前缀，现记为已知反爬，不再每周要求人工复查。
+- **Issue #9 已关闭**——外部用户建议的 COBRA2026 数据集，库中已有。
+
 ## 2026-11-16 — 知识图谱审查第一批：排除 10 篇低价值论文
 <!-- en: Knowledge graph review batch 1: 10 low-value papers excluded -->
 

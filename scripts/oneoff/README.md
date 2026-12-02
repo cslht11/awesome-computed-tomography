@@ -2,7 +2,7 @@
 
 These are the scripts that built the **first version** of the list. They are kept
 for provenance — so that any entry in `data/*.yaml` can be traced back to how it
-was discovered and verified — but they are not part of the normal contribution
+was discovered and verified — but they are not part of the normal maintenance
 workflow. Day-to-day changes only need `scripts/build.py`.
 
 | Script | What it did |

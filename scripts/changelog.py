@@ -326,10 +326,6 @@ def render_entries(entries, repo_url=None, page_lang=None):
     return "\n".join(out)
 
 
-def render_preamble(preamble, repo_url=None):
-    return render_blocks(preamble, repo_url, h_level=3)
-
-
 if __name__ == "__main__":
     try:
         pre, ents = parse()

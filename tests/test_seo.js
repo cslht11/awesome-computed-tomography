@@ -102,6 +102,9 @@ for (const L of LANGS) {
   ok("description equals the meta description",
      metaDesc && metaDesc.replace(/&amp;/g, "&") === cat.description);
   ok("inLanguage", cat.inLanguage === L.hreflang, cat.inLanguage);
+  ok("og:locale is a full locale (en_US / zh_CN) with an alternate",
+     home.includes('<meta property="og:locale" content="' + (L.code === "en" ? "en_US" : "zh_CN") + '">') &&
+     home.includes('<meta property="og:locale:alternate" content="' + (L.code === "en" ? "zh_CN" : "en_US") + '">'));
   ok("license is CC BY-NC-SA 4.0",
      cat.license === "https://creativecommons.org/licenses/by-nc-sa/4.0/");
   ok("dateModified is data's last_updated", cat.dateModified === data.counts.updated,
@@ -244,13 +247,15 @@ for (const L of LANGS) {
     }
     const main = mainOf(h);
     if (resources.includes(url)) {
-      const ds = blocks.find((b) => b["@type"] === "Dataset");
-      if (!ds) { bad.push(url + ": no Dataset JSON-LD"); continue; }
+      /* Benchmarks are challenges, not datasets: CreativeWork. */
+      const wantType = url.includes("/benchmarks/") ? "CreativeWork" : "Dataset";
+      const ds = blocks.find((b) => b["@type"] === wantType);
+      if (!ds) { bad.push(url + ": no " + wantType + " JSON-LD"); continue; }
       const h1 = text((main.match(/<h1>([\s\S]*?)<\/h1>/) || ["", ""])[1]);
       const lede = text((main.match(/<p class="lede">([\s\S]*?)<\/p>/) || ["", ""])[1]);
-      if (ds.name !== h1) bad.push(url + ": Dataset name != h1");
-      if (ds.description !== lede) bad.push(url + ": Dataset description != visible lede");
-      if (ds.url !== url) bad.push(url + ": Dataset url");
+      if (ds.name !== h1) bad.push(url + ": " + wantType + " name != h1");
+      if (ds.description !== lede) bad.push(url + ": " + wantType + " description != visible lede");
+      if (ds.url !== url) bad.push(url + ": " + wantType + " url");
       if (ds.license && !(main.includes('href="' + ds.license + '"') || text(main).includes(ds.license)))
         bad.push(url + ": license not visible");
       [].concat(ds.identifier || []).forEach((id) => {
@@ -475,7 +480,7 @@ for (const L of LANGS) {
  * the nav used to be plain links with no current-state at all.) */
 {
   console.log("\nsub-page nav current section");
-  const SECTION = { graph: "graph", datasets: "datasets", benchmarks: "benchmarks", guides: "learning", topics: "papers",
+  const SECTION = { graph: "graph", datasets: "datasets", benchmarks: "benchmarks", guides: "guides", topics: "topics",
                     toolkits: "toolkits", learning: "learning", teams: "teams" };
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const bad = [];
@@ -530,14 +535,32 @@ for (const L of LANGS) {
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const seen = new Map();
   const dup = [];
+  const tooLong = [];
+  const badTitle = [];
   for (const u of urls) {
     const file = path.join(SITE, u.slice(ORIGIN.length), u.endsWith("/") ? "index.html" : "");
     if (!fs.existsSync(file)) continue;
-    const d = attr(fs.readFileSync(file, "utf8"), /<meta name="description" content="([^"]*)"/);
+    const h = fs.readFileSync(file, "utf8");
+    const d = attr(h, /<meta name="description" content="([^"]*)"/);
     const key = (u.startsWith(ORIGIN + "zh/") ? "zh|" : "en|") + d;
     if (seen.has(key)) dup.push(u + " = " + seen.get(key)); else seen.set(key, u);
+    /* Search results show ~155 characters (English) / ~80 (Chinese) of the
+       decoded text: measure after unescaping, or a "&" (raw "&amp;") would
+       cost four characters it does not cost a reader. */
+    const limit = u.startsWith(ORIGIN + "zh/") ? 80 : 155;
+    const plain = d ? d.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&#39;/g, "'") : "";
+    if (plain && plain.length > limit) tooLong.push(u + ": " + plain.length + " chars");
+    /* Deep pages carry the short suffix; only the two homepages keep the
+       long "title — tagline" form. */
+    if (u !== ORIGIN && u !== ORIGIN + "zh/") {
+      const t = attr(h, /<title>([^<]*)<\/title>/);
+      if (!t || !t.endsWith(" | Awesome CT")) badTitle.push(u + ": " + (t || "no title"));
+    }
   }
   ok("every sitemap page has its own meta description", dup.length === 0, dup.slice(0, 3).join("; ") || (urls.length + " pages"));
+  ok("meta descriptions fit the search snippet (155 en / 80 zh)", tooLong.length === 0, tooLong.slice(0, 3).join("; "));
+  ok("deep-page titles end with the short suffix", badTitle.length === 0, badTitle.slice(0, 3).join("; "));
   for (const L of LANGS) {
     const hubs = urls.filter((u) => new RegExp("^" + ORIGIN + L.prefix + "topics/[^/]+/$").test(u));
     const idx = path.join(SITE, L.prefix, "topics", "index.html");
@@ -547,6 +570,43 @@ for (const L of LANGS) {
        hubs.every((u) => h.includes('href="../' + u.slice((ORIGIN + L.prefix).length) + '"')),
        hubs.length + " topic pages");
   }
+}
+
+/* The custom 404: one bilingual page at the site root, served for any
+ * unknown path. Its links must be root-relative (a relative "./" would
+ * resolve against the missing path), it carries no canonical, hreflang or
+ * og:url, it is noindex, and its switcher links to both homepages. */
+{
+  console.log("\ncustom 404");
+  const f = path.join(SITE, "404.html");
+  ok("404.html written", fs.existsSync(f));
+  const h = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+  const head = h.split("</head>")[0];
+  ok("404: no canonical", !h.includes('rel="canonical"'));
+  ok("404: no hreflang alternates in head", !head.includes('rel="alternate" hreflang='));
+  ok("404: no og:url", !h.includes('property="og:url"'));
+  ok("404: noindex", h.includes('<meta name="robots" content="noindex">'));
+  ok("404: absolute links to the homepages and topics",
+     h.includes('href="/"') && h.includes('href="/zh/"') &&
+     h.includes('href="/topics/"') && h.includes('href="/zh/topics/"'));
+  ok("404: stylesheet is root-relative", h.includes('href="/styles.css?v='));
+  ok("404: skip link", h.includes('class="skip" href="#main"'));
+  ok("404: Chinese section is lang-tagged", h.includes('<section lang="zh-Hans">'));
+  ok("404: switcher links both homepages",
+     h.includes('href="/" hreflang="en"') && h.includes('href="/zh/" hreflang="zh-Hans"'));
+  ok("404: analytics beacon present", h.includes("cloudflareinsights.com/beacon.min.js"));
+}
+
+/* llms.txt lists every public index: the privacy page, the bare topics
+ * index and one graph page per topic. */
+{
+  console.log("\nllms.txt coverage");
+  ok("llms.txt links /privacy/", llms.includes(ORIGIN + "privacy/"));
+  ok("llms.txt links the bare /topics/ index", llms.includes(ORIGIN + "topics/"));
+  const topics = JSON.parse(read("data.json")).topics || [];
+  const missing = topics.filter((t) => !llms.includes(ORIGIN + "graph/topic/" + t.id + "/"));
+  ok("llms.txt links every /graph/topic/<id>/ page", missing.length === 0,
+     missing.map((t) => t.id).join(", ") || (topics.length + " topics"));
 }
 
 console.log("\nacross languages");

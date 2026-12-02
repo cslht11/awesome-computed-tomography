@@ -110,6 +110,39 @@ def free_access(lic):
     return lic in LICENSE_URLS
 
 
+# Source domain -> the organisation that created the dataset, for the
+# Dataset JSON-LD `creator`. Only domains where the host IS the creator
+# are listed: a repository or challenge platform (Zenodo, Kaggle,
+# grand-challenge.org, Hugging Face, Synapse, GitHub, arXiv, doi.org) is
+# a host, not a creator, and no author can be inferred from its URL.
+# The citing paper's authors would be a better source, but the payload
+# carries no authors for papers, so the domain is what can be inferred.
+# Datasets whose domain is not here get no creator; see the build report.
+CREATOR_ORGS = {
+    "cancerimagingarchive.net": "The Cancer Imaging Archive",
+    "aapm.org": "American Association of Physicists in Medicine",
+    "aapm.app.box.com": "American Association of Physicists in Medicine",
+    "fips.fi": "Finnish Inverse Problems Society",
+    "data.bas.ac.uk": "British Antarctic Survey",
+    "nihcc.app.box.com": "NIH Clinical Center",
+    "mosmed.ai": "MosMedData",
+    "image-x.sydney.edu.au": "Image X Institute, University of Sydney",
+    "kits-challenge.org": "KiTS Challenge",
+    "medicaldecathlon.com": "Medical Segmentation Decathlon",
+}
+
+
+def creator_for(*urls):
+    """Organisation name for a dataset's source URL, or None."""
+    for u in urls:
+        if not u:
+            continue
+        host = re.sub(r"^https?://(www\.)?", "", u.strip().lower()).split("/")[0]
+        if host in CREATOR_ORGS:
+            return CREATOR_ORGS[host]
+    return None
+
+
 def doi_of(url):
     m = re.match(r"^https?://(?:dx\.)?doi\.org/(10\.\S+)$", url or "")
     return m.group(1) if m else None
@@ -286,10 +319,25 @@ def paras(text):
     return [x.strip() for x in re.split(r"\n\s*\n", (text or "").strip()) if x.strip()]
 
 
-def head_bits(urls, entry, langs_default, url, title, desc, blocks, origin):
+def analytics_beacon(token, base):
+    """Cloudflare Web Analytics beacon (mirrors scripts/build_site.py's
+    copy; the two cannot share one — this module is imported by it)."""
+    if not token:
+        return ""
+    return ("<script>if(location.hostname===new URL(%s).hostname){"
+            "var s=document.createElement('script');"
+            "s.src='https://static.cloudflareinsights.com/beacon.min.js';"
+            "s.dataset.cfBeacon=JSON.stringify({token:%s});"
+            "document.head.appendChild(s);}</script>"
+            % (json.dumps(base), json.dumps(token)))
+
+
+def head_bits(urls, entry, langs_default, url, title, desc, blocks, origin,
+              langs=None, site_name="", beacon=""):
     """hreflang alternates, Open Graph and JSON-LD blocks for one page.
     ``urls`` is [(hreflang, url)] for every language. ``origin`` is the
     site root the favicon and share image live under."""
+    desc = short_text(desc, 80 if entry["code"] == "zh" else 155)
     bits = ['<link rel="alternate" hreflang="%s" href="%s">' % (esc(hl), esc(u)) for hl, u in urls]
     bits.append('<link rel="alternate" hreflang="x-default" href="%s">' % esc(langs_default))
     bits += ['<meta property="og:type" content="website">',
@@ -297,9 +345,19 @@ def head_bits(urls, entry, langs_default, url, title, desc, blocks, origin):
              '<meta property="og:title" content="%s">' % esc(title),
              '<meta property="og:description" content="%s">' % esc(desc),
              '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    for e in langs or []:
+        if e["code"] != entry["code"]:
+            bits.append('<meta property="og:locale:alternate" content="%s">'
+                        % esc(e["og_locale"]))
+    if site_name:
+        bits.append('<meta property="og:site_name" content="%s">' % esc(site_name))
+    bits += ['<meta name="twitter:title" content="%s">' % esc(title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
     bits.append(brand_assets.head_brand(origin))
     for b in blocks:
         bits.append('<script type="application/ld+json">%s</script>' % safe_json(b))
+    if beacon:
+        bits.append(beacon)
     return "\n".join(bits)
 
 
@@ -348,6 +406,7 @@ class Site(object):
         self.code = entry["code"]
         self.lang_base = base + (entry.get("path") or "")
         self.updated = str(updated)
+        self.beacon = analytics_beacon(cfg_site.get("analytics_token"), base)
         self.s = strings(res_cfg, self.code)
         self.topic_ids = topic_ids
         self.topics = dict((t["id"], t) for t in payload["topics"])
@@ -442,12 +501,22 @@ class Site(object):
             return fmt(self.s["titleBenchmark"], short=pg["short"], year=r.get("year") or "")
         modality = (r.get("modality") or "").strip()
         modality_ct = modality if re.search(r"\bCT\b", modality) else (modality + " CT").strip()
-        lic = re.split(r"\s+\(", (r.get("license") or "").strip())[0]
-        key = "titleDataset" if license_known(lic) else "titleDatasetNoLicense"
-        return fmt(self.s[key], short=pg["short"], modality_ct=modality_ct, license=lic)
+        # The title never carries the licence: it belongs in the description
+        # (see resource_desc) and the facts table, not in the page title.
+        return fmt(self.s["titleDatasetNoLicense"], short=pg["short"],
+                   modality_ct=modality_ct, license="")
 
     def resource_desc(self, pg):
-        return short_text(plain(self.note(pg)), 90 if self.code == "zh" else 158)
+        limit = 80 if self.code == "zh" else 155
+        text = plain(self.note(pg))
+        # The licence left the title; keep it visible in the description.
+        r = self.rows_en[(pg["table"], pg["name"])]
+        lic = re.split(r"\s+\(", (r.get("license") or "").strip())[0]
+        if pg["table"] == "datasets" and license_known(lic):
+            suffix = ("许可：%s。" % lic) if self.code == "zh" else ("License: %s." % lic)
+            head = short_text(text, limit - len(suffix))
+            return (head + " " + suffix) if head else suffix
+        return short_text(text, limit)
 
     def resource_body(self, pg, guides_for):
         s, root = self.s, "{{ROOT}}"
@@ -455,7 +524,7 @@ class Site(object):
         out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
                '<a href="%s">%s</a> / <a href="%s%s">%s</a> / %s</p></nav>'
                % (root, esc(s["home"]), root, DATASETS_PATH, esc(s["indexCrumb"]),
-                  esc(self.kind_word(pg))),
+                  esc(pg["name"])),
                "<h1>%s</h1>" % esc(pg["name"]),
                '<p class="lede">%s</p>' % self.h.md_inline(self.note(pg))]
         facts = [(s["factType"], esc(self.kind_word(pg)))]
@@ -549,7 +618,10 @@ class Site(object):
         r_en = self.rows_en[(pg["table"], pg["name"])]
         home = self.lang_base
         ds = {
-            "@context": "https://schema.org", "@type": "Dataset", "@id": url + "#dataset",
+            "@context": "https://schema.org",
+            # A benchmark is a challenge, not a dataset: CreativeWork.
+            "@type": "CreativeWork" if pg["table"] == "benchmarks" else "Dataset",
+            "@id": url + "#dataset",
             "name": pg["name"], "description": plain(self.note(pg)), "url": url,
             "sameAs": [u for u in (r.get("url"), r.get("homepage")) if u],
             "keywords": [str(x) for x in (r.get("tasks") or [])]
@@ -558,10 +630,20 @@ class Site(object):
         }
         if pg["short"] != pg["name"]:
             ds["alternateName"] = pg["short"]
-        if pg["table"] == "datasets" and license_known(r_en.get("license")):
-            ds["license"] = license_url(r_en["license"]) or r_en["license"]
-            if free_access(r_en["license"]):
-                ds["isAccessibleForFree"] = True
+        if pg["table"] == "datasets":
+            creator = creator_for(r.get("url"), r.get("homepage"))
+            if creator:
+                ds["creator"] = {"@type": "Organization", "name": creator}
+            if license_known(r_en.get("license")):
+                ds["license"] = license_url(r_en["license"]) or r_en["license"]
+                if free_access(r_en["license"]):
+                    ds["isAccessibleForFree"] = True
+            elif r.get("url"):
+                # No licence recorded: the source page is the licence's home.
+                ds["license"] = r["url"]
+        elif r.get("url"):
+            # Benchmarks carry no licence field at all; same fallback.
+            ds["license"] = r["url"]
         dois = self.dois(pg)
         if dois:
             ds["identifier"] = ["https://doi.org/" + d for d in dois] if len(dois) > 1 else "https://doi.org/" + dois[0]
@@ -574,7 +656,7 @@ class Site(object):
                             (pg["name"], url)])
         urls, xdef = self.lang_urls(pg["rel"])
         return head_bits(urls, self.entry, xdef, url, title, desc, [crumbs, ds],
-                         self.base)
+                         self.base, self.langs, self.home_name, self.beacon)
 
     # ---------------------------------------------------------- index page
     def resource_table(self, pgs, root, kind, show_note=False, tid=None):
@@ -643,7 +725,7 @@ class Site(object):
         urls, xdef = self.lang_urls(DATASETS_PATH)
         return head_bits(urls, self.entry, xdef, url, title, desc,
                          [crumbs, self.collection_ld(url, title, desc, items)],
-                         self.base)
+                         self.base, self.langs, self.home_name, self.beacon)
 
     # -------------------------------------------------------------- guides
     def guide_members(self, g):
@@ -739,8 +821,9 @@ class Site(object):
             tids.append(base_id if seen[base_id] == 1 else "%s-%d" % (base_id, seen[base_id]))
         anchors = set(x for x in tids if x)
         out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
-               '<a href="%s">%s</a> / <a href="%s%s">%s</a></p></nav>'
-               % (root, esc(s["home"]), root, GUIDES_PATH, esc(s["guidesCrumb"])),
+               '<a href="%s">%s</a> / <a href="%s%s">%s</a> / %s</p></nav>'
+               % (root, esc(s["home"]), root, GUIDES_PATH, esc(s["guidesCrumb"]),
+                  esc(self.g_text(g, "title"))),
                "<h1>%s</h1>" % esc(self.g_text(g, "title")),
                '<p class="updated">%s</p>' % esc(s["updated"]).replace(
                    "{date}", '<time datetime="%s">%s</time>' % (upd, upd))]
@@ -791,6 +874,7 @@ class Site(object):
         org = {"@type": "Organization", "name": self.cfg["title"], "url": self.base}
         art = {"@context": "https://schema.org", "@type": "Article", "@id": url + "#article",
                "headline": self.g_text(g, "title"), "description": desc, "url": url,
+               "image": self.base + "og-image.png",
                "mainEntityOfPage": url, "inLanguage": self.entry["hreflang"],
                "datePublished": str(g.get("published") or self.gdoc.get("published")),
                "dateModified": str(g.get("updated") or self.gdoc.get("updated")),
@@ -799,7 +883,7 @@ class Site(object):
                             (self.g_text(g, "title"), url)])
         urls, xdef = self.lang_urls(rel)
         return head_bits(urls, self.entry, xdef, url, title, desc, [crumbs, art],
-                         self.base)
+                         self.base, self.langs, self.home_name, self.beacon)
 
     def guides_index_body(self):
         s, root = self.s, "{{ROOT}}"
@@ -822,7 +906,7 @@ class Site(object):
         urls, xdef = self.lang_urls(GUIDES_PATH)
         return head_bits(urls, self.entry, xdef, url, title, desc,
                          [crumbs, self.collection_ld(url, title, desc, items)],
-                         self.base)
+                         self.base, self.langs, self.home_name, self.beacon)
 
 
 def i18n_overlay(code):

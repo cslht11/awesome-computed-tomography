@@ -3,9 +3,17 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+node_modules/
+*.log
+.idea/
+.vscode/
 
 # generated site (build artifact, never committed)
 site/
 
-# agent workspace (local only, never published)
-.workbuddy-ai/
+# agent workspaces (local only, never published)
+.*-ai/
+
+# CI-generated link-check reports (rewritten weekly; the checked-in
+# link-report.txt stays tracked — gitignore never applies to it)
+scripts/oneoff/*-report.txt

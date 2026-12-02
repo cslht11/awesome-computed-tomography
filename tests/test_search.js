@@ -126,7 +126,7 @@ eq("terms puts the longest first", S.terms("稀疏视角")[0], "稀疏视角");
 function loadPayload(file) {
   const data = JSON.parse(fs.readFileSync(path.join(SITE, file), "utf8"));
   const topicName = {};
-  (data.topics || []).forEach(function (t) { topicName[t.id] = t.name; });
+  (data.topics || []).forEach(function (t) { topicName[t.id] = t.name + (t.name_zh ? " " + t.name_zh : ""); });
   const m = S.mappers(topicName);
   const all = [];
   ["papers", "toolkits", "datasets", "benchmarks", "learning", "teams"].forEach(function (kind) {
@@ -173,6 +173,17 @@ ok("payload carries the expected sections",
 });
 
 ok("partial CJK query still returns results", S.search(ZH.index, "稀疏视角 zzqqzz").length > 0);
+
+/* The English payload carries the Chinese notes and topic names too, so a
+   Chinese term finds papers on the English site as well (not the whole
+   section — only the papers whose note or topic matches — hence the lower
+   bar than the ZH recall above). */
+[
+  ["稀疏视角", 100], ["低剂量", 40], ["锥束", 40]
+].forEach(function (c) {
+  const n = S.search(EN.index, c[0]).length;
+  ok("EN recall for a Chinese query: " + JSON.stringify(c[0]) + " ≥ " + c[1], n >= c[1], n + " hits");
+});
 
 /* The dropdown covers every section, not only papers. */
 ["LoDoPaB", "TIGRE", "ASTRA"].forEach(function (q) {

@@ -22,6 +22,7 @@
   --fg-faint: #636366;
   --border: #e3e3e8;
   --border-strong: #d2d2d7;
+  --border-control: #8e8e93;
   --accent: #3f51b5;
   --on-accent: #fff;
   --accent-hover: #0051a3;
@@ -55,6 +56,7 @@
   --fg-faint: #98989d;
   --border: #2c2c2e;
   --border-strong: #3a3a3c;
+  --border-control: #6e6e73;
   --accent: #8c9eff;
   --on-accent: #10131f;  /* white on #8c9eff is 2.49:1; this is ~7:1 */
   --accent-hover: #5cb0ff;
@@ -76,6 +78,7 @@
     --fg-faint: #98989d;
     --border: #2c2c2e;
     --border-strong: #3a3a3c;
+  --border-control: #6e6e73;
     --accent: #8c9eff;
     --on-accent: #10131f;  /* white on #8c9eff is 2.49:1; this is ~7:1 */
     --accent-hover: #5cb0ff;
@@ -100,6 +103,7 @@
   --fg-faint: #636366;
   --border: #e3e3e8;
   --border-strong: #d2d2d7;
+  --border-control: #8e8e93;
   --accent: #3f51b5;
   --on-accent: #fff;
   --accent-hover: #0051a3;
@@ -125,6 +129,14 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Skip link: parked off-screen until keyboard focus lands on it. */
+.skip { position: fixed; left: 16px; top: -48px; z-index: 100; background: var(--panel); color: var(--fg); border: 1px solid var(--border-control); border-radius: 8px; padding: 8px 14px; }
+.skip:focus { top: 8px; }
+
+/* Every focusable element shows the same ring; the more specific rules
+   (.p-titletext, .tree-viewport, #gq) keep their own. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 code, .mono { font-family: var(--mono); font-size: .86em; }
 code { background: var(--surface); border-radius: 5px; padding: .1em .35em; }
@@ -262,7 +274,7 @@ html[data-tab] main { min-height: 100vh; }
 #gq {
   width: 100%; height: 32px;
   font: inherit; font-size: 13.5px; color: var(--fg);
-  background: var(--surface); border: 1px solid transparent; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border-control); border-radius: 8px;
   padding: 0 28px 0 30px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%238e8e93' stroke-width='1.6'/%3E%3Cpath d='M11 11l3.5 3.5' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-size: 14px; background-position: 10px 50%;
@@ -321,7 +333,7 @@ kbd {
 .toolbar input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
 select {
   font: inherit; font-size: 13.5px; color: var(--fg);
-  background: var(--surface); border: 1px solid transparent; border-radius: 8px; padding: 4px 8px;
+  background: var(--surface); border: 1px solid var(--border-control); border-radius: 8px; padding: 4px 8px;
 }
 
 .seg { display: inline-flex; background: var(--surface); border-radius: 9px; padding: 2px; }
@@ -342,7 +354,7 @@ select {
 #topics { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 4px; }
 .chip {
   font: inherit; font-size: 13px; color: var(--fg);
-  background: var(--surface); border: 1px solid transparent;
+  background: var(--surface); border: 1px solid var(--border-control);
   border-radius: 99px; padding: 4px 12px; cursor: pointer; white-space: nowrap;
 }
 .chip:hover { background: var(--surface-2); }
@@ -355,6 +367,10 @@ select {
 section[role="tabpanel"] { padding: 10px 0 64px; }
 section[hidden] { display: none; }
 .panel-intro { font-size: 15px; color: var(--fg-muted); margin: 24px 0 4px; max-width: 760px; }
+.sort-help { font-size: 13px; color: var(--fg-muted); }
+.tab-note { font-size: 14px; color: var(--fg-muted); margin: 16px 0 4px; }
+.cl-year { margin: 24px 0; }
+.cl-year summary { cursor: pointer; font-weight: 600; }
 
 /* Section heading for non-paper tabs, taken from the active tab name. */
 #panel-toolkits::before, #panel-datasets::before, #panel-benchmarks::before, #panel-learning::before, #panel-graph::before {
@@ -705,17 +721,17 @@ li.team {
 }
 .graph-bar input[type="search"] {
   font: 400 14.5px var(--sans); color: var(--fg);
-  background: var(--surface); border: 1px solid var(--border);
+  background: var(--surface); border: 1px solid var(--border-control);
   border-radius: 8px; padding: 7px 11px; min-width: 230px;
 }
 .graph-bar select {
   font: 400 14px var(--sans); color: var(--fg);
-  background: var(--surface); border: 1px solid var(--border);
+  background: var(--surface); border: 1px solid var(--border-control);
   border-radius: 8px; padding: 6px 8px;
 }
 .graph-bar button, .gp-actions button {
   font: 500 13.5px var(--sans); color: var(--fg);
-  background: var(--surface); border: 1px solid var(--border-strong);
+  background: var(--surface); border: 1px solid var(--border-control);
   border-radius: 8px; padding: 6px 12px; cursor: pointer;
 }
 .graph-bar button:hover, .gp-actions button:hover { border-color: var(--accent); }
@@ -810,7 +826,7 @@ li.team {
 .tree-btns { display: inline-flex; gap: 6px; flex: none; }
 .tree-btn {
   min-width: 40px; height: 40px; padding: 0 12px;
-  border: 1px solid var(--border-strong); border-radius: 10px;
+  border: 1px solid var(--border-control); border-radius: 10px;
   background: var(--panel); color: var(--fg);
   font: 600 15px var(--sans); cursor: pointer;
 }

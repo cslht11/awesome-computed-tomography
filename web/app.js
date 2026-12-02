@@ -24,7 +24,7 @@
   function ensurePaperIndex() {
     if (paperIndex) { return paperIndex; }
     var topicName = {};
-    DATA.topics.forEach(function (t) { topicName[t.id] = t.name; });
+    DATA.topics.forEach(function (t) { topicName[t.id] = t.name + (t.name_zh ? " " + t.name_zh : ""); });
     paperIndex = S.build(DATA.papers, S.mappers(topicName).papers);
     return paperIndex;
   }
@@ -62,6 +62,13 @@
     }
     return s;
   }
+
+  /* The page's language. data/i18n/*.yaml has no keys for the link labels
+     or the relevance helper, so those live here as a small map. */
+  var IS_ZH = document.documentElement.lang === "zh-Hans";
+  var LINK_LABEL = IS_ZH
+    ? { paper: "论文", code: "代码", project: "项目", data: "数据" }
+    : { paper: "paper", code: "code", project: "project", data: "data" };
 
   var state = {
     tab: "papers",
@@ -295,6 +302,10 @@
         yl.className = "year-sep";
         var yh = document.createElement("h2");
         yh.textContent = String(p.year);
+        /* A space between the year and its count: the two are one text run
+           ("2026187") without it, for copy and for screen readers. The
+           visual gap stays the CSS margin on .n. */
+        yh.appendChild(document.createTextNode(" "));
         var yn = document.createElement("span");
         yn.className = "n";
         yn.textContent = perYear[p.year];
@@ -367,7 +378,7 @@
         a2.target = "_blank";
         a2.rel = "noopener";
         a2.className = k;
-        a2.textContent = k;
+        a2.textContent = LINK_LABEL[k] || k;
         links.appendChild(a2);
       });
       li.appendChild(links);
@@ -379,6 +390,21 @@
     listEl.appendChild(frag);
     countEl.textContent = rows.length;
     emptyEl.hidden = rows.length !== 0;
+    syncTopicCounts(rows);
+  }
+
+  /* Topic-chip counts follow the current filter: with no filter the rows
+     are all papers, so the counts are the totals — one code path covers
+     both states. */
+  function syncTopicCounts(rows) {
+    var perTopic = {};
+    rows.forEach(function (p) {
+      (p.topics || []).forEach(function (id) { perTopic[id] = (perTopic[id] || 0) + 1; });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#topics .chip"), function (b) {
+      var n = b.querySelector(".n");
+      if (n) n.textContent = perTopic[b.dataset.topic] || 0;
+    });
   }
 
   function text(s) { return document.createTextNode(s); }
@@ -488,21 +514,24 @@
   }
 
   function renderDatasets() {
+    var rows = filterRows(DATA.datasets, "datasets");
     renderTable(document.getElementById("t-datasets"),
       [{ label: t("tableDataset", "Dataset") }, { label: t("tableModality", "Modality") },
        { label: t("tableTasks", "Tasks"), cls: "tasks" },
        { label: t("tableLicense", "License"), cls: "lic" },
        { label: t("tableNotes", "Notes"), cls: "note" }],
-      DATA.datasets.map(function (d) {
+      rows.map(function (d) {
         var nm = resourceName(d);
         return ["@@HTML@@" + nm, d.modality || "-",
                 (d.tasks || []).join(", ") || "-",
                 d.license || "-", "@@HTML@@" + mdInline(d.note)];
       }));
+    setTabNote("datasets", DATA.datasets.length, rows.length);
   }
 
   function renderBenchmarks() {
     var rows = DATA.benchmarks.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    rows = filterRows(rows, "benchmarks");
     renderTable(document.getElementById("t-benchmarks"),
       [{ label: t("tableBenchmark", "Benchmark / Challenge") },
        { label: t("tableYear", "Year"), cls: "n" },
@@ -513,6 +542,7 @@
         return ["@@HTML@@" + nm, b.year == null ? "-" : String(b.year),
                 (b.tasks || []).join(", ") || "-", "@@HTML@@" + mdInline(b.note)];
       }));
+    setTabNote("benchmarks", DATA.benchmarks.length, rows.length);
   }
 
   function renderLearning() {
@@ -521,6 +551,18 @@
       return (order[a.type] || 9) - (order[b.type] || 9) ||
              (a.label || a.name).localeCompare(b.label || b.name);
     });
+    var G = DATA.guides;
+    var gItems = (G && G.items) || [];
+    var total = rows.length + gItems.length;
+    rows = filterRows(rows, "learning");
+    if (state.q) {
+      var gt = S.terms(state.q);
+      gItems = gItems.filter(function (g) {
+        var hay = S.fold((g.title || "") + " " + (g.note || ""));
+        return gt.some(function (tk) { return hay.indexOf(tk) !== -1; });
+      });
+    }
+    var shown = rows.length + gItems.length;
     var host = document.getElementById("t-learning");
     var cols = [{ label: t("tableResource", "Resource") }, { label: t("tableType", "Type"), cls: "n" },
        { label: t("tableNotes", "Notes"), cls: "note" }];
@@ -530,13 +572,12 @@
         return ["@@HTML@@" + nm, l.type || "-", "@@HTML@@" + mdInline(l.note)];
       }));
     /* The site's own guides, as a small group above the outside resources. */
-    var G = DATA.guides;
     var table = host.querySelector("table");
-    if (!G || !(G.items || []).length || !table) return;
+    if (!G || !gItems.length || !table) { setTabNote("learning", total, shown); return; }
     var lab = function (i) { return ' data-label="' + esc(cols[i].label) + '"'; };
     var html = '<tr class="grp-head"><th colspan="3" scope="rowgroup">' + esc(G.label) +
       ' <a href="' + esc(G.index) + '">' + esc(G.indexLabel) + " \u2192</a></th></tr>" +
-      G.items.map(function (g) {
+      gItems.map(function (g) {
         return "<tr><td" + lab(0) + '><a href="' + esc(g.url) + '">' + esc(g.title) + "</a></td>" +
           '<td class="n"' + lab(1) + ">" + esc(G.kind) + "</td>" +
           '<td class="note"' + lab(2) + ">" + esc(g.note) + "</td></tr>";
@@ -545,6 +586,7 @@
     tb.className = "grp-guides";
     tb.innerHTML = html;
     table.insertBefore(tb, table.querySelector("tbody"));
+    setTabNote("learning", total, shown);
   }
 
   function renderTopics() {
@@ -566,6 +608,49 @@
       b.addEventListener("click", function () { toggleTopic(t.id); });
       host.appendChild(b);
     });
+    syncTopicCounts(selectedPapers());
+  }
+
+  /* Filter a non-papers table by the search query, keeping its own order.
+     The same search core as the paper list (name, note, host), so a
+     Chinese query matches Chinese notes here too. */
+  function filterRows(rows, kind) {
+    if (!state.q) return rows;
+    var topicName = {};
+    DATA.topics.forEach(function (t) { topicName[t.id] = t.name + (t.name_zh ? " " + t.name_zh : ""); });
+    var idx = S.build(rows.map(function (r, i) { return { i: i, r: r }; }),
+                    function (e) { return S.mappers(topicName)[kind](e.r); });
+    var keep = {};
+    S.search(idx, state.q).forEach(function (h) { keep[h.item.i] = true; });
+    return rows.filter(function (r, i) { return keep[i]; });
+  }
+
+  /* "Search … matched N of M" above a filtered table, with a clear-search
+     button. Hidden when there is no query. */
+  function setTabNote(tab, total, shown) {
+    var el = document.getElementById("note-" + tab);
+    if (!el) return;
+    if (!state.q) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = "";
+    el.appendChild(document.createTextNode(
+      IS_ZH ? "搜索“" + state.q + "”命中 " + shown + " / " + total + " 条 "
+            : "Search \u201c" + state.q + "\u201d matched " + shown + " of " + total + " "));
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "link-btn";
+    b.textContent = IS_ZH ? "清除搜索" : "Clear search";
+    b.addEventListener("click", function () {
+      state.q = "";
+      var gq = document.getElementById("gq");
+      if (gq) gq.value = "";
+      var q = document.getElementById("q");
+      if (q) q.value = "";
+      var tag = document.getElementById("qtag");
+      if (tag) tag.hidden = true;
+      apply();
+    });
+    el.appendChild(b);
   }
 
   /* ---------------------------------------------------------------- state */
@@ -615,7 +700,7 @@
     if (push !== false) writeUrl();
   }
 
-  function reset() {
+  function resetState() {
     state.q = "";
     state.topics = [];
     state.type = "all";
@@ -626,8 +711,18 @@
     document.getElementById("from").value = "0";
     document.getElementById("sort").value = "new";
     document.getElementById("has-code").checked = false;
+    var gq = document.getElementById("gq");
+    if (gq) gq.value = "";
+    var tag = document.getElementById("qtag");
+    if (tag) tag.hidden = true;
     syncTopicChips();
     setType("all");
+    /* The section tables were rendered for the old query; re-render them. */
+    renderedTabs = {};
+  }
+
+  function reset() {
+    resetState();
     apply();
   }
 
@@ -669,7 +764,7 @@
       var f = parseInt(p.get("from"), 10);
       if (f >= YEAR_MIN && f <= YEAR_MAX) { state.from = f; document.getElementById("from").value = String(f); }
     }
-    if (["new", "old", "title"].indexOf(p.get("sort")) !== -1) {
+    if (["new", "old", "title", "rel"].indexOf(p.get("sort")) !== -1) {
       state.sort = p.get("sort");
       document.getElementById("sort").value = state.sort;
     }
@@ -683,11 +778,13 @@
   /* ---------------------------------------------------------------- wiring */
 
   /* Section tables render on first use, not all at load: a datasets deep
-     link used to pay for every table before the visible one appeared. */
+     link used to pay for every table before the visible one appeared.
+     The cache records the query each table was rendered for: the tables
+     filter by it, so a new query re-renders them. */
   var renderedTabs = {};
   function renderTab(name) {
-    if (renderedTabs[name]) { return; }
-    renderedTabs[name] = true;
+    if (renderedTabs[name] === state.q) { return; }
+    renderedTabs[name] = state.q;
     if (name === "toolkits") { renderToolkits(); }
     else if (name === "datasets") { renderDatasets(); }
     else if (name === "benchmarks") { renderBenchmarks(); }
@@ -725,6 +822,7 @@
         yl.className = "year-sep";
         var yh = document.createElement("h2");
         yh.textContent = String(p.year);
+        yh.appendChild(document.createTextNode(" "));
         var yn = document.createElement("span");
         yn.className = "n";
         yn.textContent = perYear[p.year];
@@ -746,13 +844,32 @@
   var papersStale = true;
 
   function apply() {
+    /* A query is ranked by relevance, so the sort box follows it (and says
+       so). Choosing another sort while a query is active snaps back here:
+       the list is relevance-ordered whenever it is filtered by a query. */
+    var sortSel = document.getElementById("sort");
+    var helpEl = document.getElementById("sort-help");
+    if (state.q) {
+      state.sort = "rel";
+      if (sortSel) sortSel.value = "rel";
+      if (helpEl) {
+        helpEl.hidden = false;
+        helpEl.textContent = IS_ZH ? "按相关度排序" : "Sorted by relevance";
+      }
+    } else {
+      if (state.sort === "rel") { state.sort = "new"; }
+      if (sortSel) sortSel.value = state.sort;
+      if (helpEl) helpEl.hidden = true;
+    }
     if (state.tab === "papers") {
       renderPapers();
       papersStale = false;
     } else {
       /* The papers panel is hidden: rendering 678 rows into it now would
-         only block the visible tab. Defer it until papers is opened. */
+         only block the visible tab. Defer it until papers is opened —
+         but re-render the visible table, which filters by the query. */
       papersStale = true;
+      renderTab(state.tab);
     }
     writeUrl();
   }
@@ -834,6 +951,34 @@
       n.textContent = counts[b.dataset.tab] || 0;
       b.appendChild(n);
       b.addEventListener("click", function () { setTab(b.dataset.tab); });
+      /* Arrow keys move between tabs (automatic activation, as the tab
+         pattern prescribes): focus follows the key and the tab switches. */
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("#tabs button"));
+        var i = tabs.indexOf(b);
+        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        e.preventDefault();
+        next.focus();
+        setTab(next.dataset.tab);
+      });
+    });
+
+    /* The Relevance option has no i18n key (data/i18n is not this change's
+       to touch); localise it here. */
+    var relOpt = document.querySelector('#sort option[value="rel"]');
+    if (relOpt && IS_ZH) relOpt.textContent = "相关度";
+
+    /* Back/forward (or a bfcache restore) changes the URL without touching
+       the page: re-read it from scratch, or the list keeps filtering by a
+       query the address bar no longer shows. */
+    window.addEventListener("popstate", function () {
+      resetState();
+      state.tab = "papers";
+      papersStale = true;
+      readUrl();
+      renderTopics();
+      setTab(state.tab, false);
     });
 
     /* The URL decides the visible tab BEFORE anything heavy renders, so a

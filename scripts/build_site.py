@@ -40,7 +40,7 @@ from collections import Counter
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import load, validate, fill, validate_lineages  # noqa: E402
+from build import load, fill, validate_lineages  # noqa: E402
 from export_site_data import build_payload  # noqa: E402
 import i18n  # noqa: E402
 import changelog  # noqa: E402
@@ -281,7 +281,7 @@ def _grid(cols, rows, tbody_extra=""):
             % (head, tbody_extra, body))
 
 
-def render_section_tables(payload, ov, section, root):
+def render_section_tables(payload, ov, section, root, rp_table=None):
     """The table(s) of one homepage tab as static HTML; ``root`` prefixes
     this site's own links (detail pages, guides)."""
     u = ov.ui
@@ -350,7 +350,7 @@ def render_section_tables(payload, ov, section, root):
                              md_inline(l.get("note") or "")] for l in rows], tbody_extra=guides)
     if section == "teams":
         return ('<p class="panel-intro">%s</p>' % md_inline(ov.readme("legendTeams", ""))
-                + render_static_teams(payload, ov))
+                + render_static_teams(payload, ov, root, rp_table))
     raise ValueError(section)
 
 
@@ -359,13 +359,15 @@ TEAM_REGIONS = (("north-america", "regionNorthAmerica", "North America"),
                 ("asia", "regionAsia", "Asia"))
 
 
-def render_static_teams(payload, ov):
+def render_static_teams(payload, ov, root="./", rp_table=None):
     """Server-rendered team cards, grouped by region (like the paper list:
     readable and crawlable without JavaScript).
 
     Work references point at the work itself: a paper links to its primary
-    URL (there is no /p/<id>/ page on this site), the other tables link to
-    their tab, where the entry lives.
+    URL (there is no /p/<id>/ page on this site); a toolkit links to the
+    toolkits index (there is no per-toolkit page); a dataset or benchmark
+    links to its own page when it has one, else to its index. ``root`` is
+    the path back to the language root from the page this renders on.
     """
     teams = payload.get("teams") or []
     if not teams:
@@ -384,9 +386,26 @@ def render_static_teams(payload, ov):
             label = esc(paper_label(p))
             out.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
                        % (esc(url), label) if url else label)
+        # Datasets/benchmarks link to their own page when they have one;
+        # without one they link out to the source, as the table rows do —
+        # a link to the bare index would say nothing about which entry
+        # this is (and the homepage test forbids stray index links).
+        rows = {r["name"]: r for t in ("datasets", "benchmarks")
+                for r in payload.get(t) or []}
         for table in ("toolkits", "datasets", "benchmarks"):
             for n in works.get(table) or []:
-                out.append('<a href="?tab=%s">%s</a>' % (table, esc(n)))
+                if table == "toolkits":
+                    href = root + "toolkits/"
+                    out.append('<a href="%s">%s</a>' % (esc(href), esc(n)))
+                    continue
+                rel = (rp_table or {}).get((table, n))
+                if rel:
+                    out.append('<a href="%s%s">%s</a>' % (esc(root), esc(rel), esc(n)))
+                elif (rows.get(n) or {}).get("url"):
+                    out.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                               % (esc(rows[n]["url"]), esc(n)))
+                else:
+                    out.append(esc(n))
         return out
 
     bits = []
@@ -402,7 +421,7 @@ def render_static_teams(payload, ov):
             head = '<a href="%s" target="_blank" rel="noopener">%s</a>' \
                 % (esc(tm["homepage"]), esc(name))
             if tm.get("name_zh"):
-                head += ' <span class="t-namezh">%s</span>' % esc(tm["name_zh"])
+                head += ' <span class="t-namezh" lang="zh-Hans">%s</span>' % esc(tm["name_zh"])
             if tm["status"] == "legacy":
                 head += ' <span class="t-badge">%s</span>' \
                     % esc(ov.ui("teamsLegacy", "Legacy"))
@@ -435,19 +454,40 @@ def render_static_teams(payload, ov):
     return "\n".join(bits)
 
 
+def desc_short(text, code):
+    """Meta description, cut to the length search results show: 155
+    characters in English, 80 in Chinese, at a sentence boundary."""
+    return RP.short_text(text or "", 80 if code == "zh" else 155)
+
+
+def analytics_beacon(cfg, base):
+    """Cloudflare Web Analytics beacon, as an inline loader that only fires
+    on the site's own host (mirrored in scripts/resource_pages.py, which
+    cannot import it from here). Empty when no token is configured."""
+    token = cfg.get("analytics_token")
+    if not token:
+        return ""
+    return ("<script>if(location.hostname===new URL(%s).hostname){"
+            "var s=document.createElement('script');"
+            "s.src='https://static.cloudflareinsights.com/beacon.min.js';"
+            "s.dataset.cfBeacon=JSON.stringify({token:%s});"
+            "document.head.appendChild(s);}</script>"
+            % (json.dumps(base), json.dumps(token)))
+
+
 def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
     """``base`` is this language's own canonical URL, ``root`` the site origin
     the hreflang alternates are built from. ``tokens`` holds the live counts,
     so a description can say {papers} instead of a number that goes stale."""
-    c = payload["counts"]
     title = top_for(ov, entry["code"], "title", cfg["title"])
     # Counts are filled in rather than written out: a description that spells
     # out "289 papers" is stale the moment the next paper lands, and this text
     # is what search engines show. site.config.yml's own description carries no
     # placeholders, so filling it is a no-op.
-    desc = re.sub(r"\s+", " ",
-                  fill(top_for(ov, entry["code"], "description",
-                               cfg["description"]), tokens)).strip()
+    desc = desc_short(re.sub(r"\s+", " ",
+                             fill(top_for(ov, entry["code"], "description",
+                                          cfg["description"]), tokens)).strip(),
+                      entry["code"])
     canonical = base
     default = i18n.default_language(langs)
     hreflang = "".join(
@@ -517,15 +557,12 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
     if msv:
         bits.append('<meta name="msvalidate.01" content="%s">' % esc(msv))
 
-    token = cfg.get("analytics_token")
-    if token:
-        bits.append(
-            "<script>if(location.hostname===new URL(%s).hostname){"
-            "var s=document.createElement('script');"
-            "s.src='https://static.cloudflareinsights.com/beacon.min.js';"
-            "s.dataset.cfBeacon=JSON.stringify({token:%s});"
-            "document.head.appendChild(s);}</script>"
-            % (json.dumps(base), json.dumps(token)))
+    alt_locale = next((e["og_locale"] for e in langs if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">' % esc(alt_locale))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
     return "\n".join(bits)
 
 
@@ -601,7 +638,9 @@ def render_sitemap(urls, lastmod):
 
 
 def render_robots(base):
-    return "User-agent: *\nAllow: /\nCrawl-delay: 1\n\nSitemap: %ssitemap.xml\n" % base
+    # No Crawl-delay: Googlebot ignores it, and it only throttles the
+    # crawlers that honour it for no benefit.
+    return "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % base
 
 
 def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(), payload=None, lineages=()):
@@ -653,6 +692,8 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "- [论文目录（中文）](%szh/): Chinese edition of the same directory" % base,
         "- [About](%sabout/): scope, sourcing, verification and how to cite" % base,
         "- [Contact](%scontact/): how to suggest or correct an entry" % base,
+        "- [Privacy](%sprivacy/): what happens to your information when you "
+        "visit this site" % base,
         "- [Changelog](%schangelog/): every dated change to the list and the "
         "site, newest first (Chinese edition: %szh/changelog/)" % (base, base),
         "", "## Data", "",
@@ -663,6 +704,8 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "- [GitHub repository](%s): source YAML data; the site is generated "
         "from it" % cfg["repo_url"],
         "", "## Topics", "",
+        "- [Topic index](%stopics/): all %d topics, each with its own guide page"
+        % (base, len(topics)),
     ]
     for t in topics:
         if t["id"] in topic_pages:
@@ -675,6 +718,14 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
                   "a start-here reading list, the topic's newest papers and the "
                   "matching datasets, benchmarks and toolkits. Chinese editions "
                   "are at %szh/topics/<topic>/." % base]
+    lines += ["", "## Knowledge graph", "",
+              "One small graph per topic — the full graph is split by category "
+              "so each page stays fast. The index is at %sgraph/; every topic "
+              "graph below has its Chinese edition at %szh/graph/topic/<topic>/."
+              % (base, base)]
+    for t in topics:
+        lines.append("- [%s graph](%sgraph/topic/%s/): %d papers"
+                     % (t["name"], base, t["id"], t["count"]))
     if rp_guides:
         lines += ["", "## Guides", "",
                   "- [Guides index](%sguides/): practical guides built from the "
@@ -838,8 +889,9 @@ def render_topic_body(tid, tp, payload, code, s, ov, res_pages=None, guides=None
         return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), esc(text))
 
     out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
-           '<a href="{{ROOT}}">%s</a> / <a href="{{ROOT}}topics/">%s</a></p></nav>'
-           % (esc(s.get("home", "Home")), esc(s.get("kicker", "Topic"))),
+           '<a href="{{ROOT}}">%s</a> / <a href="{{ROOT}}topics/">%s</a> / %s</p></nav>'
+           % (esc(s.get("home", "Home")), esc(ov.ui("footTopics", "Topics")),
+              esc(topic["name"])),
            '<h1>%s</h1>' % esc(topic["name"])]
     paras = [x.strip() for x in re.split(r"\n\s*\n", topic_text(tp, code, "intro")) if x.strip()]
     for i, para in enumerate(paras):
@@ -910,7 +962,7 @@ def render_topics_index(payload, topic_ids, s):
     by_id = dict((t["id"], t) for t in payload["topics"])
     out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
            '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
-           % (esc(s.get("home", "Home")), esc(s.get("kicker", "Topic"))),
+           % (esc(s.get("home", "Home")), esc(s.get("indexTitle", "Topics"))),
            '<h1>%s</h1>' % esc(s.get("indexTitle", "Topics")),
            '<p class="lede">%s</p>' % esc(s.get("indexLede", "")),
            '<ul class="topic-index">']
@@ -936,6 +988,7 @@ def render_topic_links(payload, current, root):
 
 def head_extra_topic(cfg, base, langs, entry, tid, title, desc, payload):
     """hreflang alternates + og + JSON-LD for one topic page."""
+    desc = desc_short(desc, entry["code"])
     default = i18n.default_language(langs)
     url = topic_url(i18n.url_for(base, entry), tid)
     bits = ['<link rel="alternate" hreflang="%s" href="%s">'
@@ -947,7 +1000,16 @@ def head_extra_topic(cfg, base, langs, entry, tid, title, desc, payload):
              '<meta property="og:title" content="%s">' % esc(title),
              '<meta property="og:description" content="%s">' % esc(desc),
              '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">' % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">' % esc(cfg["title"]),
+             '<meta name="twitter:title" content="%s">' % esc(title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
     bits.append(brand_assets.head_brand(base))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
     home = i18n.url_for(base, entry)
     topic = dict((t["id"], t) for t in payload["topics"])[tid]
     papers = [p for p in payload["papers"] if tid in p["topics"]][:TOPIC_PAPER_CAP]
@@ -1029,7 +1091,28 @@ def render_changelog_body(entries, code, ov, strings, cfg, page_lang=None, untra
                 % (esc(cfg["repo_url"]), esc(translation_file), esc(translation_file)))
     counts = esc(ov.ui("changelogEntries")).replace("{n}", str(len(entries))) \
         .replace("{first}", first).replace("{latest}", latest)
-    body = changelog.render_entries(entries, cfg["repo_url"], page_lang)
+    # Entries are newest first. The current year's stay open; older years
+    # fold into one <details> each, so the page stays scannable as the log
+    # grows. (Every entry is 2026 today, so no <details> appears yet —
+    # the fold only takes effect once a new year arrives.)
+    cur_year = entries[0]["date"].year
+    groups = []
+    for e in entries:
+        y = e["date"].year
+        if groups and groups[-1][0] == y:
+            groups[-1][1].append(e)
+        else:
+            groups.append((y, [e]))
+    parts = []
+    for y, es in groups:
+        html_entries = changelog.render_entries(es, cfg["repo_url"], page_lang)
+        if y == cur_year:
+            parts.append(html_entries)
+        else:
+            summary = ("%d 年" % y) if code == "zh" else str(y)
+            parts.append('<details class="cl-year"><summary>%s</summary>\n%s\n</details>'
+                         % (esc(summary), html_entries))
+    body = "\n".join(parts)
     # The entries quote template placeholders such as {{N_PAPERS}} in code
     # spans; neutralise every brace so the page substitution leaves them alone.
     body = body.replace("{", "&#123;").replace("}", "&#125;")
@@ -1049,6 +1132,7 @@ def render_changelog_body(entries, code, ov, strings, cfg, page_lang=None, untra
 
 def head_extra_changelog(cfg, base, langs, entry, ov, desc):
     """hreflang alternates + og + BreadcrumbList for the changelog page."""
+    desc = desc_short(desc, entry["code"])
     default = i18n.default_language(langs)
     home = i18n.url_for(base, entry)
     url = home + CHANGELOG_PATH
@@ -1063,7 +1147,17 @@ def head_extra_changelog(cfg, base, langs, entry, ov, desc):
              '<meta property="og:title" content="%s">' % esc(title),
              '<meta property="og:description" content="%s">' % esc(desc),
              '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">' % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">'
+             % esc(top_for(ov, entry["code"], "title", cfg["title"])),
+             '<meta name="twitter:title" content="%s">' % esc(title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
     bits.append(brand_assets.head_brand(base))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
@@ -1108,17 +1202,27 @@ def head_extra_graph(cfg, base, langs, entry, ov, desc, rel=GRAPH_PATH,
     site_title = top_for(ov, entry["code"], "title", cfg["title"])
     if title is None:
         title = ov.ui("pageGraphTitle", "Knowledge Graph")
+    og_title = "%s \u2014 %s" % (title, site_title)
+    desc = desc_short(desc, entry["code"])
     bits = ['<link rel="alternate" hreflang="%s" href="%s">'
             % (esc(e["hreflang"]), esc(i18n.url_for(base, e) + rel)) for e in langs]
     bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
                 % esc(i18n.url_for(base, default) + rel))
     bits += ['<meta property="og:type" content="website">',
              '<meta property="og:url" content="%s">' % esc(url),
-             '<meta property="og:title" content="%s">'
-             % esc("%s \u2014 %s" % (title, site_title)),
+             '<meta property="og:title" content="%s">' % esc(og_title),
              '<meta property="og:description" content="%s">' % esc(desc),
              '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">' % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">' % esc(site_title),
+             '<meta name="twitter:title" content="%s">' % esc(og_title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
     bits.append(brand_assets.head_brand(base))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
     items = [{"@type": "ListItem", "position": 1,
               "name": site_title, "item": home}]
     if parent:
@@ -1326,7 +1430,8 @@ def _graph_card(href, title, desc, counts):
             % (esc(href), esc(title), esc(desc), esc(counts)))
 
 
-def render_graph_index_body(payload, ov, code, slices, lineages=(), prefix="", panel=False):
+def render_graph_index_body(payload, ov, code, slices, lineages=(), prefix="",
+                            panel=False, root="./", rp_table=None):
     """The <main> of /graph/: an index of the per-category small
     graphs — overview cards (backbone, datasets, lineage trees), one
     card per topic — over the static team -> works list the page has
@@ -1349,10 +1454,9 @@ def render_graph_index_body(payload, ov, code, slices, lineages=(), prefix="", p
     # (panel=True: links prefixed with "graph/", headed by the panel's CSS
     # heading like the other tabs, no team list -- the Teams tab has it) and
     # as the standalone /graph/ page, kept for search engines and old links,
-    # which opens with the shared intro (web/hero.html, whose <h1> is the
-    # site title) and so is headed like a tab panel too.
-    bits = ([] if panel else
-            ['<h2 class="panel-heading">%s</h2>' % esc(ov.ui("pageGraphTitle", "Knowledge Graph"))])
+    # which opens with a graph hero (its <h1> is the graph title) and so
+    # needs no panel heading of its own.
+    bits = []
     bits += ['<p class="panel-intro">%s</p>' % esc(ov.ui("graphIntro", "")),
             '<h2>%s</h2>' % esc(ov.ui("graphSectionOverview", "Overview")),
             '<div class="graph-cards">',
@@ -1395,9 +1499,21 @@ def render_graph_index_body(payload, ov, code, slices, lineages=(), prefix="", p
             if p:
                 links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
                              % (esc(paper_url(p)), esc(paper_label(p))))
+        rows = {r["name"]: r for t in ("datasets", "benchmarks")
+                for r in payload.get(t) or []}
         for table in ("toolkits", "datasets", "benchmarks"):
             for n in works.get(table) or []:
-                links.append('<a href="?tab=%s">%s</a>' % (table, esc(n)))
+                if table == "toolkits":
+                    links.append('<a href="%stoolkits/">%s</a>' % (esc(root), esc(n)))
+                    continue
+                rel = (rp_table or {}).get((table, n))
+                if rel:
+                    links.append('<a href="%s%s">%s</a>' % (esc(root), esc(rel), esc(n)))
+                elif (rows.get(n) or {}).get("url"):
+                    links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                                 % (esc(rows[n]["url"]), esc(n)))
+                else:
+                    links.append(esc(n))
         bits.append('<p class="gf-team"><a href="%s" target="_blank" '
                     'rel="noopener"><strong>%s</strong></a> \u00b7 %s%s</p>'
                     % (esc(tm["homepage"]),
@@ -1566,20 +1682,38 @@ def head_extra_static(cfg, base, langs, entry, name, title, desc, site_title):
     pages search engines see without them.
     """
     default = i18n.default_language(langs)
-    # name="" is the custom 404 page: it has no per-language URL, so its
-    # alternates are the two homepages (no trailing path to append).
+    desc = desc_short(desc, entry["code"])
+    # name="" is the custom 404 page: it has no per-language URL, so it
+    # carries no hreflang alternates and no og:url (a 404 is not a page
+    # to index — it also gets noindex below), and the build's brand
+    # self-check exempts it from the hreflang requirement.
     url = i18n.url_for(base, entry) + (name + "/" if name else "")
-    bits = ['<link rel="alternate" hreflang="%s" href="%s">'
-            % (esc(e["hreflang"]),
-               esc(i18n.url_for(base, e) + (name + "/" if name else "")))
-            for e in langs]
-    bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
-                % esc(i18n.url_for(base, default) + (name + "/" if name else "")))
-    bits += ['<meta property="og:type" content="website">',
-             '<meta property="og:url" content="%s">' % esc(url),
-             '<meta property="og:title" content="%s — %s">' % (esc(title), esc(site_title)),
+    bits = []
+    if name:
+        bits = ['<link rel="alternate" hreflang="%s" href="%s">'
+                % (esc(e["hreflang"]),
+                   esc(i18n.url_for(base, e) + (name + "/" if name else "")))
+                for e in langs]
+        bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
+                    % esc(i18n.url_for(base, default) + (name + "/" if name else "")))
+    og_title = "%s \u2014 %s" % (title, site_title)
+    bits += ['<meta property="og:type" content="website">']
+    if name:
+        bits.append('<meta property="og:url" content="%s">' % esc(url))
+    bits += ['<meta property="og:title" content="%s">' % esc(og_title),
              '<meta property="og:description" content="%s">' % esc(desc),
              '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">' % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">' % esc(site_title),
+             '<meta name="twitter:title" content="%s">' % esc(og_title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
+    if not name:
+        bits.append('<meta name="robots" content="noindex">')
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
     return "\n".join(bits)
 
 
@@ -1594,8 +1728,8 @@ def add_to_head(page, canonical, extra):
 # item that counts as "you are here". Pages with no entry (changelog,
 # about, contact, privacy) get no underline, honestly.
 _NAV_SECTION = {"graph": "graph", "datasets": "datasets",
-                "benchmarks": "benchmarks", "guides": "learning",
-                "topics": "papers", "toolkits": "toolkits",
+                "benchmarks": "benchmarks", "guides": "guides",
+                "topics": "topics", "toolkits": "toolkits",
                 "learning": "learning", "teams": "teams"}
 
 
@@ -1621,6 +1755,8 @@ def fill_page(tpl, body, title, desc, url, root, subs, where, switch):
     ``switch`` is this page's own language-switcher HTML (see
     i18n.switch_links): it is per-page, so it cannot ride in ``subs``,
     which is built once per language."""
+    code = where.split("/")[0] if "/" in where else i18n.SOURCE
+    desc = desc_short(desc, code)
     html_ = (tpl.replace("{{BODY}}", body)
              .replace("{{PAGE_TITLE}}", esc(title))
              .replace("{{PAGE_DESC}}", esc(desc))
@@ -1912,7 +2048,8 @@ def main():
                                    ov, tokens_lang),
             "{{DATA}}": safe_json(page_payload(payload)),
             "{{PAPERS_STATIC}}": render_static_papers(payload, ov),
-            "{{TEAMS_STATIC}}": render_static_teams(payload, ov),
+            "{{TEAMS_STATIC}}": render_static_teams(payload, ov, "./", rp_table),
+            "{{SKIP}}": "跳到主要内容" if code == "zh" else "Skip to content",
             "{{GRAPH_PANEL}}": render_graph_index_body(payload, ov, code, graph_slices,
                                                        lineages, prefix="graph/", panel=True),
             "{{PAPERS_LEGEND}}": md_inline(ov.readme("legendPapers", PAPERS_LEGEND)),
@@ -1975,7 +2112,9 @@ def main():
             if os.path.exists(vendor):
                 lic = read(os.path.join(WEB, "vendor",
                                         vend.split(".")[0] + ".LICENSE.txt"))
-                assert "*/" not in lic
+                if "*/" in lic:
+                    sys.exit("web/vendor/%s LICENSE text contains '*/', which would end the comment"
+                             % vend)
                 write_bytes(os.path.join(sub, vend),
                             ("/*!\n%s\n*/\n" % lic.strip()).encode("utf-8")
                             + open(vendor, "rb").read())
@@ -2001,7 +2140,23 @@ def main():
                    % (esc(g["slug"]), esc(((g.get(code) or {}).get("title") or g["en"]["title"])))
                    for g in rp_guides]))
             p_title = ov.ui("page%sTitle" % name.title(), name.title())
-            p_desc = fill(ov.ui("page%sDesc" % name.title(), ""), shared)
+            p_desc = desc_short(fill(ov.ui("page%sDesc" % name.title(), ""), shared), code)
+            if code != "en" and name == "contact":
+                # The Chinese contact description says how to reach the
+                # maintainers, but not how: issues for public matters,
+                # email for private ones (the address is in the body).
+                p_desc += "如何建议收录或纠正条目：公开问题走 GitHub Issues，私密事项发邮件至 heitieya@163.com。"
+            # The eyebrow (a lone kicker line) becomes a breadcrumb, like
+            # every other page: Home / <title>. The kicker text lives in
+            # data/i18n/*.yaml's pages.* body, which this build does not
+            # own, so the swap happens here at render time.
+            home_label = (topic_strings(topic_doc, code).get("home", "Home")
+                          if topic_doc else "Home")
+            body = re.sub(r'<p class="kicker">.*?</p>',
+                          '<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+                          '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
+                          % (esc(home_label), esc(p_title)),
+                          body, count=1, flags=re.S)
             html_ = (tpl.replace("{{BODY}}", body)
                      .replace("{{PAGE_TITLE}}", esc(p_title))
                      .replace("{{PAGE_DESC}}", esc(p_desc))
@@ -2038,7 +2193,7 @@ def main():
         strings = topic_strings(topic_doc, code) if topic_doc else {}
 
         cl_url = lang_base + CHANGELOG_PATH
-        cl_desc = re.sub(r"\s+", " ", fill(ov.ui("pageChangelogDesc"), shared)).strip()
+        cl_desc = desc_short(re.sub(r"\s+", " ", fill(ov.ui("pageChangelogDesc"), shared)).strip(), code)
         cl_lang, cl_untranslated = changelog_for(cl_entries, entry)
         html_ = (tpl.replace("{{BODY}}", render_changelog_body(
                      cl_lang, code, ov, strings, cfg, entry["html"], cl_untranslated,
@@ -2063,15 +2218,31 @@ def main():
 
         g_url = lang_base + GRAPH_PATH
         g_desc = re.sub(r"\s+", " ", fill(ov.ui("pageGraphDesc"), shared)).strip()
-        html_ = fill_page(tpl, hero_tpl + render_graph_index_body(payload, ov, code,
-                                                                  graph_slices, lineages),
+        # The graph index gets its own hero, not the shared one: the shared
+        # hero's <h1> is the site title and its stat tiles duplicate the
+        # homepage's. This one is the graph title plus one count line of
+        # the graph itself (category graphs, nodes, relations).
+        g_counts = ov.ui("graphCardCounts", "{nodes} nodes · {edges} relations") \
+            .replace("{nodes}", str(len(graph["nodes"]))) \
+            .replace("{edges}", str(len(graph["edges"])))
+        if code == "zh":
+            g_counts = "%d 个分类图 · %s" % (len(graph_slices), g_counts)
+        else:
+            g_counts = "%d category graphs · %s" % (len(graph_slices), g_counts)
+        g_hero = ('<section class="hero"><h1 class="hero-title">%s</h1>'
+                  '<p class="g-counts">%s</p></section>'
+                  % (esc(ov.ui("pageGraphTitle", "Knowledge Graph")), esc(g_counts)))
+        html_ = fill_page(tpl, g_hero + render_graph_index_body(payload, ov, code,
+                                                                graph_slices, lineages,
+                                                                root="../", rp_table=rp_table),
                           ov.ui("pageGraphTitle", "Knowledge Graph"), g_desc,
                           g_url, "../", subs, "%s/graph" % code,
                           i18n.switch_links(base, langs, code, GRAPH_PATH))
         # Laid out like a homepage tab (full width, panel heading), not like
         # a prose page.
-        assert html_.count('<main class="wrap prose">') == 1
-        html_ = html_.replace('<main class="wrap prose">', '<main class="wrap section-page">')
+        if html_.count('<main id="main" class="wrap prose">') != 1:
+            sys.exit("graph page: expected exactly one <main id=\"main\" class=\"wrap prose\">")
+        html_ = html_.replace('<main id="main" class="wrap prose">', '<main id="main" class="wrap section-page">')
         html_ = add_to_head(html_, g_url, head_extra_graph(
             cfg, base, langs, entry, ov, g_desc))
         write(os.path.join(sub, "graph", "index.html"), html_)
@@ -2088,11 +2259,12 @@ def main():
             body = (hero_tpl
                     + '<h2 class="panel-heading">%s</h2>' % esc(s_title)
                     + '<p class="panel-intro">%s</p>' % esc(s_desc)
-                    + render_section_tables(payload, ov, sec, "{{ROOT}}"))
+                    + render_section_tables(payload, ov, sec, "{{ROOT}}", rp_table))
             html_ = fill_page(tpl, body, s_title, s_desc, s_url, "../", subs,
                               "%s/%s" % (code, rel), i18n.switch_links(base, langs, code, rel))
-            assert html_.count('<main class="wrap prose">') == 1
-            html_ = html_.replace('<main class="wrap prose">', '<main class="wrap section-page">')
+            if html_.count('<main id="main" class="wrap prose">') != 1:
+                sys.exit("%s page: expected exactly one <main id=\"main\" class=\"wrap prose\">" % sec)
+            html_ = html_.replace('<main id="main" class="wrap prose">', '<main id="main" class="wrap section-page">')
             html_ = add_to_head(html_, s_url, head_extra_graph(
                 cfg, base, langs, entry, ov, s_desc, rel=rel, title=s_title))
             write(os.path.join(sub, sec, "index.html"), html_)
@@ -2172,7 +2344,7 @@ def main():
         for tid in topic_ids:
             tp = topic_doc["topics"][tid]
             t_title = topic_text(tp, code, "title")
-            t_desc = re.sub(r"\s+", " ", topic_text(tp, code, "description"))
+            t_desc = desc_short(re.sub(r"\s+", " ", topic_text(tp, code, "description")), code)
             t_url = topic_url(lang_base, tid)
             rs = RP.strings(res_cfg, code)
             body = render_topic_body(
@@ -2289,15 +2461,16 @@ def main():
                 sys.exit("%s: data/redirects.yaml lists %s, which is a real page now"
                          % (code, old_rel))
             target = lang_base + new_rel
+            slug = old_rel.rstrip("/").split("/")[-1]
             write(os.path.join(sub, old_rel, "index.html"),
                   '<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8">\n'
-                  '<title>%s</title>\n'
+                  '<title>Moved \u2014 %s</title>\n'
                   '<meta name="robots" content="noindex">\n'
                   '<link rel="canonical" href="%s">\n'
                   '<meta http-equiv="refresh" content="0; url=%s">\n'
                   '</head><body><p><a href="%s">%s</a></p>'
                   '<script>location.replace(%s)</script></body></html>\n'
-                  % (esc(entry["html"]), esc(target), esc(target), esc(target),
+                  % (esc(entry["html"]), esc(slug), esc(target), esc(target),
                      esc(target), esc(target), json.dumps(target)))
 
         # Each category page's own slice, beside its index.html; no
@@ -2331,37 +2504,54 @@ def main():
     # no /zh/404.html: Pages never serves it). It is deliberately NOT in
     # sitemap.xml — a 404 is not a page to index. Built with the English
     # substitutions (subs_en); the body itself carries both languages.
-    assert subs_en is not None, "English substitutions missing; cannot build 404.html"
+    if subs_en is None:
+        sys.exit("English substitutions missing; cannot build 404.html")
     body_404 = (
         '<h1>404 — Page not found</h1>'
         '<p class="lede">This page does not exist, or it moved. '
         'The directory is still here:</p>'
         '<ul>'
-        '<li><a href="./">Awesome Computed Tomography — home</a></li>'
-        '<li><a href="topics/">Browse papers by topic</a></li>'
+        '<li><a href="/">Awesome Computed Tomography — home</a></li>'
+        '<li><a href="/topics/">Browse papers by topic</a></li>'
         '<li><a href="' + esc(cfg["repo_url"]) + '">The repository on GitHub</a></li>'
         '</ul>'
+        '<section lang="zh-Hans">'
         '<h2>页面不存在</h2>'
         '<p>这个页面不存在，或者已经移动。目录还在：</p>'
         '<ul>'
-        '<li><a href="./">Awesome Computed Tomography — 首页</a></li>'
-        '<li><a href="zh/">中文首页</a></li>'
-        '<li><a href="zh/topics/">按主题浏览</a></li>'
+        '<li><a href="/">Awesome Computed Tomography — 首页</a></li>'
+        '<li><a href="/zh/">中文首页</a></li>'
+        '<li><a href="/zh/topics/">按主题浏览</a></li>'
         '</ul>'
+        '</section>'
     )
+    # The 404 is served for any unknown path, so every link in it is
+    # root-relative (a relative "./" would resolve against the missing
+    # path). Its switcher links to both homepages: there is no "same page
+    # in the other language" for a page that does not exist.
+    switch_404 = "".join(
+        '<a href="/%s" hreflang="%s" lang="%s">%s</a>'
+        % (esc(e.get("path") or ""), esc(e["hreflang"]), esc(e["html"]), esc(e["label"]))
+        for e in langs)
     html_404 = fill_page(tpl, body_404, "Page not found",
                          "The page you asked for does not exist.",
-                         base, "", subs_en, "en/404", "")
+                         base, "/", subs_en, "en/404", switch_404)
     # Like every standalone page, the 404 carries the favicon + share image
-    # and hreflang + og tags (the brand self-check requires them on every
-    # HTML file). It has no per-language URL, so head_extra_static gets
-    # name="" and its alternates are the two homepages.
+    # and og tags (the brand self-check requires them on every HTML file
+    # except the hreflang alternates, from which the 404 is exempt — it
+    # has no per-language URL). head_extra_static gets name="" and so
+    # omits the alternates and og:url and adds noindex.
     html_404 = add_to_head(html_404, base, brand_assets.head_brand(base))
     entry_en = next(e for e in langs if e["code"] == i18n.SOURCE)
     html_404 = add_to_head(html_404, base, head_extra_static(
         cfg, base, langs, entry_en, "", "Page not found",
         "The page you asked for does not exist.",
         top_for(i18n.load(i18n.SOURCE), i18n.SOURCE, "title", cfg["title"])))
+    # A 404 carries no canonical: it is not a page to index (the noindex
+    # comes from head_extra_static with name=""). fill_page always writes
+    # one from PAGE_URL, so strip it back out — after add_to_head, which
+    # anchors its inserts on that very link.
+    html_404 = re.sub(r'\s*<link rel="canonical" href="[^"]*">', "", html_404, count=1)
     write(os.path.join(out, "404.html"), html_404)
     # <lastmod> is the content date (data/meta.yaml last_updated), not the
     # build date: a rebuild that changes no data must not tell search engines
@@ -2515,7 +2705,10 @@ def main():
             # hreflang / og live in the head: the body also carries
             # hreflang on the language switcher, which must not count.
             head = page.split("</head>")[0]
-            if "hreflang" not in head:
+            # 404.html is exempt: a 404 has no per-language URL, so it
+            # carries no hreflang alternates (its switcher links to both
+            # homepages instead).
+            if "hreflang" not in head and os.path.relpath(f, out) != "404.html":
                 problems.append("%s: hreflang missing from head"
                                 % os.path.relpath(f, out))
             if 'property="og:' not in head:
@@ -2605,9 +2798,11 @@ def main():
                     problems.append("%s/%s: hreflang %s missing or wrong" % (code, rel, hl))
             if '"BreadcrumbList"' not in page:
                 problems.append("%s/%s: BreadcrumbList missing" % (code, rel))
-            if rel.startswith(("datasets/", "benchmarks/")) and rel != RP.DATASETS_PATH \
-                    and '"@type":"Dataset"' not in page:
-                problems.append("%s/%s: Dataset JSON-LD missing" % (code, rel))
+            if rel.startswith(("datasets/", "benchmarks/")) and rel != RP.DATASETS_PATH:
+                # Benchmarks are challenges, not datasets (CreativeWork).
+                want_type = "CreativeWork" if rel.startswith("benchmarks/") else "Dataset"
+                if '"@type":"%s"' % want_type not in page:
+                    problems.append("%s/%s: %s JSON-LD missing" % (code, rel, want_type))
             if rel.startswith(RP.GUIDES_PATH) and rel != RP.GUIDES_PATH:
                 if '"FAQPage"' not in page or '<section class="faq">' not in page:
                     problems.append("%s/%s: FAQ or FAQPage JSON-LD missing" % (code, rel))

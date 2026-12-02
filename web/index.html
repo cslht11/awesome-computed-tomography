@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {{HEAD}}
 <link rel="stylesheet" href="./styles.css">
 <script>
@@ -35,6 +36,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">{{SKIP}}</a>
 <script>
 /* Show the tab named in ?tab= from the first paint. The panels switch in
    app.js, which runs after the whole (large) page has parsed; until then the
@@ -69,14 +71,16 @@
     <nav id="tabs" class="wrap" aria-label="{{UI_SECTIONS_ARIA}}">
       <p class="drawer-title">{{UI_DRAWER_TITLE}}</p>
       <div class="tablist" role="tablist" aria-label="{{UI_SECTIONS_ARIA}}">
-      <button type="button" role="tab" data-tab="papers" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>{{UI_TAB_PAPERS}}</button>
-      <button type="button" role="tab" data-tab="toolkits" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>{{UI_TAB_TOOLKITS}}</button>
-      <button type="button" role="tab" data-tab="datasets" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>{{UI_TAB_DATASETS}}</button>
-      <button type="button" role="tab" data-tab="benchmarks" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M12 20V5M17 20v-5"/></svg>{{UI_TAB_BENCHMARKS}}</button>
-      <button type="button" role="tab" data-tab="learning" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>{{UI_TAB_LEARNING}}</button>
-      <button type="button" role="tab" data-tab="teams" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>{{UI_TAB_TEAMS}}</button>
-      <button type="button" role="tab" data-tab="graph" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.3"/><circle cx="18.5" cy="8.5" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/><path d="M7.6 6.8l8.5 1.2M6.4 8.1l2 7.5M16.9 10.4l-5.6 5.7"/></svg>{{UI_TAB_GRAPH}}</button>
+      <button type="button" role="tab" id="tab-papers" aria-controls="panel-papers" data-tab="papers" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>{{UI_TAB_PAPERS}}</button>
+      <button type="button" role="tab" id="tab-toolkits" aria-controls="panel-toolkits" data-tab="toolkits" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>{{UI_TAB_TOOLKITS}}</button>
+      <button type="button" role="tab" id="tab-datasets" aria-controls="panel-datasets" data-tab="datasets" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>{{UI_TAB_DATASETS}}</button>
+      <button type="button" role="tab" id="tab-benchmarks" aria-controls="panel-benchmarks" data-tab="benchmarks" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M12 20V5M17 20v-5"/></svg>{{UI_TAB_BENCHMARKS}}</button>
+      <button type="button" role="tab" id="tab-learning" aria-controls="panel-learning" data-tab="learning" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>{{UI_TAB_LEARNING}}</button>
+      <button type="button" role="tab" id="tab-teams" aria-controls="panel-teams" data-tab="teams" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>{{UI_TAB_TEAMS}}</button>
+      <button type="button" role="tab" id="tab-graph" aria-controls="panel-graph" data-tab="graph" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.3"/><circle cx="18.5" cy="8.5" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/><path d="M7.6 6.8l8.5 1.2M6.4 8.1l2 7.5M16.9 10.4l-5.6 5.7"/></svg>{{UI_TAB_GRAPH}}</button>
       </div>
+      <a class="nav-ext" href="./topics/"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg>{{UI_FOOT_TOPICS}}</a>
+      <a class="nav-ext" href="./guides/"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 4.8 8 4 4.5 4v15c3.5 0 6 .8 7.5 2.5C13.5 19.8 16 19 19.5 19V4c-3.5 0-6 .8-7.5 2.5zM12 6.5v15"/></svg>{{UI_FOOT_GUIDES}}</a>
       <a class="nav-ext drawer-only" href="{{REPO_URL}}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>{{UI_GITHUB}}</a>
     </nav>
   </div>
@@ -95,11 +99,11 @@
 </header>
 <div id="scrim" class="scrim" hidden></div>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
 {{HERO}}
 
-  <section id="panel-papers" role="tabpanel" aria-label="{{UI_TAB_PAPERS}}">
+  <section id="panel-papers" role="tabpanel" aria-labelledby="tab-papers">
     <div class="toolbar">
       <input id="q" type="hidden" value="">
       <span class="seg" id="typeseg" role="group" aria-label="{{UI_STATUS_ARIA}}">
@@ -113,7 +117,9 @@
         <option value="new">{{UI_SORT_NEW}}</option>
         <option value="old">{{UI_SORT_OLD}}</option>
         <option value="title">{{UI_SORT_TITLE}}</option>
+        <option value="rel">Relevance</option>
       </select></label>
+      <span id="sort-help" class="sort-help" hidden></span>
       <span class="spacer"></span>
       <span class="countbar"><span id="qtag" class="qtag" hidden></span><strong id="count">{{N_PAPERS}}</strong>&nbsp;{{UI_COUNT_OF}} {{N_PAPERS}} <button type="button" id="reset" class="link-btn">{{UI_LABEL_RESET}}</button><button type="button" id="share" class="link-btn">{{UI_LABEL_SHARE}}</button></span>
     </div>
@@ -123,29 +129,32 @@
     <p class="empty" id="empty" hidden>{{UI_EMPTY_TEXT}} <button type="button" class="link-btn" onclick="document.getElementById('reset').click()">{{UI_EMPTY_RESET}}</button></p>
   </section>
 
-  <section id="panel-toolkits" role="tabpanel" aria-label="{{UI_TAB_TOOLKITS}}" hidden>
+  <section id="panel-toolkits" role="tabpanel" aria-labelledby="tab-toolkits" hidden>
     <div id="t-toolkits"></div>
   </section>
 
-  <section id="panel-datasets" role="tabpanel" aria-label="{{UI_TAB_DATASETS}}" hidden>
+  <section id="panel-datasets" role="tabpanel" aria-labelledby="tab-datasets" hidden>
     <p class="panel-intro">{{DATASET_LEGEND}}</p>
+    <p class="tab-note" id="note-datasets" hidden></p>
     <div id="t-datasets"></div>
   </section>
 
-  <section id="panel-benchmarks" role="tabpanel" aria-label="{{UI_TAB_BENCHMARKS}}" hidden>
+  <section id="panel-benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden>
+    <p class="tab-note" id="note-benchmarks" hidden></p>
     <div id="t-benchmarks"></div>
   </section>
 
-  <section id="panel-learning" role="tabpanel" aria-label="{{UI_TAB_LEARNING}}" hidden>
+  <section id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" hidden>
+    <p class="tab-note" id="note-learning" hidden></p>
     <div id="t-learning"></div>
   </section>
 
-  <section id="panel-teams" role="tabpanel" aria-label="{{UI_TAB_TEAMS}}" hidden>
+  <section id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" hidden>
     <p class="panel-intro">{{TEAMS_LEGEND}}</p>
     {{TEAMS_STATIC}}
   </section>
 
-  <section id="panel-graph" role="tabpanel" aria-label="{{UI_TAB_GRAPH}}" hidden>
+  <section id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
     {{GRAPH_PANEL}}
   </section>
 
@@ -226,7 +235,7 @@
     /* One index over all five sections, so the box finds a dataset, a toolkit or
        a book as readily as a paper. Built once, from data already in the page. */
     var topicName = {};
-    (D.topics || []).forEach(function (x) { topicName[x.id] = x.name; });
+    (D.topics || []).forEach(function (x) { topicName[x.id] = x.name + (x.name_zh ? " " + x.name_zh : ""); });
     var M = S.mappers(topicName);
     var rows = [];
     KINDS.forEach(function (k) {
@@ -265,7 +274,13 @@
       for (var i = 0; i < cur.length; i++) { if (cur[i].item.k === "papers") { nPapers++; } }
       if (!text) { res.hidden = true; box.setAttribute("aria-expanded", "false"); return; }
       var terms = S.terms(text);
-      var html = cur.slice(0, 8).map(function (h, n) {
+      /* Papers first in the dropdown (stable within each kind): the box is
+         mostly used to find papers, and a team row used to outrank them.
+         `cur` itself is untouched — Enter still opens the best match. */
+      var shown = cur.slice().sort(function (a, b) {
+        return (a.item.k === "papers" ? 0 : 1) - (b.item.k === "papers" ? 0 : 1);
+      });
+      var html = shown.slice(0, 8).map(function (h, n) {
         var it = h.item, sub = subtitle(it);
         return '<a role="option" class="gr" data-i="' + n + '" href="' + esc(urlOf(it) || "#") + '" target="_blank" rel="noopener">' +
           '<span class="gk">' + KIND[it.k] + '</span><span class="gt">' + S.markHtml(it.rec.title, terms, esc) + '</span>' +

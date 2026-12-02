@@ -146,6 +146,12 @@ def http_status(url, tries=3):
             with urllib.request.urlopen(req, timeout=40, context=CTX) as r:
                 return r.status
         except urllib.error.HTTPError as e:
+            # 5xx is usually a transient publisher wobble (a 502 from a DOI
+            # resolver, a 500 from a journal host), not a dead link — retry
+            # it like a transport error instead of reporting it once.
+            if e.code >= 500 and k < tries - 1:
+                time.sleep(3 + 3 * k)
+                continue
             return e.code
         except Exception as e:
             last = type(e).__name__
@@ -157,15 +163,19 @@ def main():
     rows = []
     for fn in FILES:
         items = build_load(fn) or []
-        for i, e in enumerate(items):
+        # Papers live in shards, so a merged-list index no longer locates
+        # anything; report the entry id instead (every entry has one).
+        label = fn[:-5] if fn.endswith(".yaml") else fn
+        for e in items:
             if not isinstance(e, dict):
                 continue
-            title = e.get("title") or e.get("name") or e.get("id")
+            eid = e.get("id") or "?"
+            title = e.get("title") or e.get("name") or eid
             for k in URL_FIELDS:
                 v = e.get(k)
                 if not v or not str(v).startswith("http"):
                     continue
-                rows.append((fn, i, title, k, str(v)))
+                rows.append((label, eid, title, k, str(v)))
 
     out = []
     out.append("checking %d URLs ..." % len(rows))
@@ -223,7 +233,7 @@ def main():
     if bad:
         out.append("\n--- PROBLEM ---")
         for fn, i, title, url, why in bad:
-            out.append("  %s[%d] %s" % (fn, i, str(title)[:44]))
+            out.append("  %s[%s] %s" % (fn, i, str(title)[:44]))
             out.append("      %s\n      -> %s" % (url, why))
     if blocked:
         out.append("\n--- BLOCKED (spot-check by hand) ---")

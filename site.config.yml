@@ -8,7 +8,7 @@
 # Leave `url` empty to use the free GitHub Pages address
 #   https://<owner>.github.io/<repo>/
 #
-# Canonical-URL rule (learned from Paper-Notes): the deployed site must expose
+# Canonical-URL rule: the deployed site must expose
 # exactly ONE origin. build_site.py asserts this after writing, so a stale
 # github.io URL can never leak into a custom-domain deployment.
 
@@ -37,8 +37,7 @@ description: >-
 # 185.199.108/109/110/111.153; no registrar change was needed. The build
 # writes site/CNAME, so the deployed copy always records its own origin.
 #
-# Rollback: clear this back to "" and re-bind the domain on the older
-# repository (see the local mirror backup of its history).
+# Rollback: clear this back to "".
 url: "https://computedtomography.org/"
 
 repo: "cslht11/awesome-computed-tomography"

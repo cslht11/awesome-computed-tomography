@@ -48,7 +48,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import load, url_of  # noqa: E402
+from build import load  # noqa: E402
 
 VENUE_MIN_PAPERS = 2       # a venue becomes a node at this many papers
 AUTHOR_MIN_PAPERS = 3      # an author becomes a node at this many papers
@@ -452,10 +452,14 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
         "learning": lambda r: dict((k, r[k]) for k in ("type",) if r.get(k)),
     }
     side_href = {
-        "toolkits": lambda r: "?tab=toolkits",
-        "datasets": lambda r: page_of.get(("datasets", r["name"])) or "?tab=datasets",
-        "benchmarks": lambda r: page_of.get(("benchmarks", r["name"])) or "?tab=benchmarks",
-        "learning": lambda r: "?tab=learning",
+        # Root-relative paths, not ?tab= filters: the graph pages are
+        # standalone pages, and a ?tab= link from one resolves against the
+        # graph page's own URL, not the homepage. Toolkits have no
+        # per-toolkit page, so they link to the section index.
+        "toolkits": lambda r: "toolkits/",
+        "datasets": lambda r: page_of.get(("datasets", r["name"])) or "datasets/",
+        "benchmarks": lambda r: page_of.get(("benchmarks", r["name"])) or "benchmarks/",
+        "learning": lambda r: "learning/",
     }
     topic_ids = set(t["id"] for t in payload["topics"])
     side_kind = {"toolkits": "toolkit", "datasets": "dataset",

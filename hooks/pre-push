@@ -13,7 +13,11 @@
 # 由 scripts/install-hooks.sh 安装到 .git/hooks/。
 
 want_name="cslht11"
-want_mail="cslht11@users.noreply.github.com"
+# Two addresses are legitimate and both resolve to cslht11 (see the table in
+# MAINTENANCE.md, "Which addresses count as cslht11"): the noreply address
+# of a local commit, and the primary address GitHub signs connector pushes
+# with. The surrounding spaces make the membership test below exact.
+want_mails=" cslht11@users.noreply.github.com heitieya@163.com "
 
 zero="0000000000000000000000000000000000000000"
 bad=0
@@ -22,13 +26,15 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$local_sha" = "$zero" ] && continue          # 删除分支，无需检查
 
   if [ "$remote_sha" = "$zero" ]; then
-    range="$local_sha"                             # 新分支
+    range="$local_sha --not --remotes"             # 新分支：只检查远端尚无的提交
   else
     range="$remote_sha..$local_sha"                # 增量
   fi
 
-  offenders=$(git log --format='%h %an <%ae>' "$range" 2>/dev/null |
-    awk -v n="$want_name" -v m="$want_mail" '{ if ($2 != n || $3 != "<" m ">") print }')
+  # $range is word-split on purpose: the new-branch form is several
+  # arguments, not one.
+  offenders=$(git log --format='%h|%an|%ae' $range 2>/dev/null |
+    awk -F'|' -v n="$want_name" -v m="$want_mails" '{ if ($2 != n || index(m, " " $3 " ") == 0) print $1 " " $2 " <" $3 ">" }')
 
   if [ -n "$offenders" ]; then
     echo "推送被拒绝：$local_ref 上发现非 cslht11 署名的提交：" >&2

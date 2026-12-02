@@ -102,7 +102,16 @@ def build_payload(lang=None):
                        name=ov.topic(t["id"]).get("name") or t["name"],
                        desc=ov.topic(t["id"]).get("desc") or t.get("desc", ""))
                   for t in topics]
-    topic_name = {t["id"]: t["name"] for t in topics}
+    else:
+        # The English payload also carries the Chinese topic names, so an
+        # English-site search for a Chinese term (稀疏视角, 低剂量, …) can
+        # match papers through their topics, the way the Chinese site does.
+        # Only a handful of papers carry a translated *note* (6), so the
+        # notes alone would give almost no Chinese recall; the topic names
+        # are what make a Chinese query find papers in English.
+        zh_ov = i18n.load("zh")
+        topics = [dict(t, name_zh=zh_ov.topic(t["id"]).get("name") or t["name"])
+                  for t in topics]
 
     counts = {t["id"]: 0 for t in topics}
     for e in papers:
@@ -134,6 +143,14 @@ def build_payload(lang=None):
         note = ov.item("papers", e["id"]).get("note") or e.get("note")
         if note:
             rec["note"] = re.sub(r"\s+", " ", note).strip()
+        if code == i18n.SOURCE:
+            # The Chinese note, when one exists and differs: indexing it lets
+            # an English-site search match a Chinese term in a paper's note.
+            # (Only 6 papers have one today, so this is a small supplement
+            # to the Chinese topic names above, not the recall itself.)
+            zh_note = zh_ov.item("papers", e["id"]).get("note")
+            if zh_note and zh_note != note:
+                rec["note_zh"] = re.sub(r"\s+", " ", zh_note).strip()
         # Blurb for the hover card. Overlay first, exactly like `note`, so a
         # translated site can supply its own wording later without touching the
         # generated English.
@@ -229,8 +246,10 @@ def build_payload(lang=None):
             "year_max": max(years),
             "updated": str(meta["last_updated"]),
         },
-        "topics": [{"id": t["id"], "name": t["name"], "desc": t.get("desc", ""),
-                    "count": counts.get(t["id"], 0)} for t in topics],
+        "topics": [dict({"id": t["id"], "name": t["name"], "desc": t.get("desc", ""),
+                          "count": counts.get(t["id"], 0)},
+                         **({"name_zh": t["name_zh"]} if t.get("name_zh") else {}))
+                    for t in topics],
         "papers": out_papers,
         "toolkits": side(toolkits, "toolkits", "name", ("repo", "url"),
                          ("language", "license", "stars", "tags", "note", "homepage", "group")),

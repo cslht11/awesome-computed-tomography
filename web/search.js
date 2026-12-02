@@ -360,7 +360,7 @@
            These used to arrive pre-joined as a `_q` blob from the exporter;
            building it here instead keeps one source of truth and drops ~68k
            characters of duplicated payload (payload schema 2). */
-        body: join([p.note, hostOf(links.paper || links.project || links.code)])
+        body: join([p.note, p.note_zh, hostOf(links.paper || links.project || links.code)])
       };
     }
 

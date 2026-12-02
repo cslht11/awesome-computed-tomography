@@ -44,7 +44,7 @@ server-rendered and still looks complete.
 Needs jsdom:
 
 ```bash
-npm install --prefix /tmp/ct-test jsdom
+npm install --prefix /tmp/ct-test jsdom@31.0.1
 NODE_PATH=/tmp/ct-test/node_modules node tests/test_site_dom.js
 ```
 

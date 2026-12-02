@@ -7,7 +7,7 @@ body:
     id: entry
     attributes:
       label: Which entry?
-      description: The title as it appears in README.md, or its `id` in data/papers.yaml.
+      description: The title as it appears on computedtomography.org, or its `id` in data/papers/papers-NN.yaml.
     validations:
       required: true
   - type: input

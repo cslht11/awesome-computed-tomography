@@ -1,8 +1,8 @@
 # Maintaining this list
 
-Maintainer notes. This list is curated and maintained by its authors only; it does
+Maintainer notes. This list is curated and maintained by cslht11 alone; it does
 not take outside pull requests. Suggestions come in as issues or by email
-(heitieya@163.com), and a maintainer verifies and adds them.
+(heitieya@163.com), and cslht11 verifies and adds them.
 
 ## Repository map
 
@@ -47,7 +47,7 @@ awesome-computed-tomography/
 │   └── oneoff/                  the harvest history — how each entry was found
 ├── hooks/                       authorship guards — MUST be installed after a clone
 │   ├── pre-commit              rejects any commit whose user.email is not cslht11's
-│   └── pre-push                rejects pushing any commit not authored by cslht11
+│   └── pre-push                rejects pushing any commit not authored by cslht11 (two addresses accepted)
 ├── web/                         the site's source; no framework, no bundler
 │   ├── index.html               the one page: tabs, filters, the top-bar search
 │   ├── page.html, pages/        About / Contact / Privacy
@@ -329,15 +329,17 @@ that is run**:
 
 1. **`hooks/pre-commit`** refuses any commit whose `user.email` is not
    `cslht11@users.noreply.github.com`. This catches the account-mix-up case:
-   this machine holds two GitHub accounts, and only cslht11 may sign here.
+   the wrong identity was used for a batch of commits once, and only cslht11
+   may sign here.
 2. **`hooks/pre-push`** walks every commit about to be pushed and refuses if any
-   author is not `cslht11`. This is the one that actually matters — squash-merging
+   author is not `cslht11` under either of the two accepted addresses (see the
+   table below). This is the one that actually matters — squash-merging
    signs with *the pull request author's* identity, which has nothing to do with
    local `git config`, so `pre-commit` cannot see it coming. It is what would have
    stopped `dependabot[bot]` at the door.
 3. **The `Sole authorship` step in `validate.yml`** applies the same rule
    **server-side**, so it holds for a checkout that never ran the installer —
-   which is exactly how a batch of commits signed with a personal address
+   which is exactly how a batch of commits signed with the wrong identity
    reached `main` on 2026-10-15. A local hook is a convenience; this one cannot
    be skipped, and it leaves a record in the run.
 4. **Verify after pushing**, because nothing above sees what GitHub computed:
@@ -540,7 +542,7 @@ Chinese site, or a paper missing from the graph.
 | 5 | Optional, by judgement: a "Start here" pick in `data/topics.yaml`; a node in `data/lineages.yaml` (then update the **hand-written paper count** in that lineage's `description` and `intro`, EN and ZH); a verified usage edge in `data/graph/paper_datasets.yaml` (quote the paper's own experiments section) | Curated layers on top of the list | — |
 | 6 | Set `data/meta.yaml` **`last_updated`** to today | The only date on the site that nothing updates for you: the homepage "Updated" stat, both READMEs, the meta description, `llms.txt`, the JSON-LD `dateModified` and every sitemap `<lastmod>` read it | CI fails (`check_last_updated.py`), so nothing deploys |
 | 7 | Run `python scripts/build.py` | Rewrites both READMEs (counts, date, badge) and re-validates | CI fails on the stale README, so nothing deploys |
-| 8 | Run `python scripts/build_site.py`, then `node tests/test_search.js`, `node tests/test_seo.js` and `tests/test_site_dom.js` (jsdom, see tests/README.md) | Same checks CI runs | CI fails, so nothing deploys |
+| 8 | Run `python scripts/build_site.py`, then `node tests/test_search.js`, `node tests/test_seo.js` and `tests/test_site_dom.js` (jsdom@31.0.1, see tests/README.md) | Same checks CI runs | CI fails, so nothing deploys |
 | 9 | Add a dated entry to `CHANGELOG.md`, and its translation to `CHANGELOG.zh-CN.md` (same date, `<!-- en: English title -->` under the heading; `python scripts/changelog.py --status CHANGELOG.zh-CN.md` lists what is missing) | There are no version numbers, so the changelog *is* the history | The change is invisible to anyone not reading diffs; without the translation, `/zh/changelog/` shows that entry in English |
 | 10 | Commit as cslht11 and push | `hooks/pre-push` and CI refuse any commit that is not | Push or CI rejected |
 

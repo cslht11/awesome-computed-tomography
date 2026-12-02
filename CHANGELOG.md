@@ -13,6 +13,52 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2026-12-02 — Audit fixes batch B: repository rules, data corrections, site fixes, Chinese notes
+
+### Added
+
+- **Paper 724**: the "Deep Image Prior for Computed Tomography Reconstruction" survey (arXiv 2602.14709) moved from Learning to Papers, where survey papers belong.
+- **Chinese notes for every paper**: 255 missing translations added, so all 261 paper notes now have a Chinese version (the gap is closed).
+
+### Removed
+
+- **Pull-request template** (`.github/PULL_REQUEST_TEMPLATE.md`), added on 2026-11-30: it contradicted the rule that this list takes no outside pull requests, and the 2026-10-10 entry already records the template as gone.
+- **Sensitive and broken files removed**: `papers_draft.yaml` (a signed token URL), `build_supp.py` and `import_existing.py` (local Windows paths with a username), and the three unreferenced, broken toolkit-harvest shell scripts (`collect.sh`, `verify.sh`, `verify_core.sh`) are deleted.
+
+### Changed
+
+- **CI actions pinned to commit SHAs** (`validate.yml`, `deploy.yml`, `links.yml`): every `actions/*` step now pins the full commit SHA with the major version in a comment, instead of a floating major-version tag.
+- **Deploy permissions narrowed** (`deploy.yml`): `pages: write` and `id-token: write` now belong to the deploy job only; the build job runs with `contents: read`. Manual dispatch is restricted to `main`, and the deploy build now runs the jsdom page suite (`test_site_dom.js`) as validation does. IndexNow reads host and key from `site.config.yml` instead of a second hardcoded copy, pings with `--fail-with-body`, and warns visibly on failure.
+- **`SECURITY.md`**: the private-vulnerability-reporting channel is replaced with an email address (the GitHub feature is off); the dependency description now mentions Node.js and the analytics beacon.
+- **Licences**: `LICENSE` now says it applies to code only; `LICENSE-content` lists `hooks/` and `tests/` among the code.
+- **Hook and maintainer wording**: `hooks/pre-commit` no longer names the old identities, and `MAINTENANCE.md` now says the list is maintained by `cslht11` alone, with the two accepted author addresses described consistently everywhere.
+- **`.gitignore`**: `node_modules/`, `*.log`, editor directories and CI-generated `*-report.txt` files are ignored; the agent-workspace pattern is now generic.
+- **Changelog catch-up**: the 2026-11-30 entry below, and the 2026-10-16 authorship entry moved to the head of its date group in the English file.
+- **Data corrections** (papers, toolkits, datasets): 13 papers that had since been published got their venue, year and published link; 12 titles corrected to the version of record; venue spellings unified; code links fixed (unofficial re-implementations unlinked, empty repositories cleared); toolkit records refreshed (LION moved to cat-imaging, VoxPlane renamed, stars and licences); Chinese terminology unified and about 20 missing topic tags added.
+- **Site fixes**: the custom 404 page uses absolute paths; 96 self-referring `?tab=` links now point at the real pages; the analytics beacon is on every page; dataset JSON-LD gains creator and licence, benchmarks are typed as CreativeWork; titles and descriptions shortened; search gains a relevance sort, filters the non-paper tabs, and matches Chinese queries; the header gains Topics and Guides links; breadcrumbs name the page; skip link and focus styles added.
+
+### Fixed
+
+- **`hooks/pre-push` whitelist**: both accepted author addresses are now accepted (`cslht11@users.noreply.github.com` and `heitieya@163.com`), and a new branch is checked only for commits the remote does not have yet — the hook used to reject every connector-authored push.
+- **Force-push fallback in `validate.yml`**: when the pushed range is unknowable, the authorship check now tries `origin/main@{1}..HEAD` and falls back to a full-history scan instead of checking only the tip commit.
+- **Link-check 5xx retries** (`scripts/check_links.py`): an HTTP 500/502/503 is retried like a transport error instead of being reported as a dead link on the first failure; problems are now reported by entry `id` instead of a merged-list index into a `papers.yaml` that no longer exists, and the weekly issue text no longer swallows the `KNOWN BOT-BLOCKING` section.
+- **CI guard against tutorial-platform promotion** (`validate.yml`): a new step fails the run if the push adds a reference to the platform (rule 2) or a commit message names it; paper data is excluded, where the same letters are a method acronym.
+
+## 2026-11-30 — Audit fixes batch A: custom 404, link underlines, SECURITY.md
+
+### Added
+
+- **Custom 404 page.** `build_site.py` now renders a `site/404.html` for missing pages, served by GitHub Pages for any unmatched path.
+- **`SECURITY.md`.** How to report a vulnerability, and what the build actually depends on.
+- **Pull-request template** (`.github/PULL_REQUEST_TEMPLATE.md`), for the maintainer's own pull requests. (It contradicted the no-outside-PRs rule and was removed again on 2026-12-02.)
+
+### Fixed
+
+- **Links in article text are underlined** (`web/styles.css`), so a link no longer depends on colour alone to be recognised.
+- **arXiv 2504.07927 title** corrected to its v2 title in `data/papers/papers-02.yaml`.
+- **Link-check allowlist** (`scripts/check_links.py`): five URL prefixes that return 403 to automated clients but serve browsers are now recorded as known bot-blocking, so the weekly report stops asking for a re-check.
+- **Issue #9 closed** — the external COBRA2026 dataset suggestion, already in the list.
+
 ## 2026-11-16 — Knowledge graph review batch 1: 10 low-value papers excluded
 
 ### Changed
@@ -484,6 +530,38 @@ may be reformatted at any time.
   English`. All 35 now carry Chinese notes and the count is back to `0 of 169`;
   the Chinese dataset list is Chinese end to end again.
 
+## 2026-10-16 — The authorship rule is enforced in CI
+
+### Added
+
+- **`validate` fails when a pushed commit is attributed to an account other
+  than `cslht11`.** GitHub attributes a commit by the email on it, and the
+  contributor graph counts the default branch only — so a single commit bearing
+  another account's address becomes a permanent second "author", which is why
+  this repository had to be rebuilt on 2026-10-12.
+
+- `hooks/pre-push` already enforces this locally, and deliberately checks the
+  commits themselves rather than `user.email`. But a hook in `hooks/` is not
+  enabled until someone runs `scripts/install-hooks.sh`, so **a fresh clone
+  starts with no gate at all** — which is how a batch of commits signed with a
+  personal address reached `main` on 2026-10-15. Doing it in CI closes that gap:
+  it cannot be skipped, and it leaves a record in the run.
+
+- `actions/checkout` now uses `fetch-depth: 0`, so the check walks the pushed
+  range instead of only the tip.
+
+### Fixed
+
+- The check accepts **two** addresses, not one:
+  `cslht11@users.noreply.github.com` (a local commit) and `heitieya@163.com`
+  (a commit made through the GitHub Contents API — a connector push; GitHub
+  signs those with the account's *primary* email, and the endpoint has no author
+  parameter, so the address is not the caller's to choose). The first draft
+  pinned the noreply address alone, which would have failed every
+  connector-authored push while still passing locally-made ones. The rule is
+  "authored by cslht11", not "one exact string"; `MAINTENANCE.md` now spells
+  this out in a table, with the reason each address is legitimate.
+
 ## 2026-10-16 — Homepage links to the dataset, benchmark and guide pages
 
 ### Changed
@@ -628,38 +706,6 @@ Merged as #1 (squash `6736652`). No change to existing pages, styles or data.
   (Bing, Yandex and the other IndexNow engines). It is best effort — a failed
   ping never fails the deploy. Google does not use IndexNow; it reads the
   sitemap submitted in Search Console.
-
-## 2026-10-16 — The authorship rule is enforced in CI
-
-### Added
-
-- **`validate` fails when a pushed commit is attributed to an account other
-  than `cslht11`.** GitHub attributes a commit by the email on it, and the
-  contributor graph counts the default branch only — so a single commit bearing
-  another account's address becomes a permanent second "author", which is why
-  this repository had to be rebuilt on 2026-10-12.
-
-  `hooks/pre-push` already enforces this locally, and deliberately checks the
-  commits themselves rather than `user.email`. But a hook in `hooks/` is not
-  enabled until someone runs `scripts/install-hooks.sh`, so **a fresh clone
-  starts with no gate at all** — which is how a batch of commits signed with a
-  personal address reached `main` on 2026-10-15. Doing it in CI closes that gap:
-  it cannot be skipped, and it leaves a record in the run.
-
-- `actions/checkout` now uses `fetch-depth: 0`, so the check walks the pushed
-  range instead of only the tip.
-
-### Fixed
-
-- The check accepts **two** addresses, not one:
-  `cslht11@users.noreply.github.com` (a local commit) and `heitieya@163.com`
-  (a commit made through the GitHub Contents API — a connector push; GitHub
-  signs those with the account's *primary* email, and the endpoint has no author
-  parameter, so the address is not the caller's to choose). The first draft
-  pinned the noreply address alone, which would have failed every
-  connector-authored push while still passing locally-made ones. The rule is
-  "authored by cslht11", not "one exact string"; `MAINTENANCE.md` now spells
-  this out in a table, with the reason each address is legitimate.
 
 ## 2026-10-15 — Clean-up after the blurb work
 
