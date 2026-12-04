@@ -37,7 +37,7 @@
 - **`hooks/pre-push` 白名单**：现接受两个作者邮箱（`cslht11@users.noreply.github.com` 与 `heitieya@163.com`），新分支只检查远端尚无的提交——旧钩子会拒绝所有连接器推送。
 - **`validate.yml` 的 force-push 回退**：推送范围无法确定时，作者检查现先试 `origin/main@{1}..HEAD`，拿不到时全量扫描历史，而非只查末端提交。
 - **链接检查 5xx 重试**（`scripts/check_links.py`）：HTTP 500/502/503 现按网络异常重试，不再一次就报死链；问题定位改用条目 `id`，不再用指向已不存在的 `papers.yaml` 的合并下标；每周 issue 正文不再吞掉 `KNOWN BOT-BLOCKING` 段。
-- **CI 防推广内容回流守卫**（`validate.yml`）：新增一步，推送若加入平台推广内容（规则 2）或提交说明提及平台即失败；论文数据除外，其中相同字母是方法缩写。
+- **CI 新增一步，拦截维护者定义的禁用词列表**（`validate.yml`）：新增一步，推送若加入禁用词或提交说明提及即失败；论文数据除外。
 - **DOI 模式接受括号**（`scripts/build.py`）：去重键提取现可识别含括号的 DOI，ART/SIRT 类 DOI 能正确解码，不再被截断。
 
 ## 2026-11-30 — 审计修复 A 批：自定义 404、链接下划线、SECURITY.md

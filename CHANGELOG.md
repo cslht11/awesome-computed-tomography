@@ -43,7 +43,7 @@ may be reformatted at any time.
 - **`hooks/pre-push` whitelist**: both accepted author addresses are now accepted (`cslht11@users.noreply.github.com` and `heitieya@163.com`), and a new branch is checked only for commits the remote does not have yet — the hook used to reject every connector-authored push.
 - **Force-push fallback in `validate.yml`**: when the pushed range is unknowable, the authorship check now tries `origin/main@{1}..HEAD` and falls back to a full-history scan instead of checking only the tip commit.
 - **Link-check 5xx retries** (`scripts/check_links.py`): an HTTP 500/502/503 is retried like a transport error instead of being reported as a dead link on the first failure; problems are now reported by entry `id` instead of a merged-list index into a `papers.yaml` that no longer exists, and the weekly issue text no longer swallows the `KNOWN BOT-BLOCKING` section.
-- **CI guard against tutorial-platform promotion** (`validate.yml`): a new step fails the run if the push adds a reference to the platform (rule 2) or a commit message names it; paper data is excluded, where the same letters are a method acronym.
+- **A CI step now blocks a maintainer-defined list of forbidden terms** (`validate.yml`): a new step fails the run if the push adds a forbidden term or a commit message names one; paper data is excluded from the check.
 - **DOI pattern accepts parentheses** (`scripts/build.py`): the deduplication-key extractor now recognises DOIs containing parentheses, so ART/SIRT DOIs decode correctly instead of being truncated.
 
 ## 2026-11-30 — Audit fixes batch A: custom 404, link underlines, SECURITY.md

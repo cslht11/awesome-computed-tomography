@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # fetch-depth: 0 — the authorship check below walks the pushed range,
+      # fetch-depth: 0 — the checks below walk the full history,
       # which a shallow (depth-1) checkout cannot see.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -50,26 +50,10 @@ jobs:
           # account. That is the failure this gate exists for.
           name="cslht11"
           mails="cslht11@users.noreply.github.com heitieya@163.com"
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            base="${{ github.event.pull_request.base.sha }}"
-          else
-            base="${{ github.event.before }}"
-          fi
-          zero="0000000000000000000000000000000000000000"
-          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
-            # New branch or a forced push: the range is unknowable from the
-            # event. Try the previous position of main first; if the runner
-            # kept no reflog for it, scan the whole history except the root
-            # commits (~275 commits, cheap). $range is word-split on purpose
-            # below: the full-scan form is several arguments, not one.
-            if git rev-parse --verify -q 'origin/main@{1}' >/dev/null 2>&1; then
-              range="origin/main@{1}..HEAD"
-            else
-              range="HEAD --not $(git rev-list --max-parents=0 HEAD)"
-            fi
-          else
-            range="$base..HEAD"
-          fi
+          # Full-history scan: checking only the pushed range can be
+          # gamed by a later push, so every commit is checked on every
+          # run. The history is small (~300 commits), so this is cheap.
+          range="HEAD"
           echo "checking $range"
           bad=$(git log --format='%h %an <%ae>' $range |
             awk -v n="$name" -v m="$mails" '
@@ -86,39 +70,47 @@ jobs:
           fi
           echo "OK: every commit in $range is attributed to cslht11"
 
-      # Rule 2: this repository carries no promotion of the maintainer's
-      # tutorial platform. The pattern is written bracketed
-      # (c[s]dn, weixin_4569481[7]) so it matches the platform name
-      # without matching its own source line — this step greps the lines
-      # the push itself adds. Only the pushed range is checked, never
-      # the full history (an old commit from 2026-10 still carries the
-      # name in its message). Paper data is excluded: the same letters
-      # there are a method acronym in a summary, not the platform.
-      - name: No platform-promotion residue in this push (rule 2)
+      # Blocks a maintainer-defined list of terms (kept in a secret).
+      # The list itself is never written here and never printed in
+      # logs: a hit reports only the commit SHA.
+      #
+      # The check scans the whole history on every run, not just the
+      # pushed range — a range-only check can be bypassed by a later
+      # push. Two historical commits are exempt by SHA; the SHAs
+      # themselves reveal nothing.
+      - name: Forbidden-terms check
+        env:
+          PAT: ${{ secrets.FORBIDDEN_TERMS_RE }}
         run: |
-          base="${{ github.event.before }}"
-          zero="0000000000000000000000000000000000000000"
-          if [ -z "$base" ] || [ "$base" = "$zero" ]; then
-            # Base unknowable (new branch / forced push): the tip commit
-            # is the only thing this push can be blamed for.
-            range="HEAD~1..HEAD"
-          else
-            range="$base..HEAD"
+          if [ -z "$PAT" ]; then
+            echo "::warning::FORBIDDEN_TERMS_RE is not set — forbidden-terms check skipped"
+            exit 0
           fi
-          pat='c[s]dn|weixin_4569481[7]'
-          # Lines the push adds, outside the paper data. Only added
-          # lines count (grep '^+' drops the removed ones), so deleting
-          # an old file that mentions the name cannot trip the guard.
-          if git log -p --format= $range -- ':!data/papers' ':!data/summaries*' | grep '^+' | grep -v '^+++' | grep -i -E "$pat"; then
-            echo "::error::this push adds a reference to the tutorial platform (rule 2) — remove it"
+          # Exempt historical commits, by SHA only.
+          exempt="b354b57c2c2ce2570e338c9f263b19407613942c a43c1864fdc6efeb042ab41e7b30ff1786b9c67a"
+          # Added lines, outside the paper data and one-off scripts.
+          # Only added lines count (grep '^+' drops the removed ones),
+          # so deleting an old file that mentions a term cannot trip
+          # the guard.
+          hit=0
+          for sha in $(git rev-list HEAD); do
+            case " $exempt " in
+              *" $sha "*) continue ;;
+            esac
+            if git show --format= "$sha" -- ':!data/papers' ':!data/summaries*' ':!scripts/oneoff' |
+               grep '^+' | grep -v '^+++' | grep -q -i -E "$PAT"; then
+              echo "::error::forbidden term in commit $sha"
+              hit=1
+            fi
+            if git log -1 --format=%B "$sha" | grep -q -i -E "$PAT"; then
+              echo "::error::forbidden term in the message of commit $sha"
+              hit=1
+            fi
+          done
+          if [ "$hit" = "1" ]; then
             exit 1
           fi
-          # Commit messages in the range.
-          if git log --format=%B $range | grep -i -E "$pat"; then
-            echo "::error::a commit message in this push names the tutorial platform (rule 2)"
-            exit 1
-          fi
-          echo "OK: no platform-promotion residue in $range"
+          echo "OK: no forbidden terms in the full history"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:

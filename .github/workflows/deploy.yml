@@ -40,27 +40,50 @@ jobs:
       changed: ${{ steps.changed.outputs.urls }}
       host: ${{ steps.changed.outputs.host }}
       key: ${{ steps.changed.outputs.key }}
+      stale: ${{ steps.fresh.outputs.stale }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
+      # Guard against publishing an older commit: if a newer push
+      # landed on main after validate approved this one, skip the
+      # build instead of deploying stale content. The deploy job
+      # below is gated on the same output. Uses ls-remote (no local
+      # fetch) because this checkout is shallow (depth 1).
+      - name: Skip if main has moved past this commit
+        id: fresh
+        run: |
+          target="${{ github.event.workflow_run.head_sha || github.sha }}"
+          latest="$(git ls-remote origin main | awk '{print $1}')"
+          if [ -z "$latest" ] || [ "$latest" != "$target" ]; then
+            echo "main has moved past $target (latest is ${latest:-unknown}) — skipping this build"
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        if: steps.fresh.outputs.stale != 'true'
         with:
           python-version: "3.11"
 
       - name: Install dependencies
+        if: steps.fresh.outputs.stale != 'true'
         run: pip install -r requirements.txt
 
       # The site is a rendering of the same data as README.md, so the data
       # checks that guard the list also guard the site.
       - name: Validate data files
+        if: steps.fresh.outputs.stale != 'true'
         run: python scripts/build.py --check
 
       - name: Build site
+        if: steps.fresh.outputs.stale != 'true'
         run: python scripts/build_site.py
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: steps.fresh.outputs.stale != 'true'
         with:
           node-version: "22"
 
@@ -71,14 +94,17 @@ jobs:
       # fact. (build_site.py already fails both workflows on a JS syntax
       # error via its built-in node --check.)
       - name: Test the search core
+        if: steps.fresh.outputs.stale != 'true'
         run: node tests/test_search.js
 
       # Structured data and the changelog page, read from the same build.
       - name: Test structured data and the changelog page
+        if: steps.fresh.outputs.stale != 'true'
         run: node tests/test_seo.js
 
       # The rendered pages, driven in jsdom — same step as validate.yml.
       - name: Test the rendered pages (jsdom)
+        if: steps.fresh.outputs.stale != 'true'
         run: |
           npm install --prefix /tmp/ct-dom-test jsdom@31.0.1
           NODE_PATH=/tmp/ct-dom-test/node_modules node tests/test_site_dom.js
@@ -87,6 +113,7 @@ jobs:
       # that no github.io URL leaks in when a custom domain is set; reaching
       # this step means that passed.
       - name: Show what was built
+        if: steps.fresh.outputs.stale != 'true'
         run: ls -la site/
 
       # Hash every sitemap page, ship the hashes as site/page-hashes.json,
@@ -94,6 +121,7 @@ jobs:
       # Host and key come from site.config.yml, not from a second copy
       # here — the IndexNow job below reads them from these outputs.
       - name: List the URLs this deploy changes
+        if: steps.fresh.outputs.stale != 'true'
         id: changed
         run: |
           URLS=$(python scripts/changed_urls.py site "$(python -c 'import yaml;print(yaml.safe_load(open("site.config.yml"))["url"])')")
@@ -102,11 +130,13 @@ jobs:
           echo "key=$(python -c 'import yaml;print(yaml.safe_load(open("site.config.yml"))["indexnow_key"])')" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        if: steps.fresh.outputs.stale != 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.stale != 'true'
     permissions:
       pages: write
       id-token: write
@@ -126,7 +156,7 @@ jobs:
   # it used to send the whole sitemap on every push.
   indexnow:
     needs: [build, deploy]
-    if: needs.build.outputs.changed != '' && needs.build.outputs.changed != '[]'
+    if: needs.build.outputs.changed != '' && needs.build.outputs.changed != '[]' && needs.build.outputs.stale != 'true'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
