@@ -975,10 +975,16 @@
       learning: DATA.learning.length, teams: (DATA.teams || []).length
     };
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
-      var n = document.createElement("span");
-      n.className = "n";
-      n.textContent = counts[b.dataset.tab] || 0;
-      b.appendChild(n);
+      /* No count, no badge: the graph tab has no entry count, so it used to
+         show a "0" (counts[tab] || 0). Only render the badge when the tab
+         actually has items. */
+      var c = counts[b.dataset.tab];
+      if (c) {
+        var n = document.createElement("span");
+        n.className = "n";
+        n.textContent = c;
+        b.appendChild(n);
+      }
       b.addEventListener("click", function () { setTab(b.dataset.tab); });
       /* Arrow keys move between tabs (automatic activation, as the tab
          pattern prescribes): focus follows the key and the tab switches. */

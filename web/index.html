@@ -70,6 +70,7 @@
   <div class="tabrow">
     <nav id="tabs" class="wrap" aria-label="{{UI_SECTIONS_ARIA}}">
       <p class="drawer-title">{{UI_DRAWER_TITLE}}</p>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="{{UI_DRAWER_CLOSE}}">×</button>
       <div class="tablist" role="tablist" aria-label="{{UI_SECTIONS_ARIA}}">
       <button type="button" role="tab" id="tab-papers" aria-controls="panel-papers" data-tab="papers" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>{{UI_TAB_PAPERS}}</button>
       <button type="button" role="tab" id="tab-toolkits" aria-controls="panel-toolkits" data-tab="toolkits" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>{{UI_TAB_TOOLKITS}}</button>
@@ -201,16 +202,74 @@
   // Phone: the section nav lives in a left drawer opened by the menu button.
   (function () {
     var btn = document.getElementById("menu"), nav = document.getElementById("tabs"),
-        scrim = document.getElementById("scrim");
-    function set(open) {
+        scrim = document.getElementById("scrim"),
+        closeBtn = document.getElementById("drawer-close"),
+        main = document.getElementById("main"),
+        footer = document.querySelector("footer"),
+        bar = document.querySelector("header .bar");
+    /* A {drawer:1} history entry is on the stack for this open. Opening pushes
+       one so Back closes the drawer instead of leaving the page; dismissing
+       pops it again with history.back() so no extra entry is left behind. */
+    var pushed = false;
+
+    function setInert(on) {
+      if (main) main.inert = on;
+      if (footer) footer.inert = on;
+      if (bar) bar.inert = on;
+    }
+
+    function set(open, opts) {
+      opts = opts || {};
+      var wasOpen = document.body.classList.contains("drawer-open");
+      if (open === wasOpen) return;
       document.body.classList.toggle("drawer-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       scrim.hidden = !open;
+      setInert(open);
+      if (open) {
+        try { history.pushState({ drawer: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
+        if (closeBtn) closeBtn.focus();
+      } else {
+        if (btn) btn.focus();
+        /* viaLink: a drawer tab or link was picked; the tab switch already
+           cleared the marker with replaceState (app.js writeUrl), and a link
+           is handled by clearMarker below, so there is nothing to pop.
+           fromPop: this close IS the popstate for a Back press. */
+        if (!opts.fromPop && !opts.viaLink && pushed && history.state && history.state.drawer) {
+          pushed = false;
+          try { history.back(); } catch (e) {}
+        } else {
+          pushed = false;
+        }
+      }
     }
+
+    /* Back (or a swipe-back) closes the drawer instead of leaving the page.
+       If the current entry is still a drawer entry, this popstate is stale —
+       a back() we issued earlier firing after a re-open — so ignore it. */
+    window.addEventListener("popstate", function () {
+      if (!document.body.classList.contains("drawer-open")) return;
+      if (history.state && history.state.drawer) return;
+      set(false, { fromPop: true });
+    });
+
+    /* A drawer link navigates away: drop the {drawer:1} marker first so Back
+       from the new page does not restore a stale drawer state. */
+    function clearMarker() {
+      if (!pushed) return;
+      try { history.replaceState(null, ""); } catch (e) {}
+      pushed = false;
+    }
+
     btn.addEventListener("click", function () { set(!document.body.classList.contains("drawer-open")); });
     scrim.addEventListener("click", function () { set(false); });
+    if (closeBtn) closeBtn.addEventListener("click", function (e) { e.stopPropagation(); set(false); });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("button")) { set(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      if (e.target.closest("button")) { set(false, { viaLink: true }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else {
+        var a = e.target.closest ? e.target.closest("a") : null;
+        if (a) { clearMarker(); set(false, { viaLink: true }); }
+      }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   })();

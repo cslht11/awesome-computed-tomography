@@ -132,6 +132,7 @@ ui:
   themeTitle: "浅色 / 深色"
   star: "在 GitHub 上加星标"
   drawerTitle: "栏目"
+  drawerClose: "关闭导航"
   github: "GitHub"
   heroLead: "{tagline}。每篇论文的链接都经 Crossref、arXiv 或出版方自身记录核验，所有链接每周自动复查。"
   statLabelYears: "更新于"

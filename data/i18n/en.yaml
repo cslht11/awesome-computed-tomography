@@ -154,6 +154,7 @@ ui:
   themeTitle: "Light / dark"
   star: "Star on GitHub"
   drawerTitle: "Sections"
+  drawerClose: "Close navigation"
   github: "GitHub"
   heroLead: "{tagline}. Every paper link is resolved against Crossref, arXiv or the publisher’s own record, and every URL is rechecked weekly."
   statLabelYears: "Updated"

@@ -167,7 +167,7 @@ header.top {
 /* The section links sit centred in their own row (the phone drawer below
    overrides this with a column). */
 #tabs { justify-content: center; }
-#tabs .drawer-title, #tabs .nav-ext.drawer-only { display: none; }
+#tabs .drawer-title, #tabs .drawer-close, #tabs .nav-ext.drawer-only { display: none; }
 #tabs button, #tabs .nav-ext {
   font: 400 14.5px var(--sans); color: var(--hdr-fg); opacity: .78;
   background: none; border: 0; padding: 0; height: 100%;
@@ -606,6 +606,13 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
   body.drawer-open #tabs { transform: none; }
   #tabs .tablist { flex-direction: column; align-items: stretch; gap: 2px; height: auto; }
   #tabs .drawer-title { display: block; margin: 4px 10px 12px; font: 700 22px var(--display); letter-spacing: -.02em; color: var(--fg); }
+  #tabs .drawer-close {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 14px; right: 12px; width: 36px; height: 36px;
+    font-size: 24px; line-height: 1; color: var(--fg); background: none;
+    border: 0; border-radius: 8px; cursor: pointer; padding: 0;
+  }
+  #tabs .drawer-close:hover { background: var(--surface); }
   #tabs button, #tabs .nav-ext {
     height: auto; font-size: 16px; padding: 11px 10px; border-radius: 10px; justify-content: flex-start;
     color: var(--fg); opacity: 1;
@@ -618,9 +625,17 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
   #tabs .nav-ext { font-size: 15px; }
   #tabs .nav-ext.drawer-only { margin-top: 14px; border-top: 1px solid var(--border); border-radius: 0; padding-top: 18px; }
 
-  .scrim { display: block; position: fixed; inset: 0; z-index: 30; /* under the header, whose stacking context holds the drawer */ background: rgba(0, 0, 0, .32); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; /* under the header, whose stacking context holds the drawer; taps on the bar still reach it via pointer-events below */ background: rgba(0, 0, 0, .32); }
   .scrim[hidden] { display: none; }
   body.drawer-open { overflow: hidden; }
+  /* The drawer lives inside the header's stacking context (z-index 40), so
+     the scrim cannot sit between the bar and the drawer by z-index alone —
+     raising it would cover the drawer too. Instead, while the drawer is
+     open the header stops being a hit target and taps fall through to the
+     scrim, which closes the drawer; the drawer itself stays clickable. */
+  body.drawer-open header.top { pointer-events: none; }
+  body.drawer-open #tabs { pointer-events: auto; }
+  body.drawer-open #menu { pointer-events: auto; }
 
   .hero { padding: 32px 0 20px; }
   .hero-art { width: 64px; height: 64px; margin-bottom: 14px; }
