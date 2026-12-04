@@ -602,6 +602,8 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
     transform: translateX(-105%);
     transition: transform .28s cubic-bezier(.2, .8, .2, 1);
     overflow-y: auto;
+    /* Keep a fling inside the drawer from dragging the page behind it. */
+    overscroll-behavior: contain;
   }
   body.drawer-open #tabs { transform: none; }
   #tabs .tablist { flex-direction: column; align-items: stretch; gap: 2px; height: auto; }
@@ -625,9 +627,13 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
   #tabs .nav-ext { font-size: 15px; }
   #tabs .nav-ext.drawer-only { margin-top: 14px; border-top: 1px solid var(--border); border-radius: 0; padding-top: 18px; }
 
-  .scrim { display: block; position: fixed; inset: 0; z-index: 30; /* under the header, whose stacking context holds the drawer; taps on the bar still reach it via pointer-events below */ background: rgba(0, 0, 0, .32); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; /* under the header, whose stacking context holds the drawer; taps on the bar still reach it via pointer-events below */ background: rgba(0, 0, 0, .32); touch-action: none; /* swiping on the scrim must not drag the page behind it */ }
   .scrim[hidden] { display: none; }
-  body.drawer-open { overflow: hidden; }
+  body.drawer-open { overflow: hidden; overscroll-behavior: none; }
+  /* Also lock <html>: on older iOS, body overflow:hidden alone does not
+     stop the page behind the drawer from scrolling. :has() is a separate
+     rule so browsers without it still keep the body lock above. */
+  html:has(body.drawer-open) { overflow: hidden; overscroll-behavior: none; }
   /* The drawer lives inside the header's stacking context (z-index 40), so
      the scrim cannot sit between the bar and the drawer by z-index alone —
      raising it would cover the drawer too. Instead, while the drawer is
