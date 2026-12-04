@@ -373,6 +373,8 @@ section[hidden] { display: none; }
 .tab-note { font-size: 14px; color: var(--fg-muted); margin: 16px 0 4px; }
 .cl-year { margin: 24px 0; }
 .cl-year summary { cursor: pointer; font-weight: 600; }
+.cl-more { margin: 24px 0; }
+.cl-more summary { cursor: pointer; font-weight: 600; }
 
 /* Section heading for non-paper tabs, taken from the active tab name. */
 #panel-toolkits::before, #panel-datasets::before, #panel-benchmarks::before, #panel-learning::before, #panel-graph::before {

@@ -267,7 +267,6 @@ def select(payload, topic_doc, topic_resources, cfg):
     Returns (pages, skipped). ``pages`` is a list of dicts in directory order
     (datasets first); ``skipped`` a list of (table, name, reason)."""
     problems = []
-    min_note = int(cfg.get("min_note") or 80)
     papers = payload["papers"]
     by_id = dict((p["id"], p) for p in papers)
     text = dict((p["id"], " ".join([p["title"], p.get("note") or "", p.get("blurb") or ""]))
@@ -300,10 +299,6 @@ def select(payload, topic_doc, topic_resources, cfg):
             if c.get("skip"):
                 skipped.append((table, r["name"], c["skip"]))
                 continue
-            note = body_note(r.get("note") or "")
-            if len(plain(note)) < min_note:
-                skipped.append((table, r["name"], "description too short"))
-                continue
             if not r.get("url"):
                 skipped.append((table, r["name"], "no official link"))
                 continue
@@ -319,10 +314,6 @@ def select(payload, topic_doc, topic_resources, cfg):
                 if rx.search(text[p["id"]]) or (links & own) or p["id"] in (c.get("cite") or []):
                     used.append(p["id"])
             topics = on_topics.get((kind, r["name"]), [])
-            if not topics and not used:
-                skipped.append((table, r["name"],
-                                "no topic page lists it and no paper in the directory names or links it"))
-                continue
             slug = c.get("slug") or slugify(r["name"])
             if (path, slug) in slugs:
                 problems.append("data/resources.yaml: slug %s%s is used by both '%s' and '%s'"

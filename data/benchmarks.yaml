@@ -111,12 +111,6 @@
   tasks: [cbct, synthetic-ct, reconstruction]
   note: "Synthetic CT generation from CBCT and MRI — the 2025 edition of SynthRAD. Challenge report (arXiv:2605.13555) documents the tasks, data and results. Same CBCT-to-CT focus as the 2023 edition, where scatter, truncation and beam hardening dominate the input."
 
-- name: "CT-DegradBench: A Physics-Informed Benchmark for CT Degradation Detection and Severity Estimation"
-  url: "https://arxiv.org/abs/2605.16431"
-  year: 2026
-  tasks: [reconstruction]
-  note: "A physics-informed benchmark for detecting CT degradations (noise, blur, artefacts) and estimating their severity — it asks what is wrong with a scan, not only how to reconstruct it. Accepted at the CVPR 2026 VISION Workshop (DEXTER track)."
-
 - name: AAPM CT-MAR Grand Challenge
   url: https://www.aapm.org/GrandChallenge/CT-MAR/
   year: 2024

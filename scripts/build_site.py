@@ -1126,23 +1126,35 @@ def render_changelog_body(entries, code, ov, strings, cfg, page_lang=None, untra
     # grows. (Every entry is 2026 today, so no <details> appears yet —
     # the fold only takes effect once a new year arrives.)
     cur_year = entries[0]["date"].year
-    groups = []
-    for e in entries:
-        y = e["date"].year
-        if groups and groups[-1][0] == y:
-            groups[-1][1].append(e)
-        else:
-            groups.append((y, [e]))
-    parts = []
-    for y, es in groups:
-        html_entries = changelog.render_entries(es, cfg["repo_url"], page_lang)
-        if y == cur_year:
-            parts.append(html_entries)
-        else:
-            summary = ("%d 年" % y) if code == "zh" else str(y)
-            parts.append('<details class="cl-year"><summary>%s</summary>\n%s\n</details>'
-                         % (esc(summary), html_entries))
-    body = "\n".join(parts)
+
+    def render_grouped(es):
+        groups = []
+        for e in es:
+            y = e["date"].year
+            if groups and groups[-1][0] == y:
+                groups[-1][1].append(e)
+            else:
+                groups.append((y, [e]))
+        parts = []
+        for y, ges in groups:
+            html_entries = changelog.render_entries(ges, cfg["repo_url"], page_lang)
+            if y == cur_year:
+                parts.append(html_entries)
+            else:
+                summary = ("%d 年" % y) if code == "zh" else str(y)
+                parts.append('<details class="cl-year"><summary>%s</summary>\n%s\n</details>'
+                             % (esc(summary), html_entries))
+        return "\n".join(parts)
+
+    # Only the newest 20 entries show by default; the rest fold into one
+    # <details> behind a "show all" button, so the page stays light as the
+    # log grows. (The year fold above still applies inside the tail.)
+    head, tail = entries[:20], entries[20:]
+    body = render_grouped(head)
+    if tail:
+        label = esc(ov.ui("changelogShowAll", "Show all ({n} more)")).replace("{n}", str(len(tail)))
+        body += ('\n<details class="cl-more"><summary>%s</summary>\n%s\n</details>'
+                 % (label, render_grouped(tail)))
     # The entries quote template placeholders such as {{N_PAPERS}} in code
     # spans; neutralise every brace so the page substitution leaves them alone.
     body = body.replace("{", "&#123;").replace("}", "&#125;")

@@ -612,3 +612,21 @@
   tasks: [spectral, reconstruction]
   license: CC BY 4.0
   note: "**Projection + image.** Training data of the 2022 AAPM deep-learning spectral CT challenge: 1,000 simulated breast-phantom cases with low- and high-kVp transmission data and images, and the adipose, fibroglandular and calcification maps to recover (512 × 512, NumPy)."
+
+- name: Sharp but Wrong? Auditing Stopband Fabrication and Dimensional Metrology in Deep CT Super-Resolution
+  url: https://doi.org/10.21227/zr51-df25
+  homepage: https://ieee-dataport.org/documents/sharp-wrong-auditing-stopband-fabrication-and-dimensional-metrology-deep-ct-super
+  modality: CT (synthetic phantoms + clinical slices)
+  tasks: [reconstruction, benchmarking]
+  license: CC BY 4.0
+  year: 2026
+  note: "**Image only.** Benchmark data for auditing whether deep CT super-resolution is sharp but wrong: 50 µm analytic metrology phantoms (200 slices of 8×-supersampled square-wave gratings, 1–8 lp/mm, and cylindrical pore arrays, 2–10 px, with strictly held-out frequency and diameter bands), 30 unseen thin-slit phantoms (1,440 slits), a directional 32-spoke Siemens Star testbed, patient-disjoint clinical CT splits (480 slices from TCIA Mayo LDCT and LIDC-IDRI), external physical Phantom FDA DICOM scans (6 volumes, 30 slices), and zero-shot GPU ASTRA fan-beam sinogram–FBP evaluations (30 phantoms); plus all 24 trained PyTorch checkpoints (EDSR, RRDB-PSNR, ESRGAN 5-point adversarial sweep, cyclic-mask-corrected SwinIR, SwinIR-GAN; ×4 with 3 seeds, ×2 seed 0), modular evaluation code, offline unit tests and complete evaluation CSVs/figures (2.73 GB). Headline result: at ×4 ESRGAN hallucinates 61% of gratings the input cannot represent while interpolation hallucinates none; at ×2 it still hallucinates 27%. No stored raw projections. Accompanies the manuscript submitted to IEEE Transactions on Computational Imaging (preprint 'Sharp but Wrong? Fidelity and Hallucination in Deep CT Super-Resolution with Analytic Phantoms', Research Square, 11 Nov 2026, DOI 10.21203/rs.3.rs-11685421/v1). Dataset files require an IEEE DataPort login/subscription to download."
+
+- name: FICS PCB X-ray
+  url: https://eprint.iacr.org/2022/924
+  homepage: https://physicaldb.ece.ufl.edu/index.php/pcb-x-ray-raw-data-collection/
+  modality: industrial cone-beam CT
+  tasks: [reconstruction, segmentation]
+  license: CC BY 4.0
+  year: 2022
+  note: "**Projection + image.** The only publicly available PCB CT dataset with raw projections found so far: 5 printed circuit boards scanned on a GE v|tome|x m240 nano-CT with a flat-panel detector (360-degree 2D X-ray projections), with reconstructed volumes as 16-bit TIFF stacks (486–1920 slices per board), hand-segmented copper layers and semantic vertex annotations (e.g. PCB1: 164 vias, 55 traces, 29 pads). Origin is hardware assurance / reverse engineering (Trojan detection, netlist extraction), not reconstruction research, but the projection + reference-volume + layer-annotation combination is directly usable for reconstruction work. Download requires registration on PhysicalDB (Contact Us form, may need manual admin review; no Google login). Per-board projection counts are not stated on the public pages. The dataset pages state no separate licence; the accompanying paper is CC BY 4.0."

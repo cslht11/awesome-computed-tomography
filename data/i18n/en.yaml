@@ -287,6 +287,7 @@ ui:
   changelogSource: "This page is generated from {source} in the repository on every build."
   changelogEntries: "{n} entries, from {first} to {latest}."
   changelogUntranslated: "{n} entries have not been translated yet and are shown in English."
+  changelogShowAll: "Show all ({n} more)"
   # Homepage DataCatalog JSON-LD. Counts are filled from the live data, and
   # every sentence must stay true of what the homepage itself shows.
   ldPapersName: "CT reconstruction papers"

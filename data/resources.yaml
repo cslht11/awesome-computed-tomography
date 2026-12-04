@@ -4,18 +4,15 @@
 # scripts/resource_pages.py decides which rows of data/datasets.yaml and
 # data/benchmarks.yaml get a page of their own. Every fact on those pages is
 # read from the directory record itself (note, modality, tasks, license, year,
-# links) or from data/papers.yaml; nothing here adds facts. A row gets a page
-# only when it has real content:
+# links) or from data/papers.yaml; nothing here adds facts. Every row gets a
+# page when it has an official link. A topic page listing the row, or a paper
+# naming / linking it, fills the page's "papers" and "topics" sections; it
+# does not gate the page. (Before 2026-12-04 a row also needed a description
+# of at least `min_note` characters and at least one such connection.)
 #
-#   - a description: its `note` is at least `min_note` characters long, and
-#   - an official link, and
-#   - at least one connection in the repository: a topic page lists it
-#     (data/topics.yaml `match` / `also`), or a paper in data/papers.yaml names
-#     it (title, note or abstract blurb; see `aliases`) or links to it.
-#
-# Rows that fail stay in the directory tables on the homepage; the build prints
-# which were skipped and why. `skip` removes a row that would otherwise pass,
-# with the reason recorded here.
+# Rows without an official link stay in the directory tables on the homepage;
+# the build prints which were skipped and why. `skip` removes a row that
+# would otherwise pass, with the reason recorded here.
 #
 # Per-row settings, keyed by the exact `name` in datasets.yaml / benchmarks.yaml
 # (the build fails if a name does not exist):
@@ -28,8 +25,6 @@
 #   cite      ids in data/papers.yaml that describe this entry (its descriptor
 #             or challenge paper); shown as "How to cite" and as the JSON-LD
 #             `citation`.
-
-min_note: 80
 
 datasets:
   "AAPM CT-MAR challenge data":

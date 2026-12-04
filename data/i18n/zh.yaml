@@ -265,6 +265,7 @@ ui:
   changelogSource: "本页在每次构建时由仓库中的 {source}（英文原文）和 {translation}（中文译文）生成。"
   changelogEntries: "共 {n} 条，时间从 {first} 到 {latest}。"
   changelogUntranslated: "其中 {n} 条尚未译成中文，暂以英文显示。"
+  changelogShowAll: "显示全部（其余 {n} 条）"
   ldPapersName: "CT 重建论文"
   ldPapersDesc: "{papers} 篇 CT 图像重建论文，没有同行评审发表出处的标注为预印本。每条记录给出出处、年份、所属主题，以及论文链接，并在有的情况下附上代码、项目主页和数据链接。"
   ldDatasetsName: "CT 数据集"
@@ -1118,6 +1119,10 @@ datasets:
     note: "**Image only.** 两种深海竹珊瑚（Acanella arbuscula 5 个标本；Keratoisis sp. 4 个标本）的重建 8 位 TIFF 栈，体素 15/50 µm；没有原始投影（只能向作者索取）。共 103.51 GB。文档见 Williams et al., Sci Data 2024。"
   "PhysX-ResUNet":
     note: "**Image only.** 面向同轴金属–陶瓷钎焊组件多材料分割的工业显微 CT 基准（OFHC 铜芯、氧化铝陶瓷套、Cusil-ABA 钎焊缝、钛包覆层）。两组 Nikon Metrology 锥束扫描（220 kVp，采集 4476 投影；215 kVp，采集 3042 投影，减少 32%），重建体 131 µm 体素，配 CAD 曲面网格（.stl）、专家 5 类标注，以及 PhysX-ResUNet 的 PyTorch 代码与预训练权重（1960 万参数）；只提供重建体，没有原始投影；下载数据文件需 IEEE DataPort 登录/订阅。"
+  "Sharp but Wrong? Auditing Stopband Fabrication and Dimensional Metrology in Deep CT Super-Resolution":
+    note: "**Image only.** 检验深度 CT 超分辨率是否“看着清晰实则失真”的基准数据：50 µm 解析计量体模（200 张切片，8 倍超采样的方波光栅 1–8 lp/mm 与圆柱孔阵 2–10 px，频率与孔径带严格留出）、30 个未见细缝体模（1440 条缝）、32 辐方向性西门子星测试台、患者不重叠的临床 CT 切片（480 张，来自 TCIA Mayo LDCT 与 LIDC-IDRI）、外部真实 Phantom FDA DICOM 扫描（6 个体数据，30 张切片）以及零样本 GPU ASTRA 扇束正弦图–FBP 评测（30 个体模）；另含全部 24 个预训练 PyTorch 权重（EDSR、RRDB-PSNR、ESRGAN 五点对抗权重扫描、循环掩码修正 SwinIR、SwinIR-GAN；×4 三个随机种子，×2 一个种子）、模块化评测代码、离线单元测试与完整评测表格/图表（2.73 GB）。关键结果：×4 时 ESRGAN 对输入无法表示的光栅有 61% 出现幻觉，插值则为零；×2 时仍有 27%。无原始投影。配套稿件已投稿 IEEE Transactions on Computational Imaging（预印本《Sharp but Wrong? Fidelity and Hallucination in Deep CT Super-Resolution with Analytic Phantoms》，Research Square，2026 年 11 月 11 日）。下载数据文件需 IEEE DataPort 登录/订阅。"
+  "FICS PCB X-ray":
+    note: "**Projection + image.** 目前找到的唯一公开带投影的 PCB CT 数据集：5 块印刷电路板，在 GE v|tome|x m240 nano-CT + 平板探测器上 360 度采集 2D X 射线投影，重建体以 16-bit TIFF 栈给出（每块 486–1920 张切片），另有手工分割的铜层与语义标注顶点（如 PCB1：164 个过孔、55 条走线、29 个焊盘）。本行是硬件保障/逆向工程（防 Trojan、提网表），不是为重建研究发的，但投影 + 参考重建体 + 层标注的组合可直接用于重建工作。下载需在 PhysicalDB 注册（Contact Us 表单，可能需管理员人工审核，无谷歌登录）。每块板具体多少张投影，公开页面未写。数据集页未单独标明许可，配套论文为 CC BY 4.0。"
 
 # ------------------------------------------------------- 基准与挑战赛
   "FleX-ray Walnut CBCT Collection (CWI)":
@@ -1241,8 +1246,6 @@ benchmarks:
     note: "统一的 PyTorch 基准框架，覆盖 CT、MRI、去模糊与图像修复，提供可复现指标与预训练基线——把新 CT 方法与强通用求解器对比的最实用途径。"
   "SynthRAD2025 Challenge":
     note: "由 CBCT 与 MRI 生成合成 CT——SynthRAD 的 2025 届。挑战报告（arXiv:2605.13555）记录了任务、数据与结果。与 2023 届同为 CBCT→CT 焦点，输入中散射线、截断与射束硬化占主导。"
-  "CT-DegradBench: A Physics-Informed Benchmark for CT Degradation Detection and Severity Estimation":
-    note: "面向 CT 退化（噪声、模糊、伪影）检测与严重程度估计的物理知情基准——它问的是“这张图哪里有问题”，而不只是“怎么重建”。已被 CVPR 2026 VISION Workshop（DEXTER track）接收。"
 
 # ------------------------------------------------------------ 学习资源
 learning:
