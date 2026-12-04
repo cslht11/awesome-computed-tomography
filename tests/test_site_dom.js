@@ -457,6 +457,37 @@ async function testGraphSlice() {
     ok("[" + lang + "] topic entry reads " + wantTopic,
       !!topicLink && topicLink.textContent.trim() === wantTopic,
       topicLink ? topicLink.textContent.trim() : "no topic link");
+    /* Fallback search (filterFallback): the box filters the static list
+       even when the canvas never starts — it is wired at load, not in
+       init. A matching word narrows the list, a word with no match
+       empties it (and hides the group headings), clearing restores it.
+       Query words are language-specific, so this runs on the EN page
+       only; the wiring and logic are shared with the ZH page. */
+    if (lang === "en") {
+      const search = doc.getElementById("graph-search");
+      const reset = doc.getElementById("graph-reset");
+      const total = fb ? fb.querySelectorAll("li").length : 0;
+      const visible = () => Array.prototype.filter.call(
+        fb.querySelectorAll("li"), (li) => !li.hidden);
+      ok("[en] fallback search box and reset exist", !!search && !!reset);
+      typeInput(win, search, "diffusion");
+      const hit = visible();
+      ok("[en] fallback search narrows the list",
+        hit.length > 0 && hit.length < total,
+        hit.length + "/" + total + " visible");
+      ok("[en] every visible entry matches the query",
+        hit.every((li) => li.textContent.toLowerCase().indexOf("diffusion") !== -1));
+      typeInput(win, search, "zzzzqqq");
+      ok("[en] fallback search with no match empties the list",
+        visible().length === 0, visible().length + " visible");
+      ok("[en] group headings hide when every entry is filtered out",
+        Array.prototype.every.call(fb.querySelectorAll("h3"), (h) => h.hidden));
+      typeInput(win, search, "");
+      ok("[en] clearing the search restores the list",
+        visible().length === total && !Array.prototype.some.call(
+          fb.querySelectorAll("h3"), (h) => h.hidden),
+        visible().length + "/" + total + " visible");
+    }
     const note = doc.getElementById("graph-load-note");
     ok("[" + lang + "] load note shows when data cannot load", !!note && note.hidden === false);
     const ownErrors = errors.filter((m) => !/sigma|graphology|canvas|webgl/i.test(m));
