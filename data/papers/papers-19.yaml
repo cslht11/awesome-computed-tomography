@@ -6,4 +6,5 @@
   topics: [other]
   paper: "https://doi.org/10.1016/j.tmater.2023.100019"
   code: "https://github.com/dkazanc/NoStripesNet"
-  note: "A conditional GAN inpainting method for stripe artifacts in tomographic projection data, with a new deterministic stripe detection and inpainting algorithm; training data are extracted directly from the same tomographic dataset being repaired, and the parameter-free method suppresses ring artifacts on 3D and 4D high-resolution X-ray data from Diamond Light Source. Year follows the formal volume (March 2024), not the DOI year 2023."
+  # Year follows the formal volume (March 2024), not the DOI year 2023.
+  note: "A conditional GAN inpainting method for stripe artifacts in tomographic projection data, with a new deterministic stripe detection and inpainting algorithm; training data are extracted directly from the same tomographic dataset being repaired, and the parameter-free method suppresses ring artifacts on 3D and 4D high-resolution X-ray data from Diamond Light Source.."

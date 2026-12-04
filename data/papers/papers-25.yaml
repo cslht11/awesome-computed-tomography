@@ -23,7 +23,8 @@
   topics: [self-supervised, other]
   paper: "https://doi.org/10.1007/978-3-031-45673-2_6"
   code: "https://github.com/jiayangshi/SR4ZCT"
-  note: "User-approved scope inclusion (2026-10-27): self-supervised through-plane super-resolution of already-reconstructed CT volumes, not projection reconstruction."
+  # Scope inclusion approved 2026-10-27.
+  note: "Self-supervised through-plane super-resolution of already-reconstructed CT volumes, not projection reconstruction."
 - id: "hounsfield-1973"
   title: "Computerized transverse axial scanning (tomography): Part 1. Description of system"
   year: 1973
@@ -225,18 +226,21 @@
   year: 2026
   topics: [metal-artifact, diffusion]
   paper: "https://arxiv.org/abs/2610.36319"
-  note: "User-approved scope inclusion (2026-10-31): image-domain metal artifact reduction, not projection reconstruction."
+  # Scope inclusion approved 2026-10-31.
+  note: "Image-domain metal artifact reduction, not projection reconstruction."
 - id: "driftrecon"
   abbr: "DriftRecon"
   title: "Guidance-Coupled Nullspace Drifting for One-Step Medical Image Reconstruction"
   year: 2026
   topics: [sparse-view, diffusion]
   paper: "https://arxiv.org/abs/2610.38953"
-  note: "User-approved scope inclusion (2026-10-31): general CT+MRI method, included for its nullspace-drifting reconstruction formulation."
+  # Scope inclusion approved 2026-10-31.
+  note: "General CT+MRI method based on a nullspace-drifting reconstruction formulation."
 - id: "epc-rawdc"
   abbr: "EPC-RawDC"
   title: "EPC-RawDC: Equivariant Physics Constrained 3D Diffusion with Raw Data Consistency for CBCT to CT Image Synthesis"
   year: 2026
   topics: [cbct, diffusion]
   paper: "https://arxiv.org/abs/2610.40046"
-  note: "User-approved scope inclusion (2026-10-31): CBCT-to-CT synthesis, not projection reconstruction."
+  # Scope inclusion approved 2026-10-31.
+  note: "CBCT-to-CT synthesis, not projection reconstruction."

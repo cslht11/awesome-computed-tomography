@@ -5,4 +5,5 @@
   year: 2026
   topics: [sparse-view, limited-angle]
   paper: "https://arxiv.org/abs/2611.23752"
-  note: "User-approved scope inclusion (2026-11-21): pure-arXiv uncertainty score for incomplete-view CT, included as an angular-distance-calibrated reliability check on projection completion."
+  # Scope inclusion approved 2026-11-21.
+  note: "Pure-arXiv uncertainty score for incomplete-view CT, an angular-distance-calibrated reliability check on projection completion."

@@ -106,9 +106,9 @@ def build_payload(lang=None):
         # The English payload also carries the Chinese topic names, so an
         # English-site search for a Chinese term (稀疏视角, 低剂量, …) can
         # match papers through their topics, the way the Chinese site does.
-        # Only a handful of papers carry a translated *note* (6), so the
-        # notes alone would give almost no Chinese recall; the topic names
-        # are what make a Chinese query find papers in English.
+        # Every paper with an English note now carries a translated *note*
+        # (261 of 261), so the notes give full Chinese recall alongside the
+        # topic names below.
         zh_ov = i18n.load("zh")
         topics = [dict(t, name_zh=zh_ov.topic(t["id"]).get("name") or t["name"])
                   for t in topics]
@@ -146,8 +146,8 @@ def build_payload(lang=None):
         if code == i18n.SOURCE:
             # The Chinese note, when one exists and differs: indexing it lets
             # an English-site search match a Chinese term in a paper's note.
-            # (Only 6 papers have one today, so this is a small supplement
-            # to the Chinese topic names above, not the recall itself.)
+            # (All 261 papers with an English note have one, so this is a
+            # full second index, not a small supplement.)
             zh_note = zh_ov.item("papers", e["id"]).get("note")
             if zh_note and zh_note != note:
                 rec["note_zh"] = re.sub(r"\s+", " ", zh_note).strip()
@@ -225,7 +225,11 @@ def build_payload(lang=None):
         if e.get("name_zh"):
             r["name_zh"] = e["name_zh"]
         if e.get("software"):
-            r["software"] = re.sub(r"\s+", " ", e["software"]).strip()
+            # The Chinese note, when the i18n file carries one: the English
+            # software line would otherwise stand out on the Chinese teams
+            # page (and in the zh payload's search index).
+            sw = item.get("software") or e["software"]
+            r["software"] = re.sub(r"\s+", " ", sw).strip()
         out_teams.append(r)
 
     return {

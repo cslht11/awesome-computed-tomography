@@ -263,8 +263,12 @@ for (const L of LANGS) {
       });
       (ds.citation || []).forEach((c) => { if (!text(main).includes(c.name)) bad.push(url + ": citation not visible"); });
       (ds.sameAs || []).forEach((u) => { if (!main.includes('href="' + u + '"')) bad.push(url + ": sameAs not visible"); });
-      if (!ds.includedInDataCatalog || ds.includedInDataCatalog["@id"] !== homeLd["@id"])
-        bad.push(url + ": includedInDataCatalog does not point at the homepage DataCatalog");
+      /* The catalog link lives on the property its type allows:
+         includedInDataCatalog is Dataset-only; a benchmark (CreativeWork)
+         points at the catalog with isPartOf instead. */
+      const catalog = wantType === "CreativeWork" ? ds.isPartOf : ds.includedInDataCatalog;
+      if (!catalog || catalog["@id"] !== homeLd["@id"])
+        bad.push(url + ": catalog link does not point at the homepage DataCatalog");
     }
     if (guides.includes(url)) {
       const faq = blocks.find((b) => b["@type"] === "FAQPage");
@@ -456,13 +460,13 @@ for (const L of LANGS) {
         if (!h.includes('<link rel="alternate" hreflang="' + hl + '" href="' + u + '">')) bad.push(sec + ": hreflang " + hl);
       if (!sitemap.includes("<loc>" + url + "</loc>")) bad.push(sec + ": not in sitemap");
       if (!home.includes('href="./' + sec + '/"') && !home.includes('href="' + sec + '/"')) bad.push(sec + ": not linked from the homepage footer");
-      if (!h.includes('<section class="hero">')) bad.push(sec + ": no shared intro");
+      if (!h.includes('<p class="panel-intro">')) bad.push(sec + ": no shared intro");
       const main = mainOf(h);
       if (sec === "teams") {
         const n = (main.match(/<li class="team" id="team-/g) || []).length;
         if (n !== want.teams) bad.push(sec + ": " + n + " team cards, want " + want.teams);
       } else if (want[sec] !== undefined) {
-        const rows = (main.match(/<tbody>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr>/g) || [];
+        const rows = (main.match(/<tbody>[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || [];
         if (rows.length !== want[sec]) bad.push(sec + ": " + rows.length + " rows, want " + want[sec]);
       }
     }

@@ -17,7 +17,7 @@
   url: https://www.cancerimagingarchive.net/collection/ldct-and-projection-data/
   modality: helical CT
   tasks: [low-dose, reconstruction, denoising]
-  license: CC BY 4.0 (head scans NIH controlled access)
+  license: CC BY 4.0
   note: "**Projection + image.** Mayo Clinic, released through TCIA. 299 head / chest / abdomen exams (99 / 100 / 100), each with a routine-dose scan plus one simulated lower-dose projection set — head and abdomen at 25% of routine dose, chest at 10%. Chest and abdomen are open under CC BY 4.0; the 99 head scans need an NIH controlled-access request because they could be used to reconstruct a face. Raw sinograms in the open **DICOM-CT-PD** format. It grew out of the 2016 AAPM Low Dose CT Grand Challenge and is now the best real-data source for projection-domain methods."
 
 - name: 2016 Low Dose CT Grand Challenge data
@@ -551,7 +551,7 @@
   note: "**Projection only.** Raw CT data (RAW format) of granular microstructures + preview image. The record's specification fields are unfilled placeholders (voxel size, scanner, sample, reconstruction method), so usability is unverified."
 
 - name: Micro-CT spiders (amber)
-  url: https://zenodo.org/records/5504523
+  url: https://doi.org/10.5061/dryad.7m0cfxpv0
   modality: micro-CT
   tasks: [reconstruction]
   license: CC0 1.0

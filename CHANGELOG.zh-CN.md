@@ -12,6 +12,7 @@
 ### 新增
 
 - **第 724 篇论文**：DIP 综述 "Deep Image Prior for Computed Tomography Reconstruction"（arXiv 2602.14709）从 Learning 移入 Papers（综述类论文归属论文库）。
+- **arXiv 扫查新增 7 篇论文**（716→723 篇，仅论文库——预印本，不进知识图谱）：RouteDiff、Learned Warm Starts、BreathSplat、小梁骨去模糊 DPS、FlowSlide-GS、CalibGS、LesionGuard-CT。
 - **论文中文 note 全覆盖**：补齐 255 条缺失翻译，261 条论文 note 现全部有中文版，缺口归零。
 
 ### 删除
@@ -37,6 +38,7 @@
 - **`validate.yml` 的 force-push 回退**：推送范围无法确定时，作者检查现先试 `origin/main@{1}..HEAD`，拿不到时全量扫描历史，而非只查末端提交。
 - **链接检查 5xx 重试**（`scripts/check_links.py`）：HTTP 500/502/503 现按网络异常重试，不再一次就报死链；问题定位改用条目 `id`，不再用指向已不存在的 `papers.yaml` 的合并下标；每周 issue 正文不再吞掉 `KNOWN BOT-BLOCKING` 段。
 - **CI 防推广内容回流守卫**（`validate.yml`）：新增一步，推送若加入平台推广内容（规则 2）或提交说明提及平台即失败；论文数据除外，其中相同字母是方法缩写。
+- **DOI 模式接受括号**（`scripts/build.py`）：去重键提取现可识别含括号的 DOI，ART/SIRT 类 DOI 能正确解码，不再被截断。
 
 ## 2026-11-30 — 审计修复 A 批：自定义 404、链接下划线、SECURITY.md
 <!-- en: Audit fixes batch A: custom 404, link underlines, SECURITY.md -->
@@ -53,6 +55,36 @@
 - **arXiv 2504.07927 标题**按 v2 标题修正（`data/papers/papers-02.yaml`）。
 - **链接检查白名单**（`scripts/check_links.py`）：5 个对自动化客户端返回 403、但对浏览器正常服务的 URL 前缀，现记为已知反爬，不再每周要求人工复查。
 - **Issue #9 已关闭**——外部用户建议的 COBRA2026 数据集，库中已有。
+
+## 2026-11-28 — 新增 CL-PSF 论文（715→716 篇）
+<!-- en: CL-PSF paper added (715→716) -->
+
+### 新增
+
+- **CL-PSF**——锥束计算层析成像的 PSF 补偿解析重建；论文库从 715 篇增至 716 篇。
+
+## 2026-11-26 — 新增 PhysX-ResUNet 数据集（83→84 个）
+<!-- en: PhysX-ResUNet dataset added (83→84) -->
+
+### 新增
+
+- **PhysX-ResUNet 数据集**——工业显微 CT 多材料分割基准；数据集从 83 个增至 84 个。
+
+## 2026-11-21 — 新增 aprict 工具包与 ACUS 论文
+<!-- en: aprict toolkit and ACUS paper added -->
+
+### 新增
+
+- **aprict 工具包**——X 射线 CT 透射模拟与重建的 GPU Python 库（工具包从 61 个增至 62 个）。
+- **ACUS 论文**（714→715 篇，仅论文库；知识图谱不变）。
+
+## 2026-11-18 — 修复缩写冲突；旧预印本复核
+<!-- en: Abbreviation collisions fixed; old preprints re-verified -->
+
+### 修复
+
+- **缩写冲突已修复**——DPS-NMM 与 DINR-Neutron 不再与其他条目冲突。
+- **9 篇旧预印本复核**确认仍为预印本（data.json 扫描）。
 
 ## 2026-11-16 — 知识图谱审查第一批：排除 10 篇低价值论文
 <!-- en: Knowledge graph review batch 1: 10 low-value papers excluded -->

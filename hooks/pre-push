@@ -32,9 +32,24 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # $range is word-split on purpose: the new-branch form is several
-  # arguments, not one.
-  offenders=$(git log --format='%h|%an|%ae' $range 2>/dev/null |
-    awk -F'|' -v n="$want_name" -v m="$want_mails" '{ if ($2 != n || index(m, " " $3 " ") == 0) print $1 " " $2 " <" $3 ">" }')
+  # arguments, not one. The log is read first and its exit code checked:
+  # an unreadable range must refuse the push (fail closed), not silently
+  # pass it because the error went to /dev/null and the offender list
+  # came out empty.
+  log_out=$(git log --format='%h|%an|%ae' $range 2>&1)
+  log_rc=$?
+  if [ "$log_rc" -ne 0 ]; then
+    echo "推送被拒绝：无法读取 $local_ref 的提交范围（$range）：" >&2
+    echo "$log_out" | sed 's/^/    /' >&2
+    echo "请先确认远端分支状态再推送。" >&2
+    bad=1
+    continue
+  fi
+  offenders=""
+  if [ -n "$log_out" ]; then
+    offenders=$(printf '%s\n' "$log_out" |
+      awk -F'|' -v n="$want_name" -v m="$want_mails" '{ if ($2 != n || index(m, " " $3 " ") == 0) print $1 " " $2 " <" $3 ">" }')
+  fi
 
   if [ -n "$offenders" ]; then
     echo "推送被拒绝：$local_ref 上发现非 cslht11 署名的提交：" >&2

@@ -188,7 +188,7 @@ lineages:
           zh: "物体写成显式高斯基元"
         prose:
           en: "The explicit sibling: where the implicit line hides the object inside a network's weights, X-Gaussian writes it out as primitives — a cloud of 3D Gaussians whose projections are rendered by a differentiable radiative rasteriser, the X-ray analogue of 3D Gaussian splatting. Fitting the scan becomes fitting the primitives. The representation is inspectable, editable and fast to render, and within two years it supports a full reconstruction framework (R2-Gaussian), a cross-modal unification (X-Splat) and a change of imaging geometry (LamiGauss)."
-          zh: "显式的那个兄弟：隐式线把物体藏进网络权重里，X-Gaussian 则把它写成基元——一团三维高斯，其投影由可微辐射光栅器渲染，这是 3D 高斯泼溅的 X 射线对应物。拟合扫描，从此就是拟合这团基元。这种表示可检视、可编辑、渲染快；两年之内，它就撑起了一个完整的重建框架（R2-Gaussian）、一次跨模态统一（X-Splat）和一次成像几何的迁移（LamiGauss）。"
+          zh: "显式的那个兄弟：隐式线把物体藏进网络权重里，X-Gaussian 则把它写成基元——一团三维高斯，其投影由可微辐射光栅器渲染，这是 3D 高斯溅射的 X 射线对应物。拟合扫描，从此就是拟合这团基元。这种表示可检视、可编辑、渲染快；两年之内，它就撑起了一个完整的重建框架（R2-Gaussian）、一次跨模态统一（X-Splat）和一次成像几何的迁移（LamiGauss）。"
       - key: dif-gaussian
         paper: dif-gaussian
         parent: x-gaussian
@@ -203,16 +203,16 @@ lineages:
         parent: x-gaussian
         note:
           en: "Splatting, made honest for tomography: R2-Gaussian rectifies how 3D Gaussians project to 2D, giving the first 3DGS framework built for sparse-view tomographic reconstruction rather than view synthesis."
-          zh: "为层析把泼溅数学做对：R²-Gaussian 校正了三维高斯向二维投影的方式，给出首个为稀疏视角层析重建（而非视角合成）而建的 3DGS 框架。"
+          zh: "为层析把溅射数学做对：R²-Gaussian 校正了三维高斯向二维投影的方式，给出首个为稀疏视角层析重建（而非视角合成）而建的 3DGS 框架。"
         label:
           en: "rectify the splatting math for tomography"
-          zh: "为层析校正泼溅数学"
+          zh: "为层析校正溅射数学"
       - key: x-splat
         paper: x-splat
         parent: r2-gaussian
         note:
           en: "One representation, two modalities: X-Splat's Gaussian primitives share a single geometry across RGB and X-ray, with only surface-proximal primitives carrying appearance — splatting grows from a CT technique into a unified 3D representation."
-          zh: "一套表示，两种模态：X-Splat 的高斯基元在 RGB 与 X 射线间共享同一套几何，仅近表面基元携带外观属性——泼溅从 CT 的技巧长成统一的三维表示。"
+          zh: "一套表示，两种模态：X-Splat 的高斯基元在 RGB 与 X 射线间共享同一套几何，仅近表面基元携带外观属性——溅射从 CT 的技巧长成统一的三维表示。"
         label:
           en: "one representation for RGB and X-ray"
           zh: "一套表示，RGB 与 X 射线合一"

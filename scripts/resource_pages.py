@@ -49,7 +49,11 @@ LICENSE_URLS = {
     "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "CC BY-NC-ND 3.0": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
 }
-UNKNOWN_LICENSE = ("", "see source", "unknown")
+# A `license` value that is not a licence at all, just a pointer to the
+# source's own terms ("see source") or a use restriction ("research use"):
+# structured data omits `license` for these rather than publishing a
+# free-text string Google cannot recognise as a licence.
+UNKNOWN_LICENSE = ("", "see source", "unknown", "research use")
 
 
 def esc(s):
@@ -63,6 +67,84 @@ def safe_json(obj):
 def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
     return re.sub(r"-{2,}", "-", s)
+
+
+# English modality terms -> Chinese. The modality is free text
+# ("2D fan-beam, dynamic", "cone-beam micro-CT"), so translate by term,
+# longest first, not by whole phrase: a whole-phrase table would break on
+# every new combination. "CT", "CBCT", "MRI", "PET", "2D"/"4D" stay as-is.
+MODALITY_ZH = [
+    ("ptychotomography", "叠层衍射断层成像"),
+    ("nanotomography", "纳米断层成像"),
+    ("parallel-beam", "平行束"),
+    ("synchrotron", "同步辐射"),
+    ("laminography", "层析成像"),
+    ("tomography", "断层成像"),
+    ("dual-energy", "双能"),
+    ("multienergy", "多能"),
+    ("cone-beam", "锥束"),
+    ("fan-beam", "扇束"),
+    ("micro-CT", "显微 CT"),
+    ("low-dose", "低剂量"),
+    ("contrast", "对比增强"),
+    ("simulated", "仿真"),
+    ("synthetic", "合成"),
+    ("spectral", "能谱"),
+    ("helical", "螺旋"),
+    ("dynamic", "动态"),
+    ("industrial", "工业"),
+    ("dental", "牙科"),
+    ("chest", "胸部"),
+    ("breast", "乳腺"),
+    ("soft X-ray", "软 X 射线"),
+]
+
+
+def localize_modality(modality, code):
+    """The modality value in the reader's language (zh only for now)."""
+    if code != "zh" or not modality:
+        return modality
+    out = modality
+    for en, zh in MODALITY_ZH:
+        out = out.replace(en, zh)
+    # List separators read as Chinese punctuation in a Chinese title.
+    return out.replace(", ", "，")
+
+
+# Task ids (the directory's task vocabulary) -> short Chinese labels, for
+# the tasks column and the facts table on zh pages. Unknown ids fall back
+# to the id itself, so a new task never renders blank.
+TASK_ZH = {
+    "benchmarking": "基准测试",
+    "calibration": "标定",
+    "cbct": "锥束 CT",
+    "cone-beam": "锥束",
+    "denoising": "去噪",
+    "detection": "检测",
+    "diagnosis": "诊断",
+    "dynamic": "动态",
+    "geometry": "几何",
+    "limited-angle": "有限角",
+    "low-dose": "低剂量",
+    "metal-artifact": "金属伪影",
+    "prognosis": "预后",
+    "reconstruction": "重建",
+    "registration": "配准",
+    "scatter": "散射",
+    "segmentation": "分割",
+    "sparse-view": "稀疏视角",
+    "spectral": "能谱",
+    "synthetic-ct": "合成 CT",
+    "quality-assessment": "质量评估",
+    "self-supervised": "自监督",
+}
+
+
+def localize_tasks(tasks, code):
+    """Task ids -> display labels in the reader's language."""
+    if code != "zh":
+        return [str(x) for x in (tasks or [])]
+    return [TASK_ZH.get(str(x), str(x)) for x in (tasks or [])]
 
 
 def plain(md):
@@ -499,7 +581,9 @@ class Site(object):
         r = self.rows_en[(pg["table"], pg["name"])]
         if pg["table"] == "benchmarks":
             return fmt(self.s["titleBenchmark"], short=pg["short"], year=r.get("year") or "")
-        modality = (r.get("modality") or "").strip()
+        # Localise the modality first: the "CT" check below then runs on the
+        # localised form ("锥束" gains " CT", "显微 CT" already has it).
+        modality = localize_modality((r.get("modality") or "").strip(), self.code)
         modality_ct = modality if re.search(r"\bCT\b", modality) else (modality + " CT").strip()
         # The title never carries the licence: it belongs in the description
         # (see resource_desc) and the facts table, not in the page title.
@@ -521,9 +605,17 @@ class Site(object):
     def resource_body(self, pg, guides_for):
         s, root = self.s, "{{ROOT}}"
         r = self.rows[(pg["table"], pg["name"])]
+        # The middle crumb is the page's own index: benchmarks point at
+        # /benchmarks/, datasets at the combined datasets & benchmarks
+        # index. (A benchmark used to crumb back to /datasets/, which is
+        # the wrong index for it.)
+        if pg["table"] == "benchmarks":
+            index_path, index_label = "benchmarks/", s["benchmarks"]
+        else:
+            index_path, index_label = DATASETS_PATH, s["indexCrumb"]
         out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
                '<a href="%s">%s</a> / <a href="%s%s">%s</a> / %s</p></nav>'
-               % (root, esc(s["home"]), root, DATASETS_PATH, esc(s["indexCrumb"]),
+               % (root, esc(s["home"]), root, index_path, esc(index_label),
                   esc(pg["name"])),
                "<h1>%s</h1>" % esc(pg["name"]),
                '<p class="lede">%s</p>' % self.h.md_inline(self.note(pg))]
@@ -531,9 +623,11 @@ class Site(object):
         if pg["table"] == "datasets":
             facts.append((s["factData"], esc(s[DOMAIN_KEYS[pg["domain"]]])))
             if r.get("modality"):
-                facts.append((s["factModality"], esc(r["modality"])))
+                facts.append((s["factModality"],
+                              esc(localize_modality(r["modality"], self.code))))
         if r.get("tasks"):
-            facts.append((s["factTasks"], esc(", ".join(str(x) for x in r["tasks"]))))
+            facts.append((s["factTasks"], esc(("，" if self.code == "zh" else ", ").join(
+                localize_tasks(r["tasks"], self.code)))))
         if pg["table"] == "datasets" and license_known(r.get("license")):
             lu = license_url(r["license"])
             facts.append((s["factLicense"], self.ext(lu, r["license"]) if lu else esc(r["license"])))
@@ -626,8 +720,13 @@ class Site(object):
             "sameAs": [u for u in (r.get("url"), r.get("homepage")) if u],
             "keywords": [str(x) for x in (r.get("tasks") or [])]
                         + ([r_en["modality"]] if r_en.get("modality") else []),
-            "includedInDataCatalog": {"@id": home + "#datacatalog"},
         }
+        # includedInDataCatalog belongs to Dataset only; a benchmark
+        # (CreativeWork) points at the catalog with isPartOf instead.
+        if pg["table"] == "benchmarks":
+            ds["isPartOf"] = {"@id": home + "#datacatalog"}
+        else:
+            ds["includedInDataCatalog"] = {"@id": home + "#datacatalog"}
         if pg["short"] != pg["name"]:
             ds["alternateName"] = pg["short"]
         if pg["table"] == "datasets":
@@ -638,12 +737,10 @@ class Site(object):
                 ds["license"] = license_url(r_en["license"]) or r_en["license"]
                 if free_access(r_en["license"]):
                     ds["isAccessibleForFree"] = True
-            elif r.get("url"):
-                # No licence recorded: the source page is the licence's home.
-                ds["license"] = r["url"]
-        elif r.get("url"):
-            # Benchmarks carry no licence field at all; same fallback.
-            ds["license"] = r["url"]
+            # No licence recorded: omit `license` entirely. The source
+            # URL is not a licence, and a homepage/paper URL in its
+            # place fails Schema validation.
+        # Benchmarks carry no licence field at all, so none is emitted.
         dois = self.dois(pg)
         if dois:
             ds["identifier"] = ["https://doi.org/" + d for d in dois] if len(dois) > 1 else "https://doi.org/" + dois[0]
@@ -671,11 +768,13 @@ class Site(object):
             r = self.rows[(pg["table"], pg["name"])]
             name = '<a href="%s%s">%s</a>' % (root, pg["rel"], esc(pg["short"]))
             if kind == "datasets":
-                cells = [esc(s[DOMAIN_KEYS[pg["domain"]]]), esc(r.get("modality") or ""),
+                cells = [esc(s[DOMAIN_KEYS[pg["domain"]]]),
+                         esc(localize_modality(r.get("modality") or "", self.code)),
                          esc(r.get("license") or "")]
             else:
                 third = (self.h.md_inline(short_text(r.get("note") or "", 200)) if show_note
-                         else esc(", ".join(str(x) for x in r.get("tasks") or [])))
+                         else esc(("，" if self.code == "zh" else ", ").join(
+                             localize_tasks(r.get("tasks") or [], self.code))))
                 cells = [esc(r.get("year") or ""), third]
             out.append("<tr><td>%s</td>%s</tr>" % (name, "".join(
                 '<td data-label="%s"%s>%s</td>' % (esc(h), ' class="note"' if (show_note and i == 1) else "", c)

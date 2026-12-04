@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 724 篇论文 | 62 个工具包 | 84 个数据集 | 22 个基准 | 更新于 2026-12-02 |
+| 724 篇论文 | 62 个工具包 | 84 个数据集 | 22 个基准 | 更新于 2026-12-04 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -32,8 +32,8 @@
 | [有限角层析](https://computedtomography.org/zh/topics/limited-angle/) <sub>71</sub> | [内部、感兴趣区与截断重建](https://computedtomography.org/zh/topics/interior/) <sub>12</sub> | [低剂量 CT 去噪](https://computedtomography.org/zh/topics/low-dose/) <sub>143</sub> |
 | [金属伪影校正](https://computedtomography.org/zh/topics/metal-artifact/) <sub>62</sub> | [能谱与双能 CT](https://computedtomography.org/zh/topics/spectral/) <sub>47</sub> | [锥束 CT](https://computedtomography.org/zh/topics/cbct/) <sub>124</sub> |
 | [螺旋与多层 CT](https://computedtomography.org/zh/topics/helical/) <sub>8</sub> | [动态与 4D CT](https://computedtomography.org/zh/topics/dynamic/) <sub>33</sub> | [散射校正](https://computedtomography.org/zh/topics/scatter/) <sub>12</sub> |
-| [几何标定与运动补偿](https://computedtomography.org/zh/topics/geometry/) <sub>30</sub> | [深度展开与基于模型的学习](https://computedtomography.org/zh/topics/unrolling/) <sub>86</sub> | [自监督与免训练方法](https://computedtomography.org/zh/topics/self-supervised/) <sub>62</sub> |
-| [扩散与生成式先验](https://computedtomography.org/zh/topics/diffusion/) <sub>89</sub> | [隐式神经表示](https://computedtomography.org/zh/topics/inr/) <sub>34</sub> | [高斯溅射](https://computedtomography.org/zh/topics/gaussian/) <sub>36</sub> |
+| [几何标定与运动补偿](https://computedtomography.org/zh/topics/geometry/) <sub>31</sub> | [深度展开与基于模型的学习](https://computedtomography.org/zh/topics/unrolling/) <sub>86</sub> | [自监督与免训练方法](https://computedtomography.org/zh/topics/self-supervised/) <sub>62</sub> |
+| [扩散与生成式先验](https://computedtomography.org/zh/topics/diffusion/) <sub>90</sub> | [隐式神经表示](https://computedtomography.org/zh/topics/inr/) <sub>34</sub> | [高斯溅射](https://computedtomography.org/zh/topics/gaussian/) <sub>36</sub> |
 | [其他主题](https://computedtomography.org/zh/topics/other/) <sub>51</sub> | [相关工作：重建之外](https://computedtomography.org/zh/topics/related/) <sub>25</sub> |  |
 
 ## 工具包与库

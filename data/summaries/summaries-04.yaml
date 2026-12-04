@@ -182,7 +182,7 @@ x-gaussian: >-
   In this paper, we propose a 3D Gaussian splatting-based framework, namely X-Gaussian, for X-ray novel view synthesis. Based on this model, we develop a Differentiable Radiative Rasterization (DRR) with CUDA implementation. The application on sparse-view CT reconstruction also reveals the practical values of our method.
 
 x-grm-large-gaussian-reconstruction-model-for-sparse-view-x-: >-
-  Computed Tomography serves as an indispensable tool in clinical workflows, providing non-invasive visualization of internal anatomical structures. In this work, we present X-GRM (X-ray Gaussian Reconstruction Model), a large feedforward model for reconstructing 3D CT volumes from sparse-view 2D X-ray projections.
+  Computed Tomography serves as an indispensable tool in clinical workflows, providing non-invasive visualization of internal anatomical structures. In this work, we present X-GRM (X-ray Gaussian Reconstruction Model), a large feedforward model for reconstructing 3D CT volumes from sparse-view 2D X-ray projections. Code announced, not yet released.
 
 x2-gaussian: >-
   X²-Gaussian reconstructs continuous-time 4D CT with dynamic radiative Gaussian splatting, learning patient-specific breathing motion self-supervised from projections via a physiology-driven periodic consistency loss, without external gating devices.

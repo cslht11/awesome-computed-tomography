@@ -12,14 +12,15 @@
   year: 2026
   topics: [low-dose, self-supervised]
   paper: "https://arxiv.org/abs/2609.02654"
-  note: "Submitted to IEEE TCSVT. Physics-driven independent pair generation (learned sinogram prior + LDCT noise model, binomial/Gaussian thinning) for iterative self-supervised LDCT denoising; comparable to supervised baselines."
+  note: "Physics-driven independent pair generation (learned sinogram prior + LDCT noise model, binomial/Gaussian thinning) for iterative self-supervised LDCT denoising; comparable to supervised baselines. Under review at IEEE TCSVT."
 - id: "physics-flow-matching"
   abbr: "Physics-Guided Flow Matching"
   title: "Physics-Guided Flow Matching for CT Image Reconstruction"
   year: 2026
   topics: [diffusion, low-dose, sparse-view]
   paper: "https://arxiv.org/abs/2608.28256"
-  note: "Rectified flow matching as generative prior for CT reconstruction; trained on 256x256 Mayo chest images; Flow Matching methods (Plug-and-Play Flow, FlowDPS, Flower, Flow-Priors) consistently outperform diffusion baselines (DDRM, DPS, DiffPIR) with fewer sampling steps. Code not yet released: full text §4 footnote says 'Code will be provided upon acceptance' (verified 2026-11-10 18:46 CST, no GitHub/Hugging Face link anywhere in the paper) - code field stays blank until release."
+  # Code: full text §4 footnote says 'Code will be provided upon acceptance' (verified 2026-11-10; no GitHub/Hugging Face link in the paper).
+  note: "Rectified flow matching as generative prior for CT reconstruction; trained on 256x256 Mayo chest images; Flow Matching methods (Plug-and-Play Flow, FlowDPS, Flower, Flow-Priors) consistently outperform diffusion baselines (DDRM, DPS, DiffPIR) with fewer sampling steps. Code not yet released."
 - id: "higdiff"
   abbr: "HiGDiff"
   title: "Feed-Forward Hierarchical Gaussian Diffusion for Extreme CT Reconstruction"
@@ -74,7 +75,7 @@
   paper: "https://arxiv.org/abs/2606.19867"
   code: "https://github.com/DYDevelop/PSCT-Net"
   project: "https://dydevelop.github.io/PSCT-Net/"
-  note: "Accepted at MICCAI Workshop 2026 (PedAItrics). Geometry-aware 3D pediatric skull CT from sparse bi-planar X-rays via differentiable back-projection, attention-guided projection and bidirectional Mamba; private PedSkull-CT cohort."
+  note: "PedAItrics. Geometry-aware 3D pediatric skull CT from sparse bi-planar X-rays via differentiable back-projection, attention-guided projection and bidirectional Mamba; private PedSkull-CT cohort."
 - id: "tracing-oracle"
   abbr: "TrO"
   title: "Tracing the Oracle: Improving Diffusion Timestep Scheduling for 3D CT Reconstruction"
@@ -113,7 +114,7 @@
   topics: [low-dose, self-supervised]
   paper: "https://arxiv.org/abs/2605.01075"
   code: "https://github.com/J-3TO/Neighbor2Inverse"
-  note: "Submitted to IEEE. Self-supervised denoising generalizing Neighbor2Neighbor to propagation-based phase-contrast CT (subsampled noisy projections reconstructed separately as training pairs); competitive on clinical CT under simulated low dose."
+  note: "Self-supervised denoising generalizing Neighbor2Neighbor to propagation-based phase-contrast CT (subsampled noisy projections reconstructed separately as training pairs); competitive on clinical CT under simulated low dose. Under review at IEEE."
 - id: "residual-gaussian-splatting"
   abbr: "RGS"
   title: "Residual Gaussian Splatting for Ultra Sparse-View CBCT Reconstruction"
@@ -125,8 +126,9 @@
   abbr: "Deep RL Angle Selection"
   title: "Deep Reinforcement Learning for Optimizing Angle Selection and Dose Allocation in CT Reconstruction"
   year: 2026
+  venue: "Appl. Math. Sci. Eng."
   topics: [sparse-view, other]
-  paper: "https://arxiv.org/abs/2604.20939"
+  paper: "https://doi.org/10.1080/27690911.2026.2705107"
   note: "Dose-aware acquisition and reconstruction (PWLS-PnP backbone + RL adaptive angle selection with angle-dependent photon statistics); improves reconstruction quality and defect detectability under few projections or constrained dose budgets."
 - id: "memory-efficient-inr-ct"
   abbr: "Memory-Efficient INR CT"
@@ -158,7 +160,7 @@
   topics: [sparse-view, cbct]
   paper: "https://doi.org/10.1109/NSS/MIC/RTSD57106.2025.11287452"
   code: "https://github.com/J-3TO/2D-3DCNN_sparseview/"
-  note: "IEEE NSS/MIC/RTSD 2025 (DOI 10.1109/NSS/MIC/RTSD57106.2025.11287452). Hybrid 2D-3D CNN (2D U-Net slice features + 3D decoder) for artifact reduction in undersampled 3D CBCT; substantially improves inter-slice consistency with low overhead."
+  note: "Hybrid 2D-3D CNN (2D U-Net slice features + 3D decoder) for artifact reduction in undersampled 3D CBCT; substantially improves inter-slice consistency with low overhead."
 - id: "principled-confidence-ct"
   abbr: "Principled Confidence Estimation"
   title: "Principled Confidence Estimation for Deep Computed Tomography"
@@ -189,14 +191,16 @@
   year: 2026
   topics: [sparse-view, inr]
   paper: "https://arxiv.org/abs/2611.15652"
-  note: "User-approved scope inclusion (2026-11-15): pure-arXiv sparse-view INR method, included as a frontier frequency-curriculum approach."
+  # Scope inclusion approved 2026-11-15.
+  note: "Pure-arXiv sparse-view INR method using a frequency-curriculum approach."
 - id: "pin"
   abbr: "PIN"
   title: "Real Pairs Are Not Enough: Physically Anchored Supervision for Volumetric CT Super-Resolution"
   year: 2026
   topics: [other]
   paper: "https://arxiv.org/abs/2611.15514"
-  note: "User-approved scope inclusion (2026-11-15): pure-arXiv volumetric CT super-resolution, included as a frontier physically-anchored implicit-network approach."
+  # Scope inclusion approved 2026-11-15.
+  note: "Pure-arXiv volumetric CT super-resolution with a physically-anchored implicit-network approach."
 - id: "detector-gap-interpolation"
   abbr: "Detector Gap Interpolation"
   title: "Learning-Based Interpolation of Detector Gaps in Photon-Counting X-ray Imaging"
@@ -204,4 +208,5 @@
   topics: [spectral]
   paper: "https://arxiv.org/abs/2611.15614"
   code: "https://github.com/J-3TO/detectorGapRemoval_Pix2Pix"
-  note: "User-approved scope inclusion (2026-11-15): pure-arXiv photon-counting detector-gap interpolation, included as a frontier projection-domain method with public code."
+  # Scope inclusion approved 2026-11-15.
+  note: "Pure-arXiv photon-counting detector-gap interpolation in the projection domain."

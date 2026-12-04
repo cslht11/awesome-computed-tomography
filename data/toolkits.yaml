@@ -1,6 +1,6 @@
 # Toolkits & libraries for CT / tomographic reconstruction.
 # Fields: name, repo | url, homepage?, language, license, stars, tags, note
-# `stars` is a snapshot refreshed 2026-10-24 and refreshed by hand.
+# `stars` is a snapshot refreshed 2026-12-02 (partial) and refreshed by hand.
 # `group` (one of scripts/build.py TOOLKIT_GROUPS) is what the site groups by;
 # the section comments below are the file's history, not the grouping.
 
@@ -311,7 +311,7 @@
   group: learning
   repo: adler-j/learned_primal_dual
   language: Python
-  license: No licence file
+  license: No license file
   stars: 110
   tags: [unrolling, primal-dual, reference]
   note: Reference implementation of Learned Primal-Dual reconstruction — the canonical unrolled primal-dual scheme, originally applied to CT.
@@ -320,7 +320,7 @@
   group: learning
   repo: adler-j/learned_gradient_tomography
   language: Python
-  license: No licence file
+  license: No license file
   stars: 96
   tags: [unrolling, learned-gradient, reference]
   note: Reference implementation of learned gradient descent for ill-posed tomography (Adler & Öktem); the origin of many later unrolled CT networks. Last commit August 2018.
@@ -330,7 +330,7 @@
   group: simulation
   repo: nadeemlab/Physics-ArX
   language: Python
-  license: No licence file
+  license: No license file
   stars: 79
   tags: [augmentation, noise-model, artefact-model, radiotherapy]
   note: Physics-based data-augmentation library that injects realistic CT/CBCT noise, scatter and artefact models into existing images to build paired training data.
@@ -339,7 +339,7 @@
   group: simulation
   repo: smuzd/LD-CT-simulation
   language: MATLAB
-  license: No licence file
+  license: No license file
   stars: 59
   tags: [low-dose, simulation, noise]
   note: Low-dose CT simulator that converts high-dose images into realistic low-dose counterparts using a validated noise model. Last commit April 2017.
@@ -347,7 +347,7 @@
 - name: CBCT Scatter Correction Tool
   group: correction
   repo: YangkangJiang/Cone-beam-CT-scatter-correction-tool
-  license: No licence file
+  license: No license file
   stars: 16
   tags: [scatter, cbct, correction]
   note: One of the very few open tools for cone-beam CT scatter estimation and correction; distributed as a prebuilt Windows executable, with no source in the repository.
@@ -367,7 +367,7 @@
   group: platforms
   repo: junforge-dev/voxplane
   language: Python
-  license: See repository
+  license: No license file
   stars: 308
   tags: [viewer, DICOM, visualisation]
   note: Cross-platform DICOM viewer for CT, MRI and PET/CT with multiplanar reformatting, 3D volume rendering and fusion — handy for eyeballing reconstruction output.
@@ -442,7 +442,7 @@
   group: simulation
   repo: gjadick/xtomosim
   language: Python
-  license: No licence file
+  license: No license file
   stars: 1
   tags: [simulation, x-ray, physics]
   note: An X-ray computed tomography physical simulator in Python by Giavanna Jadick.
@@ -470,7 +470,7 @@
   group: learning
   repo: zezeaaa/X-Splat
   language: Python
-  license: See source
+  license: Gaussian-Splatting License (non-commercial)
   stars: 5
   tags: [gaussian, 3D-reconstruction, x-ray, multi-view]
   note: "Unified Gaussian splatting for joint RGB and X-ray 3D reconstruction: shared geometry across primitives, cross-modal registration via X-ray geometric proxies. Code of the SIGGRAPH Asia 2026 paper (also listed under Papers)."

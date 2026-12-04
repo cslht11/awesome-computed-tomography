@@ -72,7 +72,7 @@ _SECTIONS = ("topics", "toolkits", "datasets", "benchmarks", "learning", "teams"
 JS_UI = {
     "kindPaper", "kindToolkit", "kindDataset", "kindBenchmark", "kindLearning",
     "kindTeam",
-    "noMatch", "showAll", "copyLink", "copied", "copyLinkTitle",
+    "noMatch", "showAll", "showAllOne", "copyLink", "copied", "copyLinkTitle",
     "homepageTitle", "venuePreprint", "yearAndLater", "labelShare", "reset",
     "tableToolkit", "tableLanguage", "tableLicense", "tableStars", "tableNotes",
     "tableDataset", "tableModality", "tableTasks", "tableBenchmark",

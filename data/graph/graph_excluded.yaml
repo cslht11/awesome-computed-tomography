@@ -6,17 +6,15 @@
 # 2026-11-21: 1 newly added preprint (acus) excluded on entry.
 # 2026-12-02: 4 newly added preprints (routediff, learned-warm-starts, breathsplat, dps-trabecular-bone) excluded on entry.
 # 2026-12-02: 3 newly added preprints (flowslide-gs, calibgs, lesionguard-ct) excluded on entry.
-# 2026-12-02: 1 survey paper moved from learning.yaml (deep-image-prior-for-computed-tomography-reconstruction) excluded on entry.
+# 2026-12-02: 1 survey paper moved from learning.yaml (deep-image-prior-for-computed-tomography-reconstruction); published in Handbook of Numerical Analysis, kept in graph.
 # The library is untouched: these papers stay in the directory and in search.
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
-updated: "2026-12-02"
+updated: "2026-12-03"
 excluded:
   - paper: 2-step-sparse-view-ct-reconstruction-with-a-domain-specifi
     reason: preprint
   - paper: a-ct-geometry-with-multiple-centers-of-rotation-for-solving-
-    reason: preprint
-  - paper: a-learnt-half-quadratic-splitting-based-algorithm-for-fast-a
     reason: preprint
   - paper: acus
     reason: preprint
@@ -57,8 +55,6 @@ excluded:
   - paper: ct-fm
     reason: preprint
   - paper: ddn-fm
-    reason: preprint
-  - paper: deep-rl-angle-selection
     reason: preprint
   - paper: detector-gap-interpolation
     reason: preprint
@@ -225,5 +221,3 @@ exceptions:
     reason: highly-cited preprint (36 citations, OpenAlex 2026-11-11)
   - paper: snaf
     reason: highly-cited preprint (33 citations, OpenAlex 2026-11-11)
-  - paper: deep-image-prior-for-computed-tomography-reconstruction
-    reason: preprint

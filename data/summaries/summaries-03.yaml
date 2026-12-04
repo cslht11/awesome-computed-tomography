@@ -293,7 +293,7 @@ senp: >-
   Computed tomography (CT) is one of the most used imaging modalities for imaging both symptomatic and asymptomatic patients. The purpose of this paper is to improve the image quality of quarter dose images and to select the best hyperparameters using the regular dose image as ground truth.
 
 shape-guided-gaussian-splatting-for-sparse-view-x-ray-3d-rec: >-
-  This paper proposes a shape-guided Gaussian splatting framework for sparse-view X-ray 3D reconstructions. Our method ensures anatomically consistent reconstruction and improves PSNR by 2.83 dB over a state-of-the-art Gaussian splatting baseline with as few as 5 views.
+  This paper proposes a shape-guided Gaussian splatting framework for sparse-view X-ray 3D reconstructions. Our method ensures anatomically consistent reconstruction and improves PSNR by 2.83 dB over a state-of-the-art Gaussian splatting baseline with as few as 5 views. Code announced, not yet released.
 
 shearlet: >-
   This paper applies shearlet-based regularization to iterative CT reconstruction, showing that the shearlet transform directional sensitivity preserves image texture better than total variation, which suffers from staircasing, though careless use can cause wavy artifacts.

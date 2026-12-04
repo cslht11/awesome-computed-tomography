@@ -12,7 +12,7 @@
   abbr: "Spectral-X"
   title: "Spectral-X: Latent prior enhanced spectral CT restoration with mamba-assisted X-net"
   year: 2026
-  venue: "Comput. Med. Imaging Graph."
+  venue: "CMIG"
   topics: [spectral]
   paper: "https://doi.org/10.1016/j.compmedimag.2025.102696"
   note: "Latent representations of an enhanced full-spectrum prior image drive multi-energy CT restoration, with an X-shaped network and feature fusion blocks adaptively capturing multi-scale prior information in latent space and an omnidirectional Mamba mechanism modeling long-range dependencies; validated on photon-counting CT denoising and limited-view multi-source CT restoration."

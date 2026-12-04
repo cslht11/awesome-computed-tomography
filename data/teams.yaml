@@ -695,7 +695,7 @@
   country: "USA"
   region: north-america
   pi: ["Lei Xing"]
-  homepage: "https://med.stanford.edu/xinglab/"
+  homepage: "https://med.stanford.edu/xinglab.html"
   focus: [sparse-view, inr, metal-artifact, cbct, low-dose]
   status: active
   intro: >

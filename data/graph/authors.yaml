@@ -10852,3 +10852,115 @@ psf-compensated-cl:
   - name: Baodong Liu
     openalex_author_id: https://openalex.org/A5004551670
   matched_by: doi
+routediff:
+  openalex: https://openalex.org/W7235489740
+  authors:
+  - name: Xinyuan Wang
+    openalex_author_id: https://openalex.org/A5162525242
+  - name: Ruili Li
+    openalex_author_id: https://openalex.org/A5162609426
+  - name: Tianyang Li
+    openalex_author_id: https://openalex.org/A5159091492
+  - name: Yan Li
+    openalex_author_id: https://openalex.org/A5162443551
+  - name: Xuepeng Liu
+    openalex_author_id: https://openalex.org/A5005362751
+  matched_by: arxiv
+learned-warm-starts:
+  openalex: https://openalex.org/W7235800251
+  authors:
+  - name: Héloïse Dudoignon
+    openalex_author_id: https://openalex.org/A5162602427
+  - name: Clément Delmas
+    openalex_author_id: https://openalex.org/A5149502555
+  - name: Laurent Facq
+    openalex_author_id: https://openalex.org/A5009780928
+  - name: Clair Poignard
+    openalex_author_id: https://openalex.org/A5162474664
+  - name: Baudouin Denis de Senneville
+    openalex_author_id: https://openalex.org/A5162527350
+  matched_by: arxiv
+breathsplat:
+  openalex: https://openalex.org/W7240027313
+  authors:
+  - name: Sujong Shin
+    openalex_author_id: https://openalex.org/A5164416350
+  - name: Sang-il Choi
+    openalex_author_id: https://openalex.org/A5136136137
+  - name: Kwang Moo Yi
+    openalex_author_id: https://openalex.org/A5049893251
+  matched_by: arxiv
+dps-trabecular-bone:
+  openalex: https://openalex.org/W7239377554
+  authors:
+  - name: T. Ye
+    openalex_author_id: https://openalex.org/A5164094184
+  - name: Guangming Shi
+    openalex_author_id: https://openalex.org/A5102147376
+  - name: A. Sivakumar
+    openalex_author_id: https://openalex.org/A5164032814
+  - name: F. J. Quevedo Gonzalez
+    openalex_author_id: https://openalex.org/A5164139670
+  - name: K. F. Moseley
+    openalex_author_id: https://openalex.org/A5164053433
+  - name: J. A. Carrino
+    openalex_author_id: https://openalex.org/A5164082498
+  - name: J. H. Siewerdsen
+    openalex_author_id: https://openalex.org/A5164046173
+  - name: W. Zbijewski
+    openalex_author_id: https://openalex.org/A5164053256
+  matched_by: arxiv
+flowslide-gs:
+  openalex: https://openalex.org/W7241569648
+  authors:
+  - name: Kangneng Zhou
+    openalex_author_id: https://openalex.org/A5054783204
+  - name: Tao Wu
+    openalex_author_id: https://openalex.org/A5156216843
+  - name: Xiangyue Liu
+    openalex_author_id: https://openalex.org/A5111314145
+  - name: Jie Zhang
+    openalex_author_id: https://openalex.org/A5165213983
+  - name: Chubin Ou
+    openalex_author_id: https://openalex.org/A5014680608
+  - name: Gadeng Luosang
+    openalex_author_id: https://openalex.org/A5046657715
+  - name: Weili Jiang
+    openalex_author_id: https://openalex.org/A5165131522
+  matched_by: arxiv
+calibgs:
+  openalex: https://openalex.org/W7241632560
+  authors:
+  - name: Genyuan Zhang
+    openalex_author_id: https://openalex.org/A5165129721
+  - name: Xin Lin
+    openalex_author_id: https://openalex.org/A5165117291
+  - name: Wenqi Huang
+    openalex_author_id: https://openalex.org/A5147590143
+  - name: Zihao Wang
+    openalex_author_id: https://openalex.org/A5100413084
+  - name: Fenglin Liu
+    openalex_author_id: https://openalex.org/A5165097990
+  - name: Hongwei Li
+    openalex_author_id: https://openalex.org/A5100325337
+  matched_by: arxiv
+lesionguard-ct:
+  openalex: https://openalex.org/W7241603546
+  authors:
+  - name: Arjun Sharma
+    openalex_author_id: https://openalex.org/A5123090983
+  - name: Rahul Patel
+    openalex_author_id: https://openalex.org/A5052719821
+  matched_by: arxiv
+deep-image-prior-for-computed-tomography-reconstruction:
+  openalex: https://openalex.org/W7162016631
+  authors:
+  - name: Simon Arridge
+    openalex_author_id: https://openalex.org/A5082445591
+  - name: Riccardo Barbano
+    openalex_author_id: https://openalex.org/A5086620446
+  - name: Alexander Denker
+    openalex_author_id: https://openalex.org/A5026709984
+  - name: Željko Kereta
+    openalex_author_id: https://openalex.org/A5075218826
+  matched_by: doi

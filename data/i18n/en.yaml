@@ -94,6 +94,7 @@ ui:
   sortNew: "newest first"
   sortOld: "oldest first"
   sortTitle: "title A–Z"
+  sortRel: "relevance"
   topicsAria: "Filter by topic"
   countOf: "of"
   countPapers: "papers"
@@ -176,6 +177,7 @@ ui:
   kindTeam: "Team"
   noMatch: "No match for “{q}”"
   showAll: "Show all {n} matching papers ↵"
+  showAllOne: "Show all {n} matching paper ↵"
   homepageTitle: "homepage"
   pageAboutTitle: "About"
   pageAboutDesc: "What Awesome Computed Tomography is, how entries are chosen and verified, and how the content may be reused."
@@ -310,7 +312,8 @@ readme:
   # The JSON-LD ItemList's `name` — the machine-readable title of the paper
   # collection, which needs to be more explicit than the section heading.
   legendPapers: >-
-    Newest first; change the order with Sort. Each entry shows its venue and
+    Newest first — by relevance while a search is active; change the order
+    with Sort. Each entry shows its venue and
     year, and _preprint_ marks work not (yet) published at a peer-reviewed
     venue, dated by its first public posting. Hover over a title, or tap it, for
     a short summary.

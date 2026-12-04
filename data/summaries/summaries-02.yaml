@@ -179,7 +179,7 @@ gglf: >-
   Incorporating computed tomography (CT) reconstruction operators into differentiable pipelines has proven beneficial in many applications. Such approaches usually focus on the projection data and keep the acquisition geometry fixed. Approach. Main results. Significance.
 
 gh-naf: >-
-  GH-NAF decouples the hash-grid levels of a neural attenuation field and adaptively weights them with uncertainty-guided, grid-adaptive attention, stabilizing low-frequency modeling in homogeneous tissue while preserving high-frequency detail near boundaries for sparse-view CBCT.
+  GH-NAF decouples the hash-grid levels of a neural attenuation field and adaptively weights them with uncertainty-guided, grid-adaptive attention, stabilizing low-frequency modeling in homogeneous tissue while preserving high-frequency detail near boundaries for sparse-view CBCT. Code announced, not yet released.
 
 glfc-unified-global-local-feature-and-contrast-learning-with: >-
   In this work, we propose a Global-Local Feature and Contrast learning (GLFC) framework for sCT generation. Second, we propose a Multiple Contrast Loss (MCL) that calculates synthetic loss at different intensity windows to improve quality for both soft tissues and bone regions.

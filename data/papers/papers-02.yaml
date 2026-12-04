@@ -455,7 +455,6 @@
   year: 2025
   topics: [gaussian, sparse-view]
   paper: "https://arxiv.org/abs/2505.15235"
-  code: "https://github.com/CUHK-AIM-Group/X-GRM"
 
 - id: "limited-angle-spect-image-reconstruction-using-deep-image-pr"
   title: "Limited-angle SPECT image reconstruction using deep image prior"
@@ -530,7 +529,7 @@
   topics: [diffusion, cbct]
   paper: "https://arxiv.org/abs/2610.06094"
   code: "https://github.com/Lai-KK/RefineCBCT"
-  note: "Official repo currently contains only a README; implementation and sample data are not present (README references SynDiff sample data)."
+  note: "Sample data are not included in the repo (README references SynDiff sample data)."
 
 - id: "computed-tomography-reconstruction-algorithm-using-markov-ra"
   title: "Computed Tomography Reconstruction Algorithm Using Markov Random Field Model"
@@ -589,7 +588,8 @@
 
 - id: "a-learnt-half-quadratic-splitting-based-algorithm-for-fast-a"
   title: "A Learnt Half-Quadratic Splitting-Based Algorithm for Fast and High-Quality Industrial Cone-beam CT Reconstruction"
-  year: 2025
+  year: 2024
+  venue: "ICIFXCT"
   topics: [cbct, unrolling]
   paper: "https://arxiv.org/abs/2501.13128"
 
@@ -820,6 +820,5 @@
   venue: "Off-Grid Workshop"
   topics: [gaussian, sparse-view]
   paper: "https://arxiv.org/abs/2609.10376"
-  code: "https://github.com/polyshape-lab/ShapeGuidedGaussian"
-  note: "Official repo is currently a placeholder (LICENSE and README only); no implementation has been released."
+  note: "Code announced, not yet released."
 

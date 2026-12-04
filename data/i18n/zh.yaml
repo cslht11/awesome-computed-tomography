@@ -76,6 +76,7 @@ ui:
   sortNew: "最新优先"
   sortOld: "最早优先"
   sortTitle: "标题 A–Z"
+  sortRel: "相关度"
   topicsAria: "按主题筛选"
   countOf: "/"
   countPapers: "篇论文"
@@ -161,11 +162,12 @@ ui:
   teamsInLibrary: "本库收录："
   noMatch: "未找到与“{q}”匹配的结果"
   showAll: "显示全部 {n} 篇匹配论文 ↵"
+  showAllOne: "显示全部 {n} 篇匹配论文 ↵"
   homepageTitle: "主页"
   pageAboutTitle: "关于"
   pageAboutDesc: "Awesome Computed Tomography 是什么、条目如何挑选与核验，以及内容可以如何复用。"
   pageContactTitle: "联系"
-  pageContactDesc: "如何报告错误、推荐论文，或私下联系维护者。"
+  pageContactDesc: "如何建议收录或纠正条目：公开问题走 GitHub Issues，私密事项发邮件至 heitieya@163.com。"
   pagePrivacyTitle: "隐私"
   pagePrivacyDesc: "当你访问 {host} 时，你的信息会如何处理。"
   pageChangelogTitle: "更新日志"
@@ -276,7 +278,7 @@ readme:
     覆盖范围：{papers} 篇论文（更新于 {updated}）、{toolkits} 个工具包、{datasets} 个数据集、{benchmarks} 个基准/挑战赛、{learning} 项学习资源。每条论文链接均已对照 Crossref、arXiv 或出版方官方记录核验，每个 URL 也都检查过。
   browseCollection: "[在网站上浏览全部 {n} 条]({url})"
   papersHeading: "论文"
-  legendPapers: "默认按最新在前排列，可用“排序”调整。每条条目给出出处与年份；_预印本_ 表示该工作尚未发表于同行评审的会议或期刊，年份取首次公开的时间。鼠标悬停在标题上（手机上轻点标题）可查看简短摘要。"
+  legendPapers: "默认按最新在前排列（搜索时按相关度），可用“排序”调整。每条条目给出出处与年份；_预印本_ 表示该工作尚未发表于同行评审的会议或期刊，年份取首次公开的时间。鼠标悬停在标题上（手机上轻点标题）可查看简短摘要。"
   toolkitsHeading: "工具包与库"
   datasetsHeading: "数据集"
   legendDatasets: "已知时，每条说明开头会注明该发布包含什么：**Projection + image**（投影域 + 图像域）表示既有原始投影又有参考体，因而可以对前向模型做端到端评分；**Projection only**（仅投影域）表示只有原始数据；**Image only**（仅图像域）表示只有图像域数据，无法用来检验投影模型。"
@@ -388,7 +390,7 @@ papers:
   "3d-dla":
     note: "在 105 例三维旋转血管造影数据（逾 1.5 亿标注体素）上训练的深度 CNN，将每个体素分类为血管、骨骼或软组织，仅凭一次增强 C 臂锥束 CT 采集、无需掩模即可生成三维脑血管造影。"
   "acus":
-    note: "用户特批收录（2026-11-21）：面向不完全视角 CT 的纯 arXiv 不确定度评分，作为投影完备性的角距离校准可靠性检验。"
+    note: "面向不完全视角 CT 的纯 arXiv 不确定度评分，作为投影完备性的角距离校准可靠性检验。"
   "adain-tunable-cyclegan":
     note: "单生成器可调 CycleGAN，采用自适应实例归一化（AdaIN）层：基线低剂量到常规剂量生成器只需改动 AdaIN 码即可切换为高剂量到低剂量，额外显存与权重极小；插值 AdaIN 码可探索中间去噪水平；参数约为先前 CycleGAN 方法的一半，性能更优。"
   "adn":
@@ -396,7 +398,7 @@ papers:
   "agate-virtual-noncalcium":
     note: "AGATE 双任务 CNN 同时做物质定量与去噪，用于多发性骨髓瘤虚拟去钙成像；在不同体模尺寸与剂量下保持物质定量一致，同时降低噪声与伪影、改善局灶病变显示。"
   "agentct":
-    note: "用户特批收录（2026-11-10）：视觉-语言智能体按退化类型路由至 CT 复原专家（低剂量／稀疏视角／金属伪影）。"
+    note: "视觉-语言智能体按退化类型路由至 CT 复原专家（低剂量／稀疏视角／金属伪影）。"
   "agentic-autoresearch-ct":
     note: "LLM 智能体独立实现、调参与评测 26 种重建方法（Mayo 低剂量 CT 与 DL 稀疏视角挑战乳腺数据）；重组而成的 969 参数求解器以冠军 0.4% 的参数量打平 Mayo 最高档；表明无噪声榜单不能预测含噪声输入下的鲁棒性。"
   "agenticct":
@@ -408,11 +410,11 @@ papers:
   "amir":
     note: "任务自适应路由在一个模型内缓解 MRI 超分辨率、CT 去噪（Mayo）与 PET 合成之间的相互干扰。"
   "anatomy-preserving-unpaired-cone-beam-ct-refinement-for-imag":
-    note: "官方仓库目前仅含 README，无实现与示例数据（README 引用了 SynDiff 的示例数据）。"
+    note: "示例数据未包含在仓库中（README 引用了 SynDiff 的示例数据）。"
   "art-1970":
     note: "迭代重建的奠基之作。"
   "atom-cardiac-motion-correction":
-    note: "ATOM 结合注意力门、空间变换子网络与跨时相时空信息，校正 140 ms 与 75 ms 时间分辨率下的冠脉 CTA 运动伪影，指标与盲法阅片评分均得到证实。"
+    note: "ATOM 结合注意力门、空间变换子网络与跨相位时空信息，校正 140 ms 与 75 ms 时间分辨率下的冠脉 CTA 运动伪影，指标与盲法阅片评分均得到证实。"
   "bayesian-multicontrast-ct":
     note: "以联合全变分先验与 NUTS 后验采样，联合贝叶斯重建衰减、相位与暗场三幅图像。"
   "bcd-net":
@@ -422,11 +424,11 @@ papers:
   "boyd-admm-2011":
     note: "ADMM 的参考文献。"
   "breathsplat":
-    note: "用户特批前沿例外（2026-11-28 扫查）：面向 4D-CBCT 重建的动态高斯表示，以 B 样条在空间与时间上建模运动，并以常规替代信号读取的呼吸时相为依据，使不同呼吸周期同一时相的投影约束同一解剖与运动。在仿真肺部扫描上优于近期动态方法，包括获得真实时相的方法；在两例真实患者扫描上定性更清晰。无代码。"
+    note: "面向 4D-CBCT 重建的动态高斯表示，以 B 样条在空间与时间上建模运动，并以常规替代信号读取的呼吸相位为依据，使不同呼吸周期同一相位的投影约束同一解剖与运动。在仿真肺部扫描上优于近期动态方法，包括获得真实相位的方法；在两例真实患者扫描上定性更清晰。无代码。"
   "c2rv":
     note: "以多尺度体表示做跨区域与跨视角学习，用于稀疏视角 CBCT。"
   "calibgs":
-    note: "用户特批前沿例外（2026-12-01 扫查）：面向几何失配下稀疏视角 CBCT 的自标定高斯溅射——联合重建体数据并估计共享的物理扫描仪几何，以残差几何坐标解耦几何参数、以目标位移补偿消除几何与高斯间的歧义，并以与重建无关的极线一致性作为补充约束。在大系统失配下，仿真数据上比最强基线高 8 dB 以上；在工业微 CT 与实验室 CBCT 上验证，恢复的扫描仪级几何可直接用于全视角解析重建。无代码。"
+    note: "面向几何失配下稀疏视角 CBCT 的自标定高斯溅射——联合重建体数据并估计共享的物理扫描仪几何，以残差几何坐标解耦几何参数、以目标位移补偿消除几何与高斯间的歧义，并以与重建无关的极线一致性作为补充约束。在大系统失配下，仿真数据上比最强基线高 8 dB 以上；在工业显微 CT 与实验室 CBCT 上验证，恢复的扫描仪级几何可直接用于全视角解析重建。无代码。"
   "calimar-gan":
     note: "带引导注意力与线性插值的非配对 GAN；仿真数据 PSNR 31.7、SSIM 0.877、FID 22.1，真实临床扫描 FID 最低（32.7）。"
   "cardiac-cyclegan-noise-disentanglement":
@@ -454,9 +456,9 @@ papers:
   "cross-limited-angle":
     note: "图像域与测量域之间交替三步的跨域框架，同时正则化图像空间与残差误差空间（不同于传统双域算法），增强高衰减区域的器官恢复，另有结构增强网络保留组织；在仿真与临床前数据上，伪影去除与边缘保留均优于对比方法。"
   "ct-clip-chat":
-    note: "CT 视觉-语言模型（CT-CLIP 与 CT-CHAT；理解而非重建；CT-CHAT 代码见 https://github.com/ibrahimethemhamamci/CT-CHAT）；用户特批范围例外收录。"
+    note: "CT 视觉-语言模型（CT-CLIP 与 CT-CHAT；理解而非重建；CT-CHAT 代码见 https://github.com/ibrahimethemhamamci/CT-CHAT）；列于相关方向。"
   "ct-fm":
-    note: "CT 视觉基础模型，在 148,000 例扫描上预训练，用于分割、分诊、检索与语义理解（非重建）；用户特批范围例外收录。"
+    note: "CT 视觉基础模型，在 148,000 例扫描上预训练，用于分割、分诊、检索与语义理解（非重建）；列于相关方向。"
   "ct-harmonization-learned-vmi":
     note: "TANZANITE 以多个预训练 CNN 在虚拟单能域协调不同管电压的扫描，提高 CT 值一致性与器官特异性影像组学可重复性，无需原始投影或扫描仪专用训练。"
   "ctpretrain":
@@ -482,7 +484,7 @@ papers:
   "deep-en-chroma-material-basis":
     note: "Deep-En-Chroma 以物理约束网络从单 kV 数据估计水与碘基图像，Deep-QC 以实测多能正弦图检验一致性并给出逐像素误差图。"
   "deep-image-prior-for-computed-tomography-reconstruction":
-    note: "面向 CT 重建的深度图像先验框架综述（公式化、过拟合缓解、计算改进），在真实微 CT 实测数据上测试。"
+    note: "面向 CT 重建的深度图像先验框架综述（基本形式、过拟合缓解、计算改进），在真实显微 CT 实测数据上测试。"
   "deep-interior":
     note: "解析加权反投影将任意 ROI 位置／尺寸的扇束投影映射到中间特征空间，再由监督网络反卷积得到真实图像；即使 5 cm ROI 在短扫描与超短扫描下也准确。"
   "deep-mar":
@@ -494,13 +496,13 @@ papers:
   "deep-silicon-pc-denoising-rl":
     note: "决斗双重深度 Q 网络结合多智能体方案，最大化深硅光子计数 CT 投影去噪的对比噪声比，单通道与多通道扫描均持续改善。"
   "deep-sinogram-completion-mar":
-    note: "将金属伪影消除表述为正弦图补全，结合图像域与正弦图域优势：SinoNet 恢复金属影响的投影，PriorNet 生成优质先验图像以改善金属迹线边界处的连续性；两网通过可微正向投影与残差正弦图学习联合端到端训练，FBP 从补全正弦图重建去伪影图像，在仿真与真实伪影数据上优于对比方法且保留解剖结构。"
+    note: "将金属伪影消除表述为正弦图补全，结合图像域与正弦图域优势：SinoNet 恢复金属影响的投影，PriorNet 生成优质先验图像以改善金属迹线边界处的连续性；两网通过可微正投影与残差正弦图学习联合端到端训练，FBP 从补全正弦图重建去伪影图像，在仿真与真实伪影数据上优于对比方法且保留解剖结构。"
   "delta-net-high-pitch-helical":
     note: "面向不完全高螺距螺旋 CT 数据的深度双域交替优化网络，每次子迭代结合投影域校正与图像域精修；逐域学习先验作为正则化，全部超参数在训练中自动优化，结构感知联合损失增强伪影抑制与结构恢复，在伪影抑制、细节恢复与泛化上优于对比方法。"
   "dental-metal-interpolation":
     note: "先由金属影响的局域插值数据做粗重建，再以深度网络去除伪影并恢复非金属结构，最后把金属加回感兴趣区；在仿真数据上训练并在独立仿真上验证，含仿真到真实的迁移学习策略。"
   "detector-gap-interpolation":
-    note: "用户特批收录（2026-11-15）：纯 arXiv 光子计数探测器间隙插值，作为带公开代码的前沿投影域方法收录。"
+    note: "纯 arXiv 光子计数探测器间隙插值，投影域方法，附公开代码。"
   "diamond-monoenergetic-coronary":
     note: "DIAMOND 直接从能谱积分探测器 CT 生成虚拟单能图像，以超高分辨率光子计数 CT 的虚拟单能图像训练，减轻晕影、使狭窄定量更接近光子计数 CT。"
   "dicdnet":
@@ -534,9 +536,9 @@ papers:
   "dps-nonlinear-measurement-model":
     note: "无条件扩散先验分数与非线性物理测量模型似然分数结合做后验采样，无需为新系统重训；在仿真中优于传统重建与线性模型版本。"
   "dps-trabecular-bone":
-    note: "知名团队（2026-11-28 扫查）：扩散后验采样去模糊超高分辨率 CT 小梁骨，恢复偏中心结构细节与纹理特征可重复性至等中心水平。扩散先验在 4 根人股骨的等中心图像块上训练；可重复纹理特征（CCC>0.80）在 90/130/160 mm 处从 13/2/1 升至 33/35/29（KnownBlur）与 40/36/16（Blind），在一根留出股骨上验证。仅对 5 根股骨做重建后去模糊。无代码。"
+    note: "扩散后验采样去模糊超高分辨率 CT 小梁骨，恢复偏中心结构细节与纹理特征可重复性至等中心水平。扩散先验在 4 根人股骨的等中心图像块上训练；可重复纹理特征（CCC>0.80）在 90/130/160 mm 处从 13/2/1 升至 33/35/29（KnownBlur）与 40/36/16（Blind），在一根留出股骨上验证。仅对 5 根股骨做重建后去模糊。无代码。"
   "driftrecon":
-    note: "用户特批收录（2026-10-31）：通用 CT＋MRI 方法，因其零空间漂移重建公式而收录。"
+    note: "通用 CT＋MRI 方法，基于零空间漂移重建公式。"
   "dual-agnet":
     note: "面向低剂量 CBCT 重建的双域注意力引导 CNN。"
   "dual-domain-sparse-helical":
@@ -550,7 +552,7 @@ papers:
   "dudoufnet":
     note: "通过两阶段渐进正弦图到图像复原联合实现金属伪影消除＋低剂量 CT。"
   "dufal":
-    note: "已发表于 Transactions on Machine Learning Research（TMLR，J2C 认证）。双频感知学习结合全局／局部高频增强傅里叶神经算子；在极稀疏视角下，LUNA16 与 ToothFairy 上的高频解剖保留显著优于 SOTA。"
+    note: "J2C 认证。双频感知学习结合全局／局部高频增强傅里叶神经算子；在极稀疏视角下，LUNA16（肺结节数据集）与 ToothFairy（牙科数据集）上的高频解剖保留显著优于当前最优方法。"
   "eda":
     note: "任意噪声扩散，推广 EDM 用于图像复原；在 CT 金属伪影消除上验证，5 步采样即有竞争力。"
   "efmct":
@@ -560,7 +562,7 @@ papers:
   "encore":
     note: "噪声上下文感知的低剂量 CT 去噪，以 FlyingConv 自适应卷积；显式 CT 噪声功率／相关上下文；通过噪声上下文强度控制实现零样本条件去噪。"
   "epc-rawdc":
-    note: "用户特批收录（2026-10-31）：CBCT 到 CT 合成，非投影重建。"
+    note: "CBCT 到 CT 合成，非投影重建。"
   "extended-fov-reconstruction":
     note: "深度学习扩展视野并抑制截断伪影，目标是在扫描 FOV 之外对患者数据做良好估计而非得到完全可诊断图像；在 12 例截断测试患者上，带结构相异损失的 U-Net 对 FOV 外区域恢复最好。"
   "fast-dip":
@@ -580,9 +582,9 @@ papers:
   "flex-dd":
     note: "以灵活手工先验做稀疏视角 CT 深度去噪，经 ADMM 与 HQS 优化。"
   "flic":
-    note: "用户特批收录（2026-11-15）：纯 arXiv 稀疏视角 INR 方法，作为前沿频率课程方法收录。"
+    note: "纯 arXiv 稀疏视角 INR 方法，采用频率课程方法。"
   "flowslide-gs":
-    note: "用户特批前沿例外（2026-12-01 扫查）：以共享周期高斯输运建模呼吸运动的稀疏视角 4D-CT 重建——投影损失梯度选择高斯基元做方向校正，掩模周期残差字典在共享模型冻结下精修所选时相中心，使局域校正不劣化其他时相；校准步骤以同时相训练残差精修归一化投影。在 13 例公开与 10 例私有病例（预处理或仿真投影）上，平均体积 PSNR 较作者自复现的 X2-Gaussian 提高 1.65 dB（公开）与 0.59 dB（私有）。无代码。"
+    note: "以共享周期高斯输运建模呼吸运动的稀疏视角 4D-CT 重建——投影损失梯度选择高斯基元做方向校正，掩模周期残差字典在共享模型冻结下精修所选相位中心，使局域校正不劣化其他相位；校准步骤以同相位训练残差精修归一化投影。在 13 例公开与 10 例私有病例（预处理或仿真投影）上，平均体积 PSNR 较作者自复现的 X2-Gaussian 提高 1.65 dB（公开）与 0.59 dB（私有）。无代码。"
   "force":
     note: "以 PFGM++ 生成先验统一数据保真的无监督 CT 重建；在低剂量、稀疏视角与金属伪影场景上评测。"
   "founddiff":
@@ -594,7 +596,7 @@ papers:
   "gdp-net-ring-artifact":
     note: "针对探测器响应不一致导致的环状伪影，利用其在笛卡儿与极坐标下的不同特征，以双域并行架构加 Mamba 机制实现低代价全局感受野（环状伪影全局相关，卷积难以建模）；在仿真与两组未见真实数据集上验证，环状去除良好、细节恢复佳。"
   "generate-ct":
-    note: "文本条件扩散模型，由自由形式医学文本提示生成三维胸部 CT 体数据（非重建）；用户特批范围例外收录。"
+    note: "文本条件扩散模型，由自由形式医学文本提示生成三维胸部 CT 体数据（非重建）；列于相关方向。"
   "geometry-aware-attenuation-learning-sparse-view-cbct":
     note: "68 项清单中伪造的“GeoAtt-CBCT”条目背后的真实论文（改名、DOI 调换）。几何感知编解码框架：二维 CNN 从 X 射线投影编码多视角二维特征，CBCT 几何将其反投影为三维体特征图，三维 CNN 解码 CBCT 图像；无需逐例训练即可泛化到极稀疏输入（5 或 10 个投影），在两组仿真与一组真实数据集上验证。未找到官方代码，代码栏留空而非伪造。"
   "glimpse-scalable-robust-ct":
@@ -604,7 +606,7 @@ papers:
   "grangeat-1991":
     note: "Grangeat 基本关系。"
   "headct-fm":
-    note: "自监督三维头部 CT 基础模型，在 361,663 例扫描上预训练，用于出血／肿瘤检测（非重建）；用户特批范围例外收录。"
+    note: "自监督三维头部 CT 基础模型，在 361,663 例扫描上预训练，用于出血／肿瘤检测（非重建）；列于相关方向。"
   "helical-learned-primal-dual":
     note: "将 Learned Primal-Dual 架构适配三维螺旋 CT，把螺旋轨迹分段、每段应用展开 LPD 迭代，使在单张 24GB GPU 上对全尺寸低剂量临床数据训练与测试成为可能——据称是首个用于此类数据的展开深度学习架构。"
   "higdiff":
@@ -616,7 +618,7 @@ papers:
   "hr-cnn-pcd-spatial-resolution":
     note: "小视野、锐利卷积核与专用 HR-CNN 去噪器在临床 PCD-CT 上达到 20–22 lp/cm 体模线对分辨率，两位胸部放射科医师在间质性肺病病例上更偏好该方法。"
   "hybrid-2d-3d-cnn":
-    note: "IEEE NSS/MIC/RTSD 2025（DOI 10.1109/NSS/MIC/RTSD57106.2025.11287452）。混合二维-三维 CNN（二维 U-Net 切片特征＋三维解码器），用于欠采样三维 CBCT 的伪影减少；以低开销大幅改善切片间一致性。"
+    note: "混合二维-三维 CNN（二维 U-Net 切片特征＋三维解码器），用于欠采样三维 CBCT 的伪影减少；以低开销大幅改善切片间一致性。"
   "ilumenate-eid-cta":
     note: "ILUMENATE CNN 以超高分辨率光子计数 CT 数据训练，提升能谱积分探测器 CTA 的分辨率，减轻钙化晕影、改善狭窄评估。"
   "incept-net-direct-inversion":
@@ -652,11 +654,11 @@ papers:
   "learned-denoising-simulated-experimental":
     note: "系统比较在仿真与实验噪声上训练的 U-Net 与 MSD-Net，涵盖正弦图与重建域；正弦图域的仿真噪声优势并不总能迁移到重建域，而在实验噪声上训练的正弦图到重建直接映射效果更好。年份采用卷期引用（第 16 卷，2026），尽管 2025 年 12 月 4 日首次在线发表。"
   "learned-warm-starts":
-    note: "已投稿 IEEE ISBI 2027（2026-11-21 扫查）：神经网络引导的变分 CBCT 重建热启动——FDK 重建经图像域网络精修，仅用于初始化基于模型的优化，正向模型、数据保真项、正则化与优化方案均不变。在 SynthRAD2025 盆腔 CT 上速度提高 3 倍以上、图像质量相当。无代码。"
+    note: "神经网络引导的变分 CBCT 重建热启动——FDK 重建经图像域网络精修，仅用于初始化基于模型的优化，前向模型、数据保真项、正则化与优化方案均不变。在 SynthRAD2025 盆腔 CT 上速度提高 3 倍以上、图像质量相当。在投 IEEE ISBI 2027。无代码。"
   "leda":
     note: "以 LLM 引导低剂量 CT 去噪的语言参与双空间对齐损失。"
   "lesionguard-ct":
-    note: "用户特批前沿例外（2026-12-01 扫查）：任务约束的稀疏视角 CT 重建，投影一致性结合病变感知约束，使结节测量在重建后得以保留。在 LIDC-IDRI/LUNA16 的 60 视角下：PSNR 36.4 dB、SSIM 0.951、结节直径 MAE 1.04 mm、结节 Dice 0.790，优于最强对比方法 FLIC（36.0 dB、1.23 mm、0.750）；直径 MAE 在 30–120 视角下最优，去掉病变项后 MAE 升至 1.25 mm、漏检病变从 8 例增至 14 例。作者声明结果不能证明剂量降低或临床部署就绪。无代码。"
+    note: "任务约束的稀疏视角 CT 重建，投影一致性结合病变感知约束，使结节测量在重建后得以保留。在 LIDC-IDRI/LUNA16 的 60 视角下：PSNR 36.4 dB、SSIM 0.951、结节直径 MAE 1.04 mm、结节 Dice 0.790，优于最强对比方法 FLIC（36.0 dB、1.23 mm、0.750）；直径 MAE 在 30–120 视角下最优，去掉病变项后 MAE 升至 1.25 mm、漏检病变从 8 例增至 14 例。作者声明结果不能证明剂量降低或临床部署就绪。无代码。"
   "limited-angle-deep-image-physics-priors":
     note: "自训练生成模型在单一深度网络中结合数据似然与图像先验，含全变分正则化与约束物理解的 ADMM 求解器；代码与数据仅应要求提供。"
   "low-dose-dcnn-tomography":
@@ -664,27 +666,27 @@ papers:
   "lwcdnet-metal-artifact":
     note: "基于迭代软阈值算法构建的可解释网络，以学习加权卷积字典单元表示伪影特征，轻量残差网络改善组织衰减恢复，金属掩模判别表示与跨分量约束；在合成与临床数据集上验证。"
   "maisi":
-    note: "潜在扩散模型生成带 ControlNet 解剖条件的高分辨率合成三维 CT 体数据（非重建）；用户特批范围例外收录。"
+    note: "潜在扩散模型生成带 ControlNet 解剖条件的高分辨率合成三维 CT 体数据（非重建）；列于相关方向。"
   "mamba-moe":
-    note: "一体化医学图像复原（MRI 超分辨率、CT 去噪、PET 复原），将确定性模态匹配残差专家注入 Mamba 编解码器的中间卷积，共享一个重建头；仅发布代码、无公开论文（稿件在审）；用户特批范围例外收录（CT 只是多项任务之一，非 CT 重建）。"
+    note: "一体化医学图像复原（MRI 超分辨率、CT 去噪、PET 复原），将确定性模态匹配残差专家注入 Mamba 编解码器的中间卷积，共享一个重建头；仅发布代码、无公开论文（稿件在审）；列于相关方向：CT 只是多项任务之一，并非重建方法。"
   "mar-self-supervised-cross-domain":
-    note: "自监督跨域框架，无需同一解剖的金属伪影与干净 CT 图像完美配对：网络先在无金属正弦图中修复金属迹线区域（由金属掩模正向投影得到），新的 FBP 重建损失鼓励更完整的补全，残差学习图像精修模块减少二次伪影；以 CNN 先验正弦图做金属迹线替换，保留细节与保真度。"
+    note: "自监督跨域框架，无需同一解剖的金属伪影与干净 CT 图像完美配对：网络先在无金属正弦图中修复金属迹线区域（由金属掩模正投影得到），新的 FBP 重建损失鼓励更完整的补全，残差学习图像精修模块减少二次伪影；以 CNN 先验正弦图做金属迹线替换，保留细节与保真度。"
   "marr":
-    note: "一体化 PET、CT 与 MRI 复原重铸为解耦的退化感知策略路由、模态私有残差执行与图像域校准，在一体化基准上优于 13 种重训方法；所声称的代码链接已失效；用户特批范围例外收录（CT 只是多项任务之一，非 CT 重建）。"
+    note: "一体化 PET、CT 与 MRI 复原重新建模为解耦的退化感知策略路由、模态私有残差执行与图像域校准，在一体化基准上优于 13 种重训方法；所声称的代码链接已失效；列于相关方向：CT 只是多项任务之一，并非重建方法。"
   "mbdl-unsupervised-low-dose":
     note: "基于模型的无监督深度学习方法（MBDL-US），仅以低剂量投影训练，广义最大后验损失，无需标签，可扩展为少量监督数据的半监督 MBDL-SS；在 AAPM 数据上以远低的计算量优于基于模型的迭代重建，接近监督性能。"
   "mednerf":
     note: "由单张 X 射线重建 CT 投影。"
   "medvae":
-    note: "6 个大规模二维／三维医学自编码器组成的家族，用于高效下游嵌入（非重建）；用户特批范围例外收录。"
+    note: "6 个大规模二维／三维医学自编码器组成的家族，用于高效下游嵌入（非重建）；列于相关方向。"
   "memory-efficient-inr-ct":
     note: "面向基于 INR 的 CT 重建的内存高效随机梯度近似（Jacobian-向量积分解结合随机子采样）；GPU 内存远低于标准 INR 训练，实现内存高效的三维稀疏视角 CBCT。"
   "merlin":
-    note: "面向诊断与图像理解（非重建）的 CT 视觉-语言基础模型；用户特批范围例外收录。"
+    note: "面向诊断与图像理解（非重建）的 CT 视觉-语言基础模型；列于相关方向。"
   "metal-artifact-beta-cyclegan":
     note: "源自最优输运理论的 β-CycleGAN，用于恰当的特征空间解耦，生成器中的卷积块注意力（CBAM）层聚焦金属伪影；无需配对的无金属与含金属图像，即可更好地消除金属伪影并保留原始细节纹理。"
   "mixed-prior-implants":
-    note: "解剖学习先验加植入物稀疏先验，含混合单能-多能正向模型与多分辨率植入物模型，扩散后验采样与经典优化交替；在支架与椎弓根螺钉仿真上优于频率分裂金属伪影消除与基于模型的重建。"
+    note: "解剖学习先验加植入物稀疏先验，含混合单能-多能前向模型与多分辨率植入物模型，扩散后验采样与经典优化交替；在支架与椎弓根螺钉仿真上优于频率分裂金属伪影消除与基于模型的重建。"
   "mjcnet-planning-ct-limited-angle":
     note: "多维联合级联网络（MJCNet）：粗粒度二维阶段以两个编码器利用计划 CT 先验逐切片去除伪影，精修三维稠密注意力网络改善细节并去除切片间伪影。"
   "ml-spnp":
@@ -712,7 +714,7 @@ papers:
   "neat":
     note: "面向层析成像的自适应分层神经渲染。"
   "neighbor2inverse":
-    note: "已投稿 IEEE。将 Neighbor2Neighbor 推广到传播式相衬 CT 的自监督去噪（子采样噪声投影分别重建作为训练对）；在仿真低剂量下的临床 CT 上有竞争力。"
+    note: "将 Neighbor2Neighbor 推广到传播式相衬 CT 的自监督去噪（子采样噪声投影分别重建作为训练对）；在仿真低剂量下的临床 CT 上有竞争力。在投 IEEE。"
   "nerp":
     note: "带先验嵌入的隐式神经表示；无需大型训练集。"
   "nmar-2010":
@@ -746,11 +748,11 @@ papers:
   "physics-flow-matching":
     note: "以修正流匹配作为 CT 重建的生成先验；在 256×256 Mayo 胸部图像上训练；流匹配方法（Plug-and-Play Flow、FlowDPS、Flower、Flow-Priors）以更少采样步数持续优于扩散基线（DDRM、DPS、DiffPIR）。代码尚未发布：正文 §4 脚注称“Code will be provided upon acceptance”（2026-11-10 18:46 CST 核实，论文中无任何 GitHub/Hugging Face 链接）——代码栏在发布前保持空白。"
   "physics-independent-pair":
-    note: "已投稿 IEEE TCSVT。物理驱动的独立对生成（学习正弦图先验＋低剂量 CT 噪声模型，二项／高斯 thinning）用于迭代自监督低剂量 CT 去噪；与监督基线相当。"
+    note: "物理驱动的独立对生成（学习正弦图先验＋低剂量 CT 噪声模型，二项／高斯 thinning）用于迭代自监督低剂量 CT 去噪；与监督基线相当。在投 IEEE TCSVT。"
   "pie-net":
     note: "Pie-Net 以低噪声虚拟单能图像为先验，对高分辨率冠脉光子计数 CTA 虚拟单能图像去噪，在 10 例患者上较 FBP 去噪 95%、较迭代重建去噪 60%，同时保留空间与谱特性。"
   "pin":
-    note: "用户特批收录（2026-11-15）：纯 arXiv 体 CT 超分辨率，作为前沿物理锚定隐式网络方法收录。"
+    note: "纯 arXiv 体 CT 超分辨率，采用前沿物理锚定隐式网络方法。"
   "pkaid-net":
     note: "PKAID-Net 以低噪声虚拟单能图像先验迭代利用虚拟单能图像的能量特异噪声特性，较 FBP 去噪 96%、较迭代重建去噪 65%，同时保留空间与谱保真度。"
   "plot-ct":
@@ -764,11 +766,11 @@ papers:
   "principled-confidence-ct":
     note: "通过序贯似然混合实现深度 CT 重建的原则性置信估计，具理论覆盖保证；深度方法较经典方法得到显著更紧的置信区域，并支持幻觉检测。"
   "prior-4d-cbct":
-    note: "物理建模与数据驱动方法结合，用于严重条纹的 4D CBCT，每时相投影极稀疏；专用 PRIOR-Net 从全采样投影重建的先验图像挖掘静态信息以改善各时相，在仿真与临床 4D CBCT 上验证，条纹抑制、软组织恢复与细节保留均良好。"
+    note: "物理建模与数据驱动方法结合，用于严重条纹的 4D CBCT，每相位投影极稀疏；专用 PRIOR-Net 从全采样投影重建的先验图像挖掘静态信息以改善各相位，在仿真与临床 4D CBCT 上验证，条纹抑制、软组织恢复与细节保留均良好。"
   "proct":
     note: "单个提示 Transformer 以视角感知提示处理多种稀疏视角与有限角设置。"
   "psct-net":
-    note: "已接收 MICCAI Workshop 2026（PedAItrics）。几何感知三维小儿颅骨 CT，由稀疏双平面 X 射线经可微反投影、注意力引导投影与双向 Mamba 实现；私有 PedSkull-CT 队列。"
+    note: "PedAItrics。几何感知三维小儿颅骨 CT，由稀疏双平面 X 射线经可微反投影、注意力引导投影与双向 Mamba 实现；私有 PedSkull-CT 队列。"
   "psf-compensated-cl":
     note: "解析 CL 重建：从锥束层析几何的点扩散函数推导频域伪逆滤波器，而非借用 CT 的斜坡滤波器；该近似退化为缩放斜坡滤波器，首次从理论上论证了斜坡滤波器在 CL 中的合理性并指出其失效情形。投影加权加互补二维谱滤波器校正残差；三种策略抑制层间混叠。在高深宽比电子元器件（IGBT、PCB）上验证。"
   "pwls-som-limited-view":
@@ -782,15 +784,15 @@ papers:
   "rcl-mamba":
     note: "双域 Mamba 恢复旋转扫描计算层析中的旋转模糊与稀疏伪影。"
   "rdbm-mar":
-    note: "用户特批收录（2026-10-31）：图像域金属伪影消除，非投影重建。"
+    note: "图像域金属伪影消除，非投影重建。"
   "rddm":
     note: "面向高保真低剂量 CT 去噪的单步残差驱动漂移模型。"
   "residual-gaussian-splatting":
     note: "谱解耦高斯表示（几何基底＋残差细节）结合小波多分辨率分析，用于超稀疏视角 CBCT；在临床数据集上化解伪影抑制与细节保留的权衡。"
   "restore-rwkv":
-    note: "首个面向医学图像复原的 RWKV 模型，以线性复杂度的循环 WKV 注意力与全向 token 移位层将 RWKV 适配到二维；覆盖 PET 合成、CT 去噪、MRI 超分辨率与一体化复原；用户特批范围例外收录（CT 只是多项任务之一，非 CT 重建）。"
+    note: "首个面向医学图像复原的 RWKV 模型，以线性复杂度的循环 WKV 注意力与全向 token 移位层将 RWKV 适配到二维；覆盖 PET 合成、CT 去噪、MRI 超分辨率与一体化复原；列于相关方向：CT 只是多项任务之一，并非重建方法。"
   "routediff":
-    note: "已投稿 Knowledge-Based Systems（2026-11-21 扫查）：状态感知双路扩散用于低剂量 CT 去噪——保守保真路径与细节导向精修路径由置信图逐像素融合，含超图状态调节与估计锚定重入。在基线 10 次网络求值下，四组数据集 PSNR/SSIM 最优（Mayo 2020 40.95 dB、Mayo 2016 45.18 dB）；下游分割 Dice 最高 80.92%。无代码。"
+    note: "状态感知双路扩散用于低剂量 CT 去噪——保守保真路径与细节导向精修路径由置信图逐像素融合，含超图状态调节与估计锚定重入。在基线 10 次网络求值下，四组数据集 PSNR/SSIM 最优（Mayo 2020 40.95 dB、Mayo 2016 45.18 dB）；下游分割 Dice 最高 80.92%。在投 Knowledge-Based Systems。无代码。"
   "sams-net-limited-angle":
     note: "多阶段自增强网络，以交替最小化做端到端有限角重建，正弦图补全网络 SCNet、伪影抑制网络 ASNet 与域变换层构成跨域优化主干，另有在线自增强、数据保真代理约束与可学习权重层；在 90 度与 120 度下优于对比方法。"
   "scoutct-net":
@@ -800,7 +802,7 @@ papers:
   "sea-net-limited-angle-cbct":
     note: "面向真实临床投影数据的有限角 CBCT，比较图像域、数据域与混合深度学习方法，SEA-Net 以专用结构增强子网络保留纹理、以空间注意力突出与非均匀楔形伪影分布相关的区域；据称是首个在临床投影数据上做有限角 CBCT 的可行性研究。"
   "shape-guided-gaussian-splatting-for-sparse-view-x-ray-3d-rec":
-    note: "官方仓库目前为占位（仅 LICENSE 与 README）；尚未发布任何实现。"
+    note: "代码已宣布，尚未发布。"
   "sim2real-material-decomposition":
     note: "带 Sim2Real 迁移学习的 U-Net 用于非线性谱 CT 物质分解：从合成数据学到的知识（KiTS19 人体 CT 体数据的软组织与骨骼体模，含仿真扫描仪能量响应光子计数数据）迁移到真实场景，在合成、实验体模与人体胸部数据上比较投影域与图像域分解与正则化 Gauss-Newton。"
   "simurgh-scattercontrol":
@@ -812,7 +814,7 @@ papers:
   "sparse-view-elongated-objects":
     note: "以 Learned Primal-Dual 网络做序贯扫描几何的学习迭代重建，跨相邻切片累积信息而非逐切片单独重建；仅 5 个源位置时，原木重建已准确到足以识别节、材心与边材，由节分割 U-Net 评测。出版商标题用“learned primal-dual networks”（KTH 清单简写为“learned-dual”）。"
   "spear-net-limited-angle-dect":
-    note: "以 IP-Net、两个 DIP-Net 与 DSP-Net，SPEAR-Net 利用双四分之一扫描先验并经正向投影补全有限角投影，用于有限角双能 CT 的自先验增强伪影去除。"
+    note: "以 IP-Net、两个 DIP-Net 与 DSP-Net，SPEAR-Net 利用双四分之一扫描先验并经正投影补全有限角投影，用于有限角双能 CT 的自先验增强伪影去除。"
   "spectral-dps":
     note: "一个无监督扩散先验结合任意解析物理系统模型，另有 jumpstart 采样、Jacobian 近似与多步似然更新，用于一步重建与多物质分解；均匀区域平均密度误差低于 1%。"
   "spectral-x-mamba":
@@ -820,7 +822,7 @@ papers:
   "splitting-svct-design":
     note: "将基于分裂的自监督稀疏视角 CT 分解为分区、预处理与推理的统一框架；多分区分裂与替代推理；在仿真 LoDoPaB-CT 与真实 2DeteCT 数据上验证。"
   "sr4zct":
-    note: "用户特批收录（2026-10-27）：已重建 CT 体数据的自监督跨层超分辨率，非投影重建。"
+    note: "已重建 CT 体数据的自监督跨层超分辨率，非投影重建。"
   "srcnn-cbct":
     note: "对称残差 CNN 锐化欠采样 CBCT，用于图像引导放疗。"
   "st-cnn-self-trained-denoising":
@@ -828,7 +830,7 @@ papers:
   "swinir-dual-domain-sparse-view":
     note: "双域框架 DDSwinIR 分三阶段——正弦图上采样、深度学习重建、残差精修，从严重欠采样数据复原高质量 CT，含早期数据一致性与稀疏视角拼接；从稀疏训练到更密测试的泛化优于反向，在伪影抑制与细节保留上优于传统方法。"
   "tap-ct":
-    note: "以 ViT 与 DINOv2 做自监督三维 CT 表示学习（非重建）；用户特批范围例外收录。"
+    note: "以 ViT 与 DINOv2 做自监督三维 CT 表示学习（非重建）；列于相关方向。"
   "task-specific-sampling-sparse-view":
     note: "多任务深度学习框架围绕共享重建网络为各下游临床任务学习最优采样策略，跨扫描类型与任务改善成像质量与下游性能。"
   "tat":
@@ -854,7 +856,7 @@ papers:
   "transct":
     note: "面向低剂量 CT 增强的双路径 Transformer。"
   "tuf":
-    note: "面向低剂量 CT 与全身 PET 重建的文本引导统一框架，具多场景泛化（MICCAI 2025 提前接收，前 9%，第 621–630 页）；用户特批范围例外收录（CT 重建是两项任务之一，另一项为 PET）。"
+    note: "面向低剂量 CT 与全身 PET 重建的文本引导统一框架，具多场景泛化（MICCAI 2025 提前接收，前 9%，第 621–630 页）；列于其他主题：CT 重建是两项任务之一，另一项为 PET。"
   "tuy-1983":
     note: "Tuy-Smith 数据充分性条件。"
   "two-view-topogram":
@@ -870,7 +872,7 @@ papers:
   "ultralow-parameter-denoising":
     note: "每层仅 4 个可训练参数（3 个空间、1 个范围）的双边滤波层，在 X 射线显微骨数据与 2016 低剂量 CT 大挑战数据上媲美数十万参数的深度去噪器；自述开源，但所查页面未见直接代码链接。"
   "unih3":
-    note: "一体化医学图像复原，统一任务内与任务间同质性（分层同质性记忆 H2M）与异质性处理，在涵盖 PET、CT 与 MRI 的 MedIR-2D-500K 与 MedIR-3D-3K 基准上达到 SOTA；用户特批范围例外收录（CT 只是多项任务之一，非 CT 重建）。"
+    note: "一体化医学图像复原，统一任务内与任务间同质性（分层同质性记忆 H2M）与异质性处理，在涵盖 PET、CT 与 MRI 的 MedIR-2D-500K 与 MedIR-3D-3K 基准上达到 SOTA；列于相关方向：CT 只是多项任务之一，并非重建方法。"
   "unimedir":
     note: "一体化医学图像复原，以 LLM 增强文本提示经任务专家混合精修，引导双域 Transformer 横跨 6 项任务，包括 CT 去噪、金属伪影消除与稀疏视角 CT。"
   "unisino":
@@ -951,7 +953,7 @@ toolkits:
   "DeepInverse":
     note: "面向成像逆问题的 PyTorch 库——物理算子、学习型去噪器、展开网络与基准测试。"
   "torch-radon":
-    note: "PyTorch 中的可微分 Radon 变换与滤波反投影。"
+    note: "PyTorch 中的可微分 Radon 变换与滤波反投影。自 2022 年起不再维护，需要旧版 PyTorch/CUDA——可改用社区分支 carterbox/torch-radon。"
   "LION":
     note: "学习式迭代优化网络——基于 PyTorch 的展开式重建，用于 CT 与 PET。"
   "TomoPhantom":
@@ -981,7 +983,7 @@ toolkits:
   "Learned Primal-Dual":
     note: "学习式原始-对偶重建的参照实现——最典型的展开式原始-对偶方案，最初即用于 CT。"
   "Learned Gradient Tomography":
-    note: "面向不适定层析的学习式梯度下降参照实现（Adler & Öktem）；后来许多展开式 CT 网络的源头。最近一次提交为 2021 年 11 月。"
+    note: "面向不适定层析的学习式梯度下降参照实现（Adler & Öktem）；后来许多展开式 CT 网络的源头。最近一次提交为 2018 年 8 月。"
   "Physics-ArX":
     note: "基于物理的数据增强库，把真实的 CT/CBCT 噪声、散射与伪影模型注入既有图像，以构造成对训练数据。"
   "LD-CT simulator":
@@ -1019,11 +1021,11 @@ toolkits:
   "DICOMCBCTRecon":
     note: "3D Slicer 扩展，直接从 DICOM 浏览器把旋转 C 臂扫描（GE Innova 3D、西门子 DynaCT、飞利浦 XperCT 的多帧 XA/XRF DICOM）重建成体数据，支持 FDK（Parker 短扫描加权）、FDK+SART 细化或纯 SART，基于 PyTorch，GPU 上 FDK 只需几秒。目前测试仅为合成体模。"
   "eXplore CT 120 Reconstruction":
-    note: "面向 GE eXplore CT 120 临床前 micro-CT 的开源重建管线：PyTorch FDK（ramp/Shepp-Logan/cosine/Hamming 滤波窗、Parker 加权）、ASTRA/TIGRE 迭代求解器与学习式体素/高斯溅射重建共用同一几何与 HU 标定，带命令行工具、Web 界面和 PyPI 包。仅适用该机型，输入即扫描仪写出的扫描文件夹。来源 arXiv:2604.23047（Wiegmann 与 Ford，UBC）。"
+    note: "面向 GE eXplore CT 120 临床前显微 CT 的开源重建管线：PyTorch FDK（ramp/Shepp-Logan/cosine/Hamming 滤波窗、Parker 加权）、ASTRA/TIGRE 迭代求解器与学习式体素/高斯溅射重建共用同一几何与 HU 标定，带命令行工具、Web 界面和 PyPI 包。仅适用该机型，输入即扫描仪写出的扫描文件夹。来源 arXiv:2604.23047（Wiegmann 与 Ford，UBC）。"
   "BasisSimulator.jl":
     note: "加州大学尔湾分校 Molloi 实验室的开源多能谱 CT 仿真与重建 Julia 包，CPU 与 GPU（CUDA、Metal、ROCm）通用。覆盖能量积分与光子计数两种扫描仪，从源能谱到探测器计数全链路建模，探测器响应贴近厂商真实模型（GE Gemstone 闪烁体、西门子 NAEOTOM Alpha CdTe），带 FDK、螺旋 WFBP 与混合迭代重建、射束硬化校正、能谱去噪与虚拟单能成像。默认正投影器为距离驱动投影器（移植自 CatSim/XCIST），Siddon 投影器（移植自 TIGRE）为备选。2026 年发表于 SoftwareX（DOI 10.1016/j.softx.2026.102910），更新非常活跃（2026 年 11 月已到 v0.16.8）。"
   "aprict":
-    note: "澳大利亚国立大学的 GPU（CUDA）Python 库，用于模拟 X 射线 CT 透射实验并重建真实或仿真数据，带常用操作的命令行接口。显存外正投影支持任意平板探测器几何，覆盖体素化体积与 FORBILD 体模（精确线积分）；显存外解析重建支持扇束圆轨迹与锥束圆柱扫描；任意几何可用显存内 Landweber 与 SIRT 迭代重建。目前仅支持单 GPU 与方形像素平板数据，作者明言这是研究代码沙盒、可能随时有破坏性变更。2026 年 11 月发布首个正式版 v0.1.0，已上 PyPI。"
+    note: "澳大利亚国立大学的 GPU（CUDA）Python 库，用于模拟 X 射线 CT 透射实验并重建真实或仿真数据，带常用操作的命令行接口。显存外正投影支持任意平板探测器几何，覆盖体素化体积与 FORBILD 体模（精确线积分）；显存外解析重建支持扇束圆轨迹与锥束圆柱扫描；任意几何可用显存内 Landweber 与 SIRT 迭代重建。目前仅支持单 GPU 与方形像素平板数据，作者明言这是研究代码沙盒、可能随时有破坏性变更。2026 年 11 月发布首个正式版 v0.1.0，已上 PyPI。最新版本 v0.1.8（2026 年 11 月 30 日）。"
 datasets:
   "CT-RATE":
     note: "50,188 个重建完成的三维胸部 CT 体积（1,430 万张二维切片），来自 21,304 名患者的 25,692 次扫描；每个体积都配对一份影像科报告，并标注 18 类异常。体积由多种重建方法与窗宽窗位生成，因此天然带有重建差异——但只有图像域，不含原始投影。CT-CLIP 与 CT-CHAT 的训练语料。"
@@ -1054,7 +1056,7 @@ datasets:
   "KiTS23":
     note: "599 例腹部 CT（489 训练 + 110 测试），带肾肿瘤与囊肿标注，来自 KiTS23 一届。"
   "Pancreas-CT (NIH)":
-    note: "82 例腹部增强 CT，带专家标注的胰腺掩膜；规模不大但使用极广的参照集。"
+    note: "82 例腹部增强 CT，带专家标注的胰腺掩模；规模不大但使用极广的参照集。"
   "BTCV (Beyond the Cranial Vault)":
     note: "30 例腹部 CT，带 13 个器官标注；是多器官基准中 FLARE/AMOS 一脉的源头。"
   "TotalSegmentator":
@@ -1068,11 +1070,11 @@ datasets:
   "RibFrac":
     note: "660 例 CT，带约 5,000 处肋骨骨折标注（420 训练 / 80 验证 / 160 评估）；常被用作 CT 辅助语料。"
   "CT-ORG":
-    note: "140 例 CT，带多器官掩膜，其中含 Liver Tumor Segmentation 基准的一个子集。"
+    note: "140 例 CT，带多器官掩模，其中含 Liver Tumor Segmentation 基准的一个子集。"
   "STOIC 2021":
     note: "2,000 例 COVID-19 胸部 CT（每名患者一例），是法国第一波疫情 10,735 名患者 STOIC 研究中公开的部分，用于重症结局预测；规模很大的真实临床分布偏移测试。通过 AWS Open Data 发布；其余患者的数据为 STOIC2021 挑战赛保留，未公开。"
   "SynthRAD2023 dataset":
-    note: "**Image only.** SynthRAD2023 挑战赛的训练数据，来自荷兰三家大学医学中心：脑部与盆腔已配准的 MRI–CT（任务 1）与 CBCT–CT（任务 2）图像对，每个任务每个部位 180 名患者（共 720 对），附身体掩膜。验证与测试病例由挑战赛保留。"
+    note: "**Image only.** SynthRAD2023 挑战赛的训练数据，来自荷兰三家大学医学中心：脑部与盆腔已配准的 MRI–CT（任务 1）与 CBCT–CT（任务 2）图像对，每个任务每个部位 180 名患者（共 720 对），附身体掩模。验证与测试病例由挑战赛保留。"
   "AAPM CT-MAR challenge data":
     note: "**Projection + image.** AAPM CT 金属伪影校正大挑战的数据：14,000 例仿真训练病例，每例含有金属与无金属两种情况下的图像与正弦图，另有 1,000 例测试病例。使用开源 XCIST 工具包中的 CatSim 仿真，金属物体的材料、密度、形状与大小各异，随机放置。"
   "AAPM DL-Spectral CT challenge data":
@@ -1086,7 +1088,7 @@ datasets:
   "FLARE22":
     note: "2,000 例腹部 CT、13 个器官标签，来自 20 余台设备；大规模鲁棒性基准。"
   "AutoPET-II":
-    note: "1,014 例全身 PET/CT 检查，带病灶掩膜；当 CT 重建要喂给下游任务时相关。"
+    note: "1,014 例全身 PET/CT 检查，带病灶掩模；当 CT 重建要喂给下游任务相位关。"
   "HECKTOR":
     note: "头颈部 PET/CT，带原发肿瘤勾画；五届标注口径一致。"
   "CT Lymph Nodes":
@@ -1115,7 +1117,7 @@ datasets:
   "Deep-sea bamboo corals (µCT)":
     note: "**Image only.** 两种深海竹珊瑚（Acanella arbuscula 5 个标本；Keratoisis sp. 4 个标本）的重建 8 位 TIFF 栈，体素 15/50 µm；没有原始投影（只能向作者索取）。共 103.51 GB。文档见 Williams et al., Sci Data 2024。"
   "PhysX-ResUNet":
-    note: "**Image only.** 面向同轴金属–陶瓷钎焊组件多材料分割的工业 micro-CT 基准（OFHC 铜芯、氧化铝陶瓷套、Cusil-ABA 钎焊缝、钛包覆层）。两组 Nikon Metrology 锥束扫描（220 kVp，采集 4476 投影；215 kVp，采集 3042 投影，减少 32%），重建体 131 µm 体素，配 CAD 曲面网格（.stl）、专家 5 类标注，以及 PhysX-ResUNet 的 PyTorch 代码与预训练权重（1960 万参数）；只提供重建体，没有原始投影；下载数据文件需 IEEE DataPort 登录/订阅。"
+    note: "**Image only.** 面向同轴金属–陶瓷钎焊组件多材料分割的工业显微 CT 基准（OFHC 铜芯、氧化铝陶瓷套、Cusil-ABA 钎焊缝、钛包覆层）。两组 Nikon Metrology 锥束扫描（220 kVp，采集 4476 投影；215 kVp，采集 3042 投影，减少 32%），重建体 131 µm 体素，配 CAD 曲面网格（.stl）、专家 5 类标注，以及 PhysX-ResUNet 的 PyTorch 代码与预训练权重（1960 万参数）；只提供重建体，没有原始投影；下载数据文件需 IEEE DataPort 登录/订阅。"
 
 # ------------------------------------------------------- 基准与挑战赛
   "FleX-ray Walnut CBCT Collection (CWI)":
@@ -1195,7 +1197,7 @@ datasets:
   "Walnut micro-CT (Saarland)":
     note: "**Projection + image.** 单个核桃的显微 CT（Saarland）：1601 个采集投影（TIFF 栈）+ 重建体（pyXIT）。这是库中第 6 个核桃，采集方式与其他 5 个不同。"
   "4D-Lung":
-    note: "**Image only.**20 例接受放化疗的局部晚期非小细胞肺癌患者：4D 扇束 CT（16 排螺旋，10 个呼吸时相，层厚 3 mm）与 4D 锥束 CT（Varian 机载成像仪，约 2500 个投影按 10 个时相分选、以内部 FDK 重建）——183 GB DICOM 图像加 RTSTRUCT 勾画；下载中不含原始投影。引用数据时须注明：Hugo 等 2016，DOI 10.7937/K9/TCIA.2016.ELN8YGLE。PRIOR 的 PRIOR-Net 的仿真数据来源（17 例训练 / 3 例测试）；与 SPARE 4D-CBCT 挑战赛数据不同。"
+    note: "**Image only.** 20 例接受放化疗的局部晚期非小细胞肺癌患者：4D 扇束 CT（16 排螺旋，10 个呼吸相位，层厚 3 mm）与 4D 锥束 CT（Varian 机载成像仪，约 2500 个投影按 10 个相位分选、以内部 FDK 重建）——183 GB DICOM 图像加 RTSTRUCT 勾画；下载中不含原始投影。引用数据时须注明：Hugo 等 2016，DOI 10.7937/K9/TCIA.2016.ELN8YGLE。PRIOR 的 PRIOR-Net 的仿真数据来源（17 例训练 / 3 例测试）；与 SPARE 4D-CBCT 挑战赛数据不同。"
 benchmarks:
   "AAPM Low-Dose CT Grand Challenge":
     note: "2016 年由 AAPM、NIBIB 与 Mayo Clinic 主办的挑战赛：30 例增强腹部 CT（10 例训练、20 例测试），通过在投影中注入泊松噪声模拟 1/4 剂量（25%）数据。其病例与协议是 Mayo 低剂量数据的基础，至今大多数低剂量 CT 论文仍在其上报告结果。"
@@ -1237,8 +1239,8 @@ benchmarks:
     note: "从 CBCT 与 MRI 生成合成 CT。与此处相关，是因为 CBCT→CT 任务恰恰由重建伪影（散射、截断、射束硬化）主导——该挑战赛迫使方法正面处理它们，而不是假设输入干净。"
   "DeepInverse benchmark suite":
     note: "统一的 PyTorch 基准框架，覆盖 CT、MRI、去模糊与图像修复，提供可复现指标与预训练基线——把新 CT 方法与强通用求解器对比的最实用途径。"
-  "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report":
-    note: "由 CBCT 与 MRI 生成合成 CT——SynthRAD 的 2025 届，配套报告记录了任务、数据与结果。与 2023 届同为 CBCT→CT 焦点，输入中散射线、截断与射束硬化占主导。"
+  "SynthRAD2025 Challenge":
+    note: "由 CBCT 与 MRI 生成合成 CT——SynthRAD 的 2025 届。挑战报告（arXiv:2605.13555）记录了任务、数据与结果。与 2023 届同为 CBCT→CT 焦点，输入中散射线、截断与射束硬化占主导。"
   "CT-DegradBench: A Physics-Informed Benchmark for CT Degradation Detection and Severity Estimation":
     note: "面向 CT 退化（噪声、模糊、伪影）检测与严重程度估计的物理知情基准——它问的是“这张图哪里有问题”，而不只是“怎么重建”。已被 CVPR 2026 VISION Workshop（DEXTER track）接收。"
 
@@ -1451,6 +1453,7 @@ pages:
 teams:
   rpi-wang-axis:
     institution: "伦斯勒理工学院"
+    software: "实验室 GitHub 组织（github.com/WANG-AXIS）中的代码：FORCE、RDDM（低剂量 CT 去噪）、LEARN（稀疏数据 CT 重建网络）、M3FM。"
     intro: >
       伦斯勒理工学院的 WANG-AXIS 实验室与生物医学成像中心（BIC）由 Ge Wang
       领导，研究方向涵盖 X 射线 CT 成像理论、系统与重建。该团队早期的工作
@@ -1461,6 +1464,7 @@ teams:
       和基于光栅的 X 射线相位衬度成像平台在内的 CT 实验设备。
   uchicago-xray:
     institution: "芝加哥大学"
+    software: "CTReconstruction（GitHub：leehoy/CTReconstruction）——与该团队相关的重建代码。"
     intro: >
       芝加哥大学放射学系的 X 射线断层成像课题组由 Xiaochuan Pan 与
       Emil Y. Sidky 领导，为临床、临床前、安检和同步辐射 CT 开发重建算法与
@@ -1470,6 +1474,7 @@ teams:
       方向性 TV 算法、一步法光谱 CT 重建，以及截断投影数据的重建。
   jhu-istar:
     institution: "约翰斯·霍普金斯大学"
+    software: "实验室网站（istar.jhu.edu）设有 Downloads 栏目，提供实验室软件与数据；未发现单一旗舰公开工具包。"
     intro: >
       约翰斯·霍普金斯大学的 I-STAR 实验室（手术、治疗与放射成像实验室）由
       Jeffrey Siewerdsen、J. Webster Stayman 与 Wojciech Zbijewski 领导，
@@ -1481,6 +1486,7 @@ teams:
       锥束显微 CT 中基于蒙特卡罗的散射校正（Zbijewski 与 Beekman，2006）。
   umich-fessler:
     institution: "密歇根大学"
+    software: "MIRT——密歇根图像重建工具箱（MATLAB；Julia 移植版 MIRT.jl 正在积极开发中）。MIRTorch——基于 PyTorch 的可微重建工具箱（PyPI：MIRTorch）。"
     intro: >
       密歇根大学 Jeffrey Fessler 的课题组研究统计（基于模型的）图像重建
       及其背后的优化算法，应用对象包括 CT、PET、SPECT 与 MRI。Fessler 与
@@ -1490,6 +1496,7 @@ teams:
       版本，以及基于 PyTorch 的可微重建工具包 MIRTorch。
   mayo-ctic:
     institution: "梅奥诊所"
+    software: "LDCT-and-Projection-data 数据集（TCIA）——299 例患者检查，含常规剂量与仿真低剂量投影数据。DICOM-CT-PD——该中心制定的开放、厂商中立 CT 投影数据格式。"
     intro: >
       梅奥诊所的 CT 临床创新中心成立于 2004 年，负责开发和评估新的 CT 技术、
       临床应用与剂量降低技术，核心成员包括 Cynthia McCollough 与 Lifeng Yu。
@@ -1510,6 +1517,7 @@ teams:
       CT 系统在美国的首个临床评估站点，并于 2022 年 11 月完成首批人体扫描。
   purdue-bouman:
     institution: "普渡大学"
+    software: "SVMBIR（GitHub：cabouman/svmbir）——面向平行束/扇束 CT 的有监督模型重建。"
     intro: >
       普渡大学 Charles Bouman 课题组从事 X 射线 CT 的基于模型的迭代重建
       （MBIR）研究，将重建表述为带有显式前向模型和马尔可夫随机场先验的统计
@@ -1519,6 +1527,7 @@ teams:
       实现，并已将基于模型的方法扩展到分布式与多节点重建。
   llnl-leap:
     institution: "劳伦斯利弗莫尔国家实验室"
+    software: "LEAP——LivermorE AI Projector for Computed Tomography（GitHub：LLNL/LEAP）。XrayPhysics（GitHub：kylechampley/XrayPhysics）——截面、能谱建模、多材料束硬化校正、双能分解。"
     intro: >
       劳伦斯利弗莫尔国家实验室的 LEAP 项目提供一套三维透射 CT 算法库，包含
       预处理、正投影/反投影算子以及解析（FBP/FDK）与迭代重建算法，提供
@@ -1529,6 +1538,7 @@ teams:
       射线截面与源谱建模。
   anl-aps-tomo:
     institution: "阿贡国家实验室"
+    software: "TomoPy（GitHub：tomopy/tomopy）——Python 断层重建。TomocuPy——GPU 加速重建流程（Nikitin，Journal of Synchrotron Radiation，2023）。TomoBank——同步辐射断层数据集开放仓库。"
     intro: >
       阿贡国家实验室先进光子源的断层成像团队开发同步辐射微米与纳米断层
       成像光束线所使用的重建与数据处理软件。其软件成果包括 TomoPy——一个
@@ -1538,12 +1548,13 @@ teams:
       其描述信息的仓库，供研究者在共享的光束线数据上开发和比较重建方法。
   fau-lme:
     institution: "埃尔朗根-纽伦堡大学"
+    software: "diffct（GitHub：sypsyp97/diffct）——CUDA 加速可微 CT 库。PYRO-NN（GitHub：csyben/PYRO-NN）——支持 PyTorch、原生 CUDA 内核的可微 CT 重建算子。"
     intro: >
       埃尔朗根-纽伦堡大学（FAU）模式识别实验室自 2015 年起由 Andreas Maier
       担任负责人，将机器学习应用于医学成像，其 CT 研究主线是"已知算子"
       （known operator）方法——把投影与重建的物理过程作为可微层嵌入神经
       网络。其软件成果包括 PYRO-NN，一个面向平行束、扇束与锥束几何的可微
-      CT 算子库，以及 diffct，一个 CUDA 加速的可微 CT 库，其后续版本支持
+      CT 算子库，以及 diffct，一个 CUDA 加速的可显微 CT 库，其后续版本支持
       非圆与任意采集轨迹。德国研究联合会（DFG）资助的项目
       "Deep-Learning-basierte CBCT-Rekonstruktion beliebiger Trajektorien"
       （周期 36 个月，经费 324,459 欧元，2025 年 9 月公布）与代根多夫应用
@@ -1551,6 +1562,7 @@ teams:
       重建方法，并使用 FAU 区域计算中心（RRZE）的算力设施。
   cambridge-cia:
     institution: "剑桥大学"
+    software: "LION（Learned Iterative Optimization Networks）——数据驱动 CT 重建方法，训练流程可复现；该团队还共同维护用于锥束重建的 TIGRE 工具箱。"
     intro: >
       剑桥大学计算图像分析组从事数学成像与反问题研究，其 CT 方向致力于
       弥合数学方法进展与临床落地之间的鸿沟。研究涵盖数据驱动重建方法
@@ -1560,6 +1572,7 @@ teams:
       即插即用与自监督 CT 重建方法，并提供可复现的训练流程与 CT 数据集。
   cwi-ci:
     institution: "荷兰数学与计算机科学研究中心（CWI）"
+    software: "ASTRA Toolbox（astra-toolbox.com）与 tomosipo；RECAST3D 用于断层成像实时可视化。"
     intro: >
       CWI 计算成像组开发以数学与算法驱动的三维成像方法，服务于科学、医学
       与工业，结合先进采集、参数估计与离散层析成像，包括通过 RECAST3D
@@ -1571,6 +1584,7 @@ teams:
       学习工具结合。
   uantwerp-visionlab:
     institution: "安特卫普大学"
+    software: "ASTRA Toolbox（与 CWI 联合开发）；DART 相关离散断层方法。"
     intro: >
       imec 视觉实验室下属的 ASTRA 研究组面向电子、X 射线、中子与磁共振
       成像开发层析重建算法，聚焦跨应用领域的通用重建问题。核心方向包括
@@ -1580,6 +1594,7 @@ teams:
       层析重建方法研发平台。
   kth-oktem:
     institution: "瑞典皇家理工学院"
+    software: "ODL（odlgroup/odl）——反问题算子离散化库；含 learned primal-dual 与 learned gradient tomography 实现。"
     intro: >
       Öktem 在 KTH 的研究将反问题、凸优化与机器学习结合用于医学成像，
       方向之一是学习式迭代（展开）重建方法。他与 Jonas Adler 提出了
@@ -1589,6 +1604,7 @@ teams:
       代码库实现了早期的迭代深度网络工作（Adler & Öktem，《用迭代深度神经
       网络求解不适定反问题》，Inverse Problems 2017）。
   creatis-rit:
+    software: "RTK（Reconstruction Toolkit；GitHub：RTKConsortium/RTK，PyPI：itkrtk）——基于 ITK 的开源锥束 CT 重建工具箱。"
     intro: >
       Simon Rit 在 CREATIS 的团队从事层析重建研究，聚焦放疗图像引导的锥束
       CT，包括正则化与稀疏（压缩感知）CT 方法，以及针对心脏与呼吸运动的
@@ -1600,6 +1616,7 @@ teams:
       算法，以及诊断 CT 扫描仪的柱面探测器几何。
   stfc-cil:
     institution: "英国科学与技术设施委员会（STFC）"
+    software: "Core Imaging Library（CIL）——开源 Python 重建框架（GitHub：TomographicImaging/CIL），Apache-2.0。CCPi Regularisation Toolkit。TomoPhantom——用于重建基准测试的 2D–4D 解析体模。"
     intro: >
       英国科学与技术设施委员会（STFC）的层析成像团队与曼彻斯特大学等伙伴
       通过层析计算成像协作计算项目（CCPi）合作，开发用于层析图像重建的
@@ -1625,6 +1642,7 @@ teams:
       设计。该组依托系内的粒子技术与辐射成像教育部重点实验室开展工作。
   seu-ct:
     institution: "东南大学"
+    software: "TAMP 模型代码（论文中宣布将发布于 github.com/YutingHelist/TAMP）；SimNICT——为 TAMP 构建的物理仿真预训练数据集（经 Hugging Face 发布，YutingHelist/SimNICT）。"
     intro: >
       本条目涵盖东南大学位于南京的两个 CT 重建研究组：计算机科学与工程
       学院（影像科学与技术实验室）的陈阳教授组，以及生物科学与医学工程
@@ -1634,6 +1652,7 @@ teams:
       预训练、用于非理想测量 CT 通用增强的成像基础模型。
   hkust-xmed:
     institution: "香港科技大学"
+    software: "DeepSparse 代码（GitHub：xmed-lab/DeepSparse）；预训练与微调模型权重已在 Hugging Face 发布。"
     intro: >
       香港科技大学 XMed 实验室由电子与计算机工程学系的李小萌领导，研究
       医学人工智能与计算机视觉。其 DeepSparse 模型（IEEE Transactions on

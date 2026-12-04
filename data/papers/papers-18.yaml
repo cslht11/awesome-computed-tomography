@@ -6,7 +6,8 @@
   venue: "TMI"
   topics: [other]
   paper: "https://doi.org/10.1109/TMI.2025.3575071"
-  note: "A local coordinate neural network reconstructing each pixel value from only the measurements relevant to that pixel's neighborhood, avoiding multi-scale CNN overfitting to large-scale structure and resolution-scaling memory costs; significantly better than successful CNNs on out-of-distribution samples, comparable or better in-distribution, near-resolution-independent memory (5GB for 1024x1024 training), fully differentiable, plug-and-play capable, and able to correct mismatched projection directions. Year follows the formal volume (TMI 44(11), Nov 2025), not Semantic Scholar's 2024-01-01."
+  # Year follows the formal volume (TMI 44(11), Nov 2025), not Semantic Scholar's 2024-01-01.
+  note: "A local coordinate neural network reconstructing each pixel value from only the measurements relevant to that pixel's neighborhood, avoiding multi-scale CNN overfitting to large-scale structure and resolution-scaling memory costs; significantly better than successful CNNs on out-of-distribution samples, comparable or better in-distribution, near-resolution-independent memory (5GB for 1024x1024 training), fully differentiable, plug-and-play capable, and able to correct mismatched projection directions.."
 
 - id: "sim2real-material-decomposition"
   title: "Material Decomposition in Spectral CT Using Deep Learning: A Sim2Real Transfer Approach"

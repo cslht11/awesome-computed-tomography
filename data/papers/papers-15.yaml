@@ -39,7 +39,8 @@
   venue: "J. Med. Imaging"
   topics: [low-dose, self-supervised]
   paper: "https://doi.org/10.1117/1.JMI.13.2.024004"
-  note: "Filter2Noise replaces deep networks with attention-guided bilateral filters, learning from a single noisy image via Euclidean local shuffling and multi-scale self-supervised losses; 39.76 dB PSNR on the Mayo low-dose CT challenge with only 3.6k parameters, and a fully visualizable, interactively adjustable filter policy. Year follows the formal volume citation (JMI 13(2), 2026) though first seen online in 2025."
+  # Year follows the formal volume citation (JMI 13(2), 2026) though first seen online in 2025.
+  note: "Filter2Noise replaces deep networks with attention-guided bilateral filters, learning from a single noisy image via Euclidean local shuffling and multi-scale self-supervised losses; 39.76 dB PSNR on the Mayo low-dose CT challenge with only 3.6k parameters, and a fully visualizable, interactively adjustable filter policy.."
 
 - id: "ultralow-parameter-denoising"
   title: "Ultralow-parameter denoising: Trainable bilateral filter layers in computed tomography"

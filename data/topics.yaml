@@ -61,15 +61,15 @@ strings:
     colVenue: 发表出处
     colLinks: 链接
     preprint: 预印本
-    resources: 数据集、基准与工具库
+    resources: 数据集、基准与工具包
     resourcesLede: "目录中任务或标签与本主题相符的条目。"
     kindDataset: 数据集
     kindBenchmark: 基准
-    kindToolkit: 工具库
+    kindToolkit: 工具包
     siblings: 其他主题
     indexTitle: CT 重建主题
     indexDesc: "本 CT 重建目录的全部 {n} 个主题页：稀疏视角、有限角、低剂量、金属伪影、锥束 CT 等问题，以及从迭代求解到扩散先验的各类方法；每页都有导读、入门推荐与相应论文。"
-    indexLede: "每个主题页都会介绍该问题，挑出几篇入门论文，并列出归入该主题的论文、数据集与工具库。"
+    indexLede: "每个主题页都会介绍该问题，挑出几篇入门论文，并列出归入该主题的论文、数据集与工具包。"
 
 topics:
 
@@ -125,7 +125,7 @@ topics:
         zh: 至今仍被大多数锥束 CT 系统采用的近似锥束重建算法。
       - id: sart-1984
         en: The simultaneous algebraic reconstruction technique, a standard iterative baseline implemented in most open toolkits.
-        zh: 联合代数重建技术，是一个标准的迭代基线，大多数开源工具库都有实现。
+        zh: 联合代数重建技术，是一个标准的迭代基线，大多数开源工具包都有实现。
       - id: sidky-pan-tv-2008
         en: The TV-constrained ASD-POCS algorithm that made compressed-sensing CT practical for few-view cone-beam data.
         zh: 基于 TV 约束的 ASD-POCS 算法，让压缩感知 CT 在少视角锥束数据上变得实用。
@@ -143,7 +143,7 @@ topics:
         Regularisation is what lets iterative methods work with little data: total variation (TV) and its generalisations, wavelet and shearlet sparsity, dictionary learning and non-local penalties. Compressed sensing gave this a theoretical basis around 2006, and these solvers are still the data-consistency backbone inside many deep-learning methods.
     zh:
       title: "经典与迭代 CT 重建：FBP、FDK、SART、TV"
-      description: "经典与迭代 CT 重建：FBP、FDK、SART/SIRT、统计 MBIR 与 TV 正则压缩感知，附关键论文与工具库。"
+      description: "经典与迭代 CT 重建：FBP、FDK、SART/SIRT、统计 MBIR 与 TV 正则压缩感知，附关键论文与工具包。"
       intro: |
         经典 CT 重建是指利用解析反演公式或迭代优化，从线积分投影中恢复图像，不含学习得到的组件。解析方法，即用于平行束和扇束的滤波反投影（FBP）以及用于锥束的 Feldkamp-Davis-Kress（FDK）算法，直接反演 Radon 变换；由于速度快、行为可预测，它们仍是大多数扫描仪的默认方法。
 
@@ -253,7 +253,7 @@ topics:
 
         Learned methods now extend the field of view of truncated scans, reduce truncation artifacts in cone-beam and dental CT, and reconstruct interior regions directly, with diffusion priors and implicit neural representations among the recent tools.
     zh:
-      title: "内部、感兴趣区与截断 CT 重建：论文、工具库与数据集"
+      title: "内部、感兴趣区与截断 CT 重建：论文、工具包与数据集"
       description: "投影截断时的重建：内部重建与感兴趣区 CT、视野扩展，以及锥束与牙科 CT 的截断伪影校正。"
       intro: |
         当物体宽于 X 射线束或探测器时，每个投影都会缺失一部分，这就是截断。在感兴趣区（ROI）与内部重建中，截断是有意为之——只照射需要的区域以降低剂量；而当患者体型较大，或牙科、C 形臂探测器较小、身体有一部分落在视野之外时，截断则无法避免。
@@ -408,14 +408,14 @@ topics:
 
         The FDK algorithm remains the main reconstruction method, with iterative and TV-regularised solvers for sparse or noisy data. Recent work covers sparse-view CBCT with neural attenuation fields and Gaussian splatting, CBCT image enhancement and synthetic CT for adaptive radiotherapy, scatter and motion correction, and 4D-CBCT for breathing motion. Open toolkits such as TIGRE, RTK and the ASTRA Toolbox provide GPU cone-beam projectors.
     zh:
-      title: "锥束 CT（CBCT）重建：论文、工具库与数据集"
-      description: "锥束 CT 重建：FDK 与迭代方法、稀疏视角 CBCT、散射与运动校正、4D-CBCT、合成 CT，附工具库与数据集。"
+      title: "锥束 CT（CBCT）重建：论文、工具包与数据集"
+      description: "锥束 CT 重建：FDK 与迭代方法、稀疏视角 CBCT、散射与运动校正、4D-CBCT、合成 CT，附工具包与数据集。"
       intro: |
         锥束 CT（CBCT）在射线源和平板探测器绕物体旋转（通常是一圈圆轨道）时记录二维投影，并由此获得完整的三维体数据。与螺旋扇束 CT 相比，它结构紧凑、成本低，但更容易受到散射、远离中心平面的锥束伪影、截断和运动的影响。
 
         CBCT 是口腔颌面成像、图像引导放疗（直线加速器上的机载成像）、介入 C 形臂系统和四肢扫描仪的标准配置，也是工业 CT 与显微 CT 的常用几何。
 
-        FDK 算法仍是主要的重建方法，稀疏或含噪数据则使用迭代和 TV 正则化求解器。近期工作涵盖基于神经衰减场和高斯溅射的稀疏视角 CBCT、面向自适应放疗的 CBCT 图像增强与合成 CT、散射与运动校正，以及针对呼吸运动的 4D-CBCT。TIGRE、RTK 和 ASTRA Toolbox 等开源工具库提供 GPU 锥束投影算子。
+        FDK 算法仍是主要的重建方法，稀疏或含噪数据则使用迭代和 TV 正则化求解器。近期工作涵盖基于神经衰减场和高斯溅射的稀疏视角 CBCT、面向自适应放疗的 CBCT 图像增强与合成 CT、散射与运动校正，以及针对呼吸运动的 4D-CBCT。TIGRE、RTK 和 ASTRA Toolbox 等开源工具包提供 GPU 锥束投影算子。
 
   # ---------------------------------------------------------------- helical
   helical:
@@ -446,7 +446,7 @@ topics:
 
         Current work addresses what makes helical data hard for learned methods: the volume is large and three-dimensional, the geometry differs between scanners, and fast high-pitch or sparse helical protocols undersample each slice. The papers here include memory-efficient unrolled networks for full 3D helical data, dual-domain methods for sparse and high-pitch scans, and volume-of-interest imaging.
     zh:
-      title: "螺旋与多层 CT 重建：论文、工具库与数据集"
+      title: "螺旋与多层 CT 重建：论文、工具包与数据集"
       description: "螺旋与多层 CT 的重建：锥束精确反演（Katsevich 公式、PI 线）、面向临床扫描仪的统计迭代重建、大螺距与稀疏螺旋扫描，以及三维学习型方法。"
       intro: |
         螺旋 CT 在射线源旋转的同时让患者平移穿过机架，因此射线源在身体周围走出一条螺旋线。几乎所有临床 CT 都以这种方式采集数据：它能快速覆盖较长的部位，而在如今的多层探测器上，螺旋的每一圈都是一次锥束测量。
@@ -522,7 +522,7 @@ topics:
 
         It matters wherever quantitative accuracy matters: adaptive radiotherapy on CBCT, dose calculation, dual-energy imaging and industrial metrology.
     zh:
-      title: "CT 散射校正：论文、工具库与数据集"
+      title: "CT 散射校正：论文、工具包与数据集"
       description: "CT 与锥束 CT 中的 X 射线散射校正：抗散射硬件、初级射束调制、蒙特卡洛与卷积核模型、深度散射估计。"
       intro: |
         散射校正是指估计并去除在物体内部发生偏折、偏离直线路径到达探测器的 X 射线光子。散射给投影叠加了一个平缓的背景，导致杯状伪影、条纹、对比度下降和 CT 值不准。散射所占比例随锥角和物体尺寸增大，因此在平板锥束 CT 中尤为严重。
@@ -613,7 +613,7 @@ topics:
     start:
       - id: dip
         en: Applies the deep image prior to low-dose and sparse-angle CT with small training sets, with a benchmark codebase.
-        zh: 在小训练集条件下把深度图像先验用于低剂量和稀疏角度 CT，附基准代码。
+        zh: 在小训练集条件下把深度图像先验用于低剂量和稀疏视角 CT，附基准代码。
       - id: n2s
         en: Trains a low-dose reconstruction network from the noisy measurements alone, without full-dose targets.
         zh: 只用含噪测量训练低剂量重建网络，无需全剂量目标图像。

@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 724 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-12-02 |
+| 724 papers | 62 toolkits | 84 datasets | 22 benchmarks | Updated 2026-12-04 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -32,8 +32,8 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 | [Limited-Angle Tomography](https://computedtomography.org/topics/limited-angle/) <sub>71</sub> | [Interior, ROI & Truncation](https://computedtomography.org/topics/interior/) <sub>12</sub> | [Low-Dose CT Denoising](https://computedtomography.org/topics/low-dose/) <sub>143</sub> |
 | [Metal Artifact Reduction](https://computedtomography.org/topics/metal-artifact/) <sub>62</sub> | [Spectral & Dual-Energy CT](https://computedtomography.org/topics/spectral/) <sub>47</sub> | [Cone-Beam CT](https://computedtomography.org/topics/cbct/) <sub>124</sub> |
 | [Helical & Multislice CT](https://computedtomography.org/topics/helical/) <sub>8</sub> | [Dynamic & 4D CT](https://computedtomography.org/topics/dynamic/) <sub>33</sub> | [Scatter Correction](https://computedtomography.org/topics/scatter/) <sub>12</sub> |
-| [Geometry Calibration & Motion Compensation](https://computedtomography.org/topics/geometry/) <sub>30</sub> | [Deep Unrolling & Model-Based Learning](https://computedtomography.org/topics/unrolling/) <sub>86</sub> | [Self-Supervised & Untrained Methods](https://computedtomography.org/topics/self-supervised/) <sub>62</sub> |
-| [Diffusion & Generative Priors](https://computedtomography.org/topics/diffusion/) <sub>89</sub> | [Implicit Neural Representations](https://computedtomography.org/topics/inr/) <sub>34</sub> | [Gaussian Splatting](https://computedtomography.org/topics/gaussian/) <sub>36</sub> |
+| [Geometry Calibration & Motion Compensation](https://computedtomography.org/topics/geometry/) <sub>31</sub> | [Deep Unrolling & Model-Based Learning](https://computedtomography.org/topics/unrolling/) <sub>86</sub> | [Self-Supervised & Untrained Methods](https://computedtomography.org/topics/self-supervised/) <sub>62</sub> |
+| [Diffusion & Generative Priors](https://computedtomography.org/topics/diffusion/) <sub>90</sub> | [Implicit Neural Representations](https://computedtomography.org/topics/inr/) <sub>34</sub> | [Gaussian Splatting](https://computedtomography.org/topics/gaussian/) <sub>36</sub> |
 | [Other Topics](https://computedtomography.org/topics/other/) <sub>51</sub> | [Related: Beyond Reconstruction](https://computedtomography.org/topics/related/) <sub>25</sub> |  |
 
 ## Toolkits

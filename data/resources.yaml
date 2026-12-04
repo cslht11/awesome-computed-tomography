@@ -94,7 +94,7 @@ benchmarks:
     short: "CTooth / CTooth+"
   "Noise2Noise denoising protocol":
     aliases: ["Noise2Noise"]
-  "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report":
+  "SynthRAD2025 Challenge":
     slug: synthrad2025
     short: "SynthRAD2025"
 

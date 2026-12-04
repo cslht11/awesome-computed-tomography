@@ -474,25 +474,28 @@
       { label: t("tableStars", "Stars"), cls: "n" },
       { label: t("tableNotes", "Notes"), cls: "note" }];
     var byStars = function (a, b) { return (b.stars || 0) - (a.stars || 0); };
+    var all = DATA.toolkits;
+    var rows = filterRows(all, "toolkits");
     var html = "";
     var seen = {};
     TOOLKIT_GROUPS.forEach(function (g) {
-      var rows = DATA.toolkits.filter(function (r) { return r.group === g[0]; }).sort(byStars);
-      if (!rows.length) return;
-      rows.forEach(function (r) { seen[r.name] = true; });
+      var grows = rows.filter(function (r) { return r.group === g[0]; }).sort(byStars);
+      if (!grows.length) return;
+      grows.forEach(function (r) { seen[r.name] = true; });
       var tmp = document.createElement("div");
-      renderTable(tmp, cols, rows.map(toolkitRow));
-      html += '<h3 class="toolkit-group">' + esc(t(g[1], g[2])) + " (" + rows.length + ")</h3>" + tmp.innerHTML;
+      renderTable(tmp, cols, grows.map(toolkitRow));
+      html += '<h3 class="toolkit-group">' + esc(t(g[1], g[2])) + " (" + grows.length + ")</h3>" + tmp.innerHTML;
     });
     // Defensive fallback: an entry with an unknown or missing group must
     // never vanish from the tab; it lands in "Other" at the end.
-    var rest = DATA.toolkits.filter(function (r) { return !seen[r.name]; }).sort(byStars);
+    var rest = rows.filter(function (r) { return !seen[r.name]; }).sort(byStars);
     if (rest.length) {
       var tmp = document.createElement("div");
       renderTable(tmp, cols, rest.map(toolkitRow));
       html += '<h3 class="toolkit-group">' + esc(t("toolkitGroupOther", "Other")) + " (" + rest.length + ")</h3>" + tmp.innerHTML;
     }
     document.getElementById("t-toolkits").innerHTML = html;
+    setTabNote("toolkits", all.length, rows.length);
   }
 
   /* A dataset / benchmark name links to its own page on this site when it has
@@ -587,6 +590,31 @@
     tb.innerHTML = html;
     table.insertBefore(tb, table.querySelector("tbody"));
     setTabNote("learning", total, shown);
+  }
+
+  /* Teams are server-rendered cards (readable without JS), so filtering
+     them means hiding cards, not re-rendering: match the same search
+     core as the tables (filterRows over DATA.teams), then show only the
+     matching cards and hide a region heading whose whole group is gone. */
+  function renderTeams() {
+    var all = DATA.teams || [];
+    var rows = filterRows(all, "teams");
+    var keep = {};
+    rows.forEach(function (tm) { keep["team-" + tm.id] = true; });
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#panel-teams li.team"), function (li) {
+        li.hidden = !keep[li.id];
+      });
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#panel-teams ul.teams"), function (ul) {
+        var any = false;
+        Array.prototype.forEach.call(ul.querySelectorAll("li.team"),
+          function (li) { if (!li.hidden) any = true; });
+        ul.hidden = !any;
+        var head = ul.previousElementSibling;
+        if (head && head.className === "region-head") head.hidden = !any;
+      });
+    setTabNote("teams", all.length, rows.length);
   }
 
   function renderTopics() {
@@ -789,7 +817,8 @@
     else if (name === "datasets") { renderDatasets(); }
     else if (name === "benchmarks") { renderBenchmarks(); }
     else if (name === "learning") { renderLearning(); }
-    /* papers renders through apply()/upgradeServerList; teams and graph are static. */
+    else if (name === "teams") { renderTeams(); }
+    /* papers renders through apply()/upgradeServerList; graph is static. */
   }
 
   /* True when the URL asks for anything beyond the plain newest-first
@@ -963,11 +992,6 @@
         setTab(next.dataset.tab);
       });
     });
-
-    /* The Relevance option has no i18n key (data/i18n is not this change's
-       to touch); localise it here. */
-    var relOpt = document.querySelector('#sort option[value="rel"]');
-    if (relOpt && IS_ZH) relOpt.textContent = "相关度";
 
     /* Back/forward (or a bfcache restore) changes the URL without touching
        the page: re-read it from scratch, or the list keeps filtering by a

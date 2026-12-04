@@ -18,6 +18,7 @@ may be reformatted at any time.
 ### Added
 
 - **Paper 724**: the "Deep Image Prior for Computed Tomography Reconstruction" survey (arXiv 2602.14709) moved from Learning to Papers, where survey papers belong.
+- **7 papers from the arXiv sweep** (716→723, library only — preprints, excluded from the knowledge graph): RouteDiff, Learned Warm Starts, BreathSplat, DPS for trabecular-bone deblurring, FlowSlide-GS, CalibGS, LesionGuard-CT.
 - **Chinese notes for every paper**: 255 missing translations added, so all 261 paper notes now have a Chinese version (the gap is closed).
 
 ### Removed
@@ -43,6 +44,7 @@ may be reformatted at any time.
 - **Force-push fallback in `validate.yml`**: when the pushed range is unknowable, the authorship check now tries `origin/main@{1}..HEAD` and falls back to a full-history scan instead of checking only the tip commit.
 - **Link-check 5xx retries** (`scripts/check_links.py`): an HTTP 500/502/503 is retried like a transport error instead of being reported as a dead link on the first failure; problems are now reported by entry `id` instead of a merged-list index into a `papers.yaml` that no longer exists, and the weekly issue text no longer swallows the `KNOWN BOT-BLOCKING` section.
 - **CI guard against tutorial-platform promotion** (`validate.yml`): a new step fails the run if the push adds a reference to the platform (rule 2) or a commit message names it; paper data is excluded, where the same letters are a method acronym.
+- **DOI pattern accepts parentheses** (`scripts/build.py`): the deduplication-key extractor now recognises DOIs containing parentheses, so ART/SIRT DOIs decode correctly instead of being truncated.
 
 ## 2026-11-30 — Audit fixes batch A: custom 404, link underlines, SECURITY.md
 
@@ -58,6 +60,32 @@ may be reformatted at any time.
 - **arXiv 2504.07927 title** corrected to its v2 title in `data/papers/papers-02.yaml`.
 - **Link-check allowlist** (`scripts/check_links.py`): five URL prefixes that return 403 to automated clients but serve browsers are now recorded as known bot-blocking, so the weekly report stops asking for a re-check.
 - **Issue #9 closed** — the external COBRA2026 dataset suggestion, already in the list.
+
+## 2026-11-28 — CL-PSF paper added (715→716)
+
+### Added
+
+- **CL-PSF** — PSF-compensated analytical reconstruction for cone-beam computed laminography; the library grows from 715 to 716 papers.
+
+## 2026-11-26 — PhysX-ResUNet dataset added (83→84)
+
+### Added
+
+- **PhysX-ResUNet dataset** — multi-material segmentation benchmark for industrial micro-CT; the dataset count grows from 83 to 84.
+
+## 2026-11-21 — aprict toolkit and ACUS paper added
+
+### Added
+
+- **aprict toolkit** — GPU Python library for X-ray CT transmission simulation and reconstruction (61→62 toolkits).
+- **ACUS paper** (714→715 papers, library only; the knowledge graph is unchanged).
+
+## 2026-11-18 — Abbreviation collisions fixed; old preprints re-verified
+
+### Fixed
+
+- **Abbreviation collisions fixed** — DPS-NMM and DINR-Neutron no longer collide with other entries.
+- **9 old preprints re-verified** as still preprints (data.json scan).
 
 ## 2026-11-16 — Knowledge graph review batch 1: 10 low-value papers excluded
 
@@ -543,8 +571,8 @@ may be reformatted at any time.
 - `hooks/pre-push` already enforces this locally, and deliberately checks the
   commits themselves rather than `user.email`. But a hook in `hooks/` is not
   enabled until someone runs `scripts/install-hooks.sh`, so **a fresh clone
-  starts with no gate at all** — which is how a batch of commits signed with a
-  personal address reached `main` on 2026-10-15. Doing it in CI closes that gap:
+  starts with no gate at all** — which is how a batch of commits signed with an
+  unapproved address reached `main` on 2026-10-15. Doing it in CI closes that gap:
   it cannot be skipped, and it leaves a record in the run.
 
 - `actions/checkout` now uses `fetch-depth: 0`, so the check walks the pushed
@@ -748,28 +776,6 @@ Merged as #1 (squash `6736652`). No change to existing pages, styles or data.
   `last_updated` whenever content changes; `scripts/build.py --check` fails
   if it is missing or not a YYYY-MM-DD date.
 
-## 2026-10-12 — DC-PnPDP findable by its name
-
-### Fixed
-
-- **DC-PnPDP** (ICML 2026) was already listed, but only under its full title, so
-  a search for "DC-PnPDP" missed it. It now carries the abbreviation, its project
-  page, and the sparse-view and limited-angle topics its CT results cover
-  (SVCT-20, LACT-90).
-
-## 2026-10-12 — Cloudflare Web Analytics, and the privacy page that says so
-
-### Changed
-
-- `analytics_token` in `site.config.yml` is now set, so the list page (English and Chinese) carries the
-  Cloudflare Web Analytics beacon. The domain is not proxied through Cloudflare,
-  which is why the zone dashboard showed zero visitors; the JS beacon counts
-  visits regardless. It sets no cookies and no local storage.
-- Privacy page (English and Chinese, plus the maintainer copy in
-  `web/pages/privacy.html`): the "Analytics: none" section now describes the
-  beacon, what Cloudflare receives, and that only aggregate numbers are seen.
-  Updated 12 October 2026, as the page promised it would be before any change.
-
 ## 2026-10-14 — Bilingual hover blurbs, and corrections from an outside review
 
 ### Added
@@ -879,6 +885,28 @@ optimisation theory), **EviDent-CBCT** (report generation from dental CBCT, not
 reconstruction), a deformable CT–US registration method, and the current crop of
 3D Gaussian-splatting and NeRF papers for general scenes — those are
 computer-vision view synthesis, not tomography.
+
+## 2026-10-12 — DC-PnPDP findable by its name
+
+### Fixed
+
+- **DC-PnPDP** (ICML 2026) was already listed, but only under its full title, so
+  a search for "DC-PnPDP" missed it. It now carries the abbreviation, its project
+  page, and the sparse-view and limited-angle topics its CT results cover
+  (SVCT-20, LACT-90).
+
+## 2026-10-12 — Cloudflare Web Analytics, and the privacy page that says so
+
+### Changed
+
+- `analytics_token` in `site.config.yml` is now set, so the list page (English and Chinese) carries the
+  Cloudflare Web Analytics beacon. The domain is not proxied through Cloudflare,
+  which is why the zone dashboard showed zero visitors; the JS beacon counts
+  visits regardless. It sets no cookies and no local storage.
+- Privacy page (English and Chinese, plus the maintainer copy in
+  `web/pages/privacy.html`): the "Analytics: none" section now describes the
+  beacon, what Cloudflare receives, and that only aggregate numbers are seen.
+  Updated 12 October 2026, as the page promised it would be before any change.
 
 ## 2026-10-12 — Search, sorting and language-switch fixes
 

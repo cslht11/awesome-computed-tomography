@@ -64,6 +64,17 @@ PAPERS_LEGEND = _EN.readme("legendPapers", "")
 DATASET_LEGEND = _EN.readme("legendDatasets", "")
 
 PAPER_LINK_LABELS = ("paper", "code", "project", "data")
+# The same labels app.js renders after it runs (web/app.js LINK_LABEL):
+# the pre-rendered static lists must already carry them, or the first
+# paint shows English on the Chinese site until the re-render lands.
+PAPER_LINK_LABELS_ZH = {"paper": "论文", "code": "代码", "project": "项目", "data": "数据"}
+
+
+def paper_link_label(k, code):
+    """A paper/code/project/data link label in the page's language."""
+    if code == "zh":
+        return PAPER_LINK_LABELS_ZH.get(k, k)
+    return k
 
 # ui.* keys that are inserted verbatim: they carry their own markup and would
 # be broken by escaping. Everything else is HTML-escaped on the way out.
@@ -241,7 +252,7 @@ def render_static_papers(payload, ov):
 
         links = "".join(
             '<a href="%s" class="%s" target="_blank" rel="noopener">%s</a>'
-            % (esc(p["links"][k]), k, k)
+            % (esc(p["links"][k]), k, paper_link_label(k, ov.code))
             for k in PAPER_LINK_LABELS if p["links"].get(k))
 
         rows.append(
@@ -268,15 +279,18 @@ def _ext(url, text):
     return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(url), text)
 
 
-def _grid(cols, rows, tbody_extra=""):
+def _grid(cols, rows, tbody_extra="", row_ids=None):
     """cols: [(label, css class or "")]; rows: [[cell html]] (as app.js's
-    renderTable: class, then data-label for the phone card layout)."""
+    renderTable: class, then data-label for the phone card layout).
+    row_ids: optional ids, one per row, emitted as <tr id="..."> so a
+    section table can be deep-linked (the /toolkits/ rows)."""
     head = "".join("<th>%s</th>" % esc(lab) for lab, _ in cols)
     body = "".join(
-        "<tr>%s</tr>" % "".join(
+        "<tr%s>%s</tr>" % ((' id="%s"' % esc(rid)) if rid else "",
+                           "".join(
             '<td%s data-label="%s">%s</td>' % ((' class="%s"' % c) if c else "", esc(lab), cell)
-            for (lab, c), cell in zip(cols, r))
-        for r in rows)
+            for (lab, c), cell in zip(cols, r)))
+        for r, rid in zip(rows, row_ids or [None] * len(rows)))
     return ('<table class="grid"><thead><tr>%s</tr></thead>%s<tbody>%s</tbody></table>'
             % (head, tbody_extra, body))
 
@@ -308,7 +322,9 @@ def render_section_tables(payload, ov, section, root, rp_table=None):
                 continue
             seen.update(r["name"] for r in rows)
             out.append('<h3 class="toolkit-group">%s (%d)</h3>' % (esc(label), len(rows)))
-            out.append(_grid(cols, [row(r) for r in rows]))
+            # Row ids: the graph and the teams page link ../toolkits/#<slug>.
+            out.append(_grid(cols, [row(r) for r in rows],
+                             row_ids=[RP.slugify(r["name"]) for r in rows]))
         return "\n".join(out)
     G = payload.get("guides") or {}
 
@@ -395,7 +411,8 @@ def render_static_teams(payload, ov, root="./", rp_table=None):
         for table in ("toolkits", "datasets", "benchmarks"):
             for n in works.get(table) or []:
                 if table == "toolkits":
-                    href = root + "toolkits/"
+                    # Deep-link to the toolkit's row on the section page.
+                    href = root + "toolkits/#" + RP.slugify(n)
                     out.append('<a href="%s">%s</a>' % (esc(href), esc(n)))
                     continue
                 rel = (rp_table or {}).get((table, n))
@@ -618,8 +635,8 @@ def render_datacatalog(cfg, payload, base, entry, ov, tokens, title, desc):
         "publisher": org,
         "dataset": [
             dataset("papers", base),
-            dataset("datasets", base + "?tab=datasets"),
-            dataset("benchmarks", base + "?tab=benchmarks"),
+            dataset("datasets", base + "datasets/#datasets"),
+            dataset("benchmarks", base + "benchmarks/"),
         ],
     }
 
@@ -643,10 +660,23 @@ def render_robots(base):
     return "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % base
 
 
-def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(), payload=None, lineages=()):
+def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(), payload=None, lineages=(), graph_papers=None):
     """site/llms.txt: a plain-Markdown map of the site for AI answer engines
     (llmstxt.org proposal). Counts and topics come from the same payload as the
-    page, so it cannot go stale. Cheap to ship; its effect is unproven."""
+    page, so it cannot go stale. Cheap to ship; its effect is unproven.
+    ``graph_papers`` is the number of paper nodes in the knowledge graph
+    (the classic subset, not the whole library)."""
+    # The graph is a classic subset of the library, so say so with the
+    # real count rather than implying every paper is graphed.
+    if graph_papers is not None:
+        graph_desc = ("%d of the directory's %d papers — the classic subset —"
+                      % (graph_papers, c["papers"]))
+    else:
+        graph_desc = "the directory's classic papers"
+    # Only the topics with a guide page get one; the rest (Other, Related)
+    # are listed by name so the count cannot be misread as "all 20".
+    no_guide = ", ".join(t["id"].capitalize() for t in topics
+                         if t["id"] not in topic_pages)
     lines = [
         "# %s" % cfg["title"], "",
         "> A curated, verified directory of computed tomography (CT / CBCT /",
@@ -670,11 +700,11 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "- [Research teams](%steams/): %d research groups and labs behind "
         "the papers, toolkits and datasets in this directory"
         % (base, c.get("teams", 0)),
-        "- [Knowledge graph](%sgraph/): how the papers, toolkits, datasets, "
-        "benchmarks, teams, topics and authors in this directory connect, "
-        "as small per-category graphs: a team backbone, dataset relations "
-        "and one graph per topic (Chinese edition: %szh/graph/)"
-        % (base, base),
+        "- [Knowledge graph](%sgraph/): how %s connect with the toolkits, "
+        "datasets, benchmarks, teams, topics and authors, as small "
+        "per-category graphs: a team backbone, dataset relations and one "
+        "graph per topic (Chinese edition: %szh/graph/)"
+        % (base, graph_desc, base),
         "- [Team backbone graph](%sgraph/backbone/): the knowledge graph's "
         "backbone — research teams, topics, toolkits and guides, and how "
         "they connect" % base,
@@ -704,8 +734,8 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "- [GitHub repository](%s): source YAML data; the site is generated "
         "from it" % cfg["repo_url"],
         "", "## Topics", "",
-        "- [Topic index](%stopics/): all %d topics, each with its own guide page"
-        % (base, len(topics)),
+        "- [Topic index](%stopics/): all %d topics, %d with a guide page (%s)"
+        % (base, len(topics), len(topic_pages), no_guide),
     ]
     for t in topics:
         if t["id"] in topic_pages:
@@ -880,7 +910,7 @@ def render_topic_body(tid, tp, payload, code, s, ov, res_pages=None, guides=None
 
     def links(p):
         return " \u00b7 ".join(
-            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["links"][k]), k)
+            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["links"][k]), paper_link_label(k, code))
             for k in PAPER_LINK_LABELS if p["links"].get(k))
 
     def ext(url, text):
@@ -1281,13 +1311,14 @@ def render_lineage_body(payload, ov, code, lineage):
     def links_of(p):
         return " \u00b7 ".join(
             '<a href="%s" target="_blank" rel="noopener">%s</a>'
-            % (esc(p["links"][k]), k.capitalize())
+            % (esc(p["links"][k]),
+               paper_link_label(k, code) if code == "zh" else k.capitalize())
             for k in PAPER_LINK_LABELS if p["links"].get(k))
 
     def prose_of(n, cls):
         return ('<p class="%s">%s</p>' % (cls, lin_rich(lin_text(n["prose"], code)))) if n.get("prose") else ""
 
-    bits = ['<p class="graph-back"><a href="{{ROOT}}?tab=graph">%s</a></p>'
+    bits = ['<p class="graph-back"><a href="{{ROOT}}graph/">%s</a></p>'
             % esc(ov.ui("graphBackToIndex", "\u2190 All graph categories")),
             '<h1>%s</h1>' % esc(lin_text(lineage["title"], code)),
             '<p class="lede">%s</p>'
@@ -1504,7 +1535,9 @@ def render_graph_index_body(payload, ov, code, slices, lineages=(), prefix="",
         for table in ("toolkits", "datasets", "benchmarks"):
             for n in works.get(table) or []:
                 if table == "toolkits":
-                    links.append('<a href="%stoolkits/">%s</a>' % (esc(root), esc(n)))
+                    # Deep-link to the toolkit's row on the section page.
+                    links.append('<a href="%stoolkits/#%s">%s</a>'
+                                 % (esc(root), esc(RP.slugify(n)), esc(n)))
                     continue
                 rel = (rp_table or {}).get((table, n))
                 if rel:
@@ -2141,11 +2174,6 @@ def main():
                    for g in rp_guides]))
             p_title = ov.ui("page%sTitle" % name.title(), name.title())
             p_desc = desc_short(fill(ov.ui("page%sDesc" % name.title(), ""), shared), code)
-            if code != "en" and name == "contact":
-                # The Chinese contact description says how to reach the
-                # maintainers, but not how: issues for public matters,
-                # email for private ones (the address is in the body).
-                p_desc += "如何建议收录或纠正条目：公开问题走 GitHub Issues，私密事项发邮件至 heitieya@163.com。"
             # The eyebrow (a lone kicker line) becomes a breadcrumb, like
             # every other page: Home / <title>. The kicker text lives in
             # data/i18n/*.yaml's pages.* body, which this build does not
@@ -2256,8 +2284,15 @@ def main():
             s_url = lang_base + rel
             s_title = ov.ui("page%sTitle" % sec.capitalize())
             s_desc = re.sub(r"\s+", " ", fill(ov.ui("page%sDesc" % sec.capitalize()), sec_tokens)).strip()
-            body = (hero_tpl
-                    + '<h2 class="panel-heading">%s</h2>' % esc(s_title)
+            # Like /graph/: no shared homepage hero (its <h1> is the site
+            # title and its stat tiles duplicate the homepage). The page
+            # opens with a breadcrumb and its own <h1> instead.
+            home_label = (topic_strings(topic_doc, code).get("home", "Home")
+                          if topic_doc else "Home")
+            body = ('<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+                    '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
+                    % (esc(home_label), esc(s_title))
+                    + '<h1>%s</h1>' % esc(s_title)
                     + '<p class="panel-intro">%s</p>' % esc(s_desc)
                     + render_section_tables(payload, ov, sec, "{{ROOT}}", rp_table))
             html_ = fill_page(tpl, body, s_title, s_desc, s_url, "../", subs,
@@ -2298,9 +2333,9 @@ def main():
             html_ = fill_page(
                 tpl, render_graph_slice_body(
                     ov, code, title, intro, graph_slices[name],
-                    # Back to the homepage's Graph tab, where the nav's
-                    # Graph item goes (fill_page fills {{ROOT}}).
-                    back="{{ROOT}}?tab=graph",
+                    # Back to the graph index, where the nav's Graph
+                    # item goes (fill_page fills {{ROOT}}).
+                    back="{{ROOT}}graph/",
                     data_v=hashlib.sha256(
                         graph_slice_json[name].encode("utf-8")
                     ).hexdigest()[:10],
@@ -2484,7 +2519,9 @@ def main():
     write(os.path.join(out, "llms.txt"),
           render_llms(cfg, base, en_payload["counts"], en_payload["topics"],
                       set(topic_ids), rp_pages, rp_guides, payload_en,
-                      lineages))
+                      lineages,
+                      graph_papers=sum(1 for n in graph["nodes"]
+                                       if n["t"] == "paper")))
     # Brand files: the favicon, the iOS touch icon and the share image.
     # Generated from assets/logo.svg's geometry (brand_assets), so the repo
     # carries no binary blobs and the build stays stdlib-only.
@@ -2519,8 +2556,7 @@ def main():
         '<h2>页面不存在</h2>'
         '<p>这个页面不存在，或者已经移动。目录还在：</p>'
         '<ul>'
-        '<li><a href="/">Awesome Computed Tomography — 首页</a></li>'
-        '<li><a href="/zh/">中文首页</a></li>'
+        '<li><a href="/zh/">Awesome Computed Tomography — 首页</a></li>'
         '<li><a href="/zh/topics/">按主题浏览</a></li>'
         '</ul>'
         '</section>'
@@ -2589,8 +2625,7 @@ def main():
 
     # ------------------------------------------------------------ self-check
     # A deployment must expose exactly one origin, or search engines split the
-    # ranking between the custom domain and the free github.io copy. This is the
-    # guard Paper-Notes uses; keep it.
+    # ranking between the custom domain and the free github.io copy.
     #
     # Only *this repository's* Pages address counts as a leak. Third-party
     # project pages on *.github.io are ordinary links in a corpus of papers
@@ -2897,7 +2932,7 @@ def main():
                 if marker not in ppage:
                     problems.append("%s/%s: graph asset URL lacks its "
                                     "cache-buster (%s)" % (code, rel, marker))
-            if ('<p class="graph-back"><a href="%s?tab=graph">'
+            if ('<p class="graph-back"><a href="%sgraph/">'
                     % ("../" * (rel.rstrip("/").count("/") + 1))) not in ppage:
                 problems.append("%s/%s: back-to-index link wrong" % (code, rel))
             dj = os.path.join(sub, rel, "data.json")

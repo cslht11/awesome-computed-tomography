@@ -35,10 +35,11 @@
 - id: "sparse-view-elongated-objects"
   title: "Sparse view tomographic reconstruction of elongated objects using learned primal-dual networks"
   year: 2025
-  venue: "Eng. Appl. Artif. Intell."
+  venue: "EAAI"
   topics: [sparse-view, unrolling]
   paper: "https://doi.org/10.1016/j.engappai.2025.112295"
-  note: "Learned iterative reconstruction with Learned Primal-Dual networks for sequential-scan geometry, accumulating information across adjacent slices rather than reconstructing each slice alone; with only five source positions, log reconstruction is accurate enough to identify knots, heartwood and sapwood, assessed by a knot-segmentation U-Net. Publisher title uses 'learned primal-dual networks' (KTH list abbreviated it to 'learned-dual')."
+  # Publisher title uses 'learned primal-dual networks' (KTH list abbreviated it to 'learned-dual').
+  note: "Learned iterative reconstruction with Learned Primal-Dual networks for sequential-scan geometry, accumulating information across adjacent slices rather than reconstructing each slice alone; with only five source positions, log reconstruction is accurate enough to identify knots, heartwood and sapwood, assessed by a knot-segmentation U-Net.."
 
 - id: "sdf-self-supervised-denoiser"
   abbr: "SDF"

@@ -117,7 +117,7 @@
         <option value="new">{{UI_SORT_NEW}}</option>
         <option value="old">{{UI_SORT_OLD}}</option>
         <option value="title">{{UI_SORT_TITLE}}</option>
-        <option value="rel">Relevance</option>
+        <option value="rel">{{UI_SORT_REL}}</option>
       </select></label>
       <span id="sort-help" class="sort-help" hidden></span>
       <span class="spacer"></span>
@@ -130,6 +130,7 @@
   </section>
 
   <section id="panel-toolkits" role="tabpanel" aria-labelledby="tab-toolkits" hidden>
+    <p class="tab-note" id="note-toolkits" hidden></p>
     <div id="t-toolkits"></div>
   </section>
 
@@ -151,6 +152,7 @@
 
   <section id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" hidden>
     <p class="panel-intro">{{TEAMS_LEGEND}}</p>
+    <p class="tab-note" id="note-teams" hidden></p>
     {{TEAMS_STATIC}}
   </section>
 
@@ -287,17 +289,23 @@
           (sub ? '<span class="gs">' + esc(sub) + '</span>' : "") + '</a>';
       }).join("");
       if (!cur.length) html = '<p class="gnone">' + esc(tf("noMatch", "No match for \u201c{q}\u201d", { q: text })) + '</p>';
-      else if (nPapers) html += '<button type="button" class="gall">' + esc(tf("showAll", "Show all {n} matching papers \u21b5", { n: nPapers })) + '</button>';
+      else if (nPapers) {
+        // Singular when exactly one paper matches.
+        var showKey = nPapers === 1 ? "showAllOne" : "showAll";
+        var showFb = nPapers === 1 ? "Show all {n} matching paper \u21b5" : "Show all {n} matching papers \u21b5";
+        html += '<button type="button" class="gall">' + esc(tf(showKey, showFb, { n: nPapers })) + '</button>';
+      }
       res.innerHTML = html; res.hidden = false; box.setAttribute("aria-expanded", "true");
       var all = res.querySelector(".gall"); if (all) all.addEventListener("mousedown", function (e) { e.preventDefault(); commit(); });
     }
-    function commit() {
+    function commit(tabName) {
       var text = box.value.trim();
-      var tab = document.querySelector('#tabs [data-tab="papers"]'); if (tab) tab.click();
+      var tab = document.querySelector('#tabs [data-tab="' + (tabName || "papers") + '"]'); if (tab) tab.click();
       q.value = text; q.dispatchEvent(new Event("input"));
       tag.hidden = !text; tag.textContent = text ? "\u201c" + text + "\u201d" : "";
       res.hidden = true; box.blur();
-      document.getElementById("panel-papers").scrollIntoView({ behavior: "smooth", block: "start" });
+      var panel = document.getElementById("panel-" + (tabName || "papers"));
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function move(d) {
       var opts = res.querySelectorAll(".gr"); if (!opts.length) return;
@@ -336,9 +344,25 @@
         // instead, which keeps the user on this site with a visible result.
         if (o) { window.open(o.href, "_blank", "noopener"); }
         else if (nPapers) { commit(); }
+        // A team is never auto-opened: its homepage is an external site,
+        // and the query is about the team, not a paper. Run the search on
+        // the teams tab instead, where the matching team is listed.
+        else if (cur.length && cur[0].item.k === "teams") { commit("teams"); }
         else if (cur.length && cur[0].s >= OPEN_MIN) { window.open(urlOf(cur[0].item) || "#", "_blank", "noopener"); }
         else { commit(); }
-      } else if (e.key === "Escape") { res.hidden = true; box.blur(); }
+      } else if (e.key === "Escape") {
+        res.hidden = true;
+        // Clear the committed filter too. The browser's native Escape-clear
+        // of a search input is unreliable here — the blur below can suppress
+        // the input event it fires — so do it explicitly; otherwise the box
+        // looks empty while ?q=, the results and the sort stay filtered.
+        if (box.value) {
+          box.value = "";
+          q.value = ""; q.dispatchEvent(new Event("input"));
+          tag.hidden = true;
+        }
+        box.blur();
+      }
     });
     document.getElementById("reset").addEventListener("click", function () { box.value = ""; tag.hidden = true; });
     window.addEventListener("load", function () {

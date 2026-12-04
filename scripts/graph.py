@@ -66,6 +66,13 @@ def load_enrichment():
     return authors, citations, paper_datasets, excluded
 
 
+def slugify(s):
+    """Lowercase hyphen slug, matching resource_pages.slugify: the
+    /toolkits/ row ids and the graph's toolkit links must agree."""
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return re.sub(r"-{2,}", "-", s)
+
+
 def norm_person(name):
     """'Emil Y. Sidky' -> 'emil y sidky': the only normalisation the PI
     matching is allowed to use — case, full stops, extra spaces, unicode
@@ -404,8 +411,8 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
     for t in payload["topics"]:
         node("topic:" + t["id"], "topic", t["name"], zh_topics.get(t["id"]),
              href=("topics/%s/" % t["id"])
-             if t["id"] not in ("other", "related")   # no hub page
-             else "?tab=papers&topic=" + t["id"],
+             if t["id"] not in ("other", "related")   # no topic hub page
+             else "graph/topic/%s/" % t["id"],        # graph slice exists
              meta={"count": t.get("count", 0)})
 
     # ------------------------------------------------------------ papers
@@ -455,8 +462,9 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
         # Root-relative paths, not ?tab= filters: the graph pages are
         # standalone pages, and a ?tab= link from one resolves against the
         # graph page's own URL, not the homepage. Toolkits have no
-        # per-toolkit page, so they link to the section index.
-        "toolkits": lambda r: "toolkits/",
+        # per-toolkit page, so they link to the section index with the
+        # row anchor (the id build_site puts on each toolkit row).
+        "toolkits": lambda r: "toolkits/#" + slugify(r["name"]),
         "datasets": lambda r: page_of.get(("datasets", r["name"])) or "datasets/",
         "benchmarks": lambda r: page_of.get(("benchmarks", r["name"])) or "benchmarks/",
         "learning": lambda r: "learning/",
@@ -495,7 +503,7 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
         if tm.get("city"):
             meta["city"] = tm["city"]
         node("team:" + tm["id"], "team", tm.get("label") or tm["name"],
-             ztm.get("label") or tm.get("name_zh"), href="?tab=teams",
+             ztm.get("label") or tm.get("name_zh"), href="teams/#" + tm["id"],
              meta=meta)
         for tid in tm["focus"]:
             edge("team:" + tm["id"], "topic:" + tid, "focus")

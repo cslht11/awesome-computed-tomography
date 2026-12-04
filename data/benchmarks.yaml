@@ -105,11 +105,11 @@
   tasks: [reconstruction, benchmarking]
   note: "A unified PyTorch benchmark harness covering CT, MRI, deblurring and inpainting, with reproducible metrics and pretrained baselines — the most practical way to compare a new CT method against strong generic solvers."
 
-- name: "Generating synthetic computed tomography for radiotherapy: SynthRAD2025 challenge report"
-  url: "https://arxiv.org/abs/2605.13555"
+- name: "SynthRAD2025 Challenge"
+  url: "https://synthrad2025.grand-challenge.org/"
   year: 2025
   tasks: [cbct, synthetic-ct, reconstruction]
-  note: "Synthetic CT generation from CBCT and MRI — the 2025 edition of SynthRAD, with the accompanying report documenting the tasks, data and results. Same CBCT-to-CT focus as the 2023 edition, where scatter, truncation and beam hardening dominate the input."
+  note: "Synthetic CT generation from CBCT and MRI — the 2025 edition of SynthRAD. Challenge report (arXiv:2605.13555) documents the tasks, data and results. Same CBCT-to-CT focus as the 2023 edition, where scatter, truncation and beam hardening dominate the input."
 
 - name: "CT-DegradBench: A Physics-Informed Benchmark for CT Degradation Detection and Severity Estimation"
   url: "https://arxiv.org/abs/2605.16431"

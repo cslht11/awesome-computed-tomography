@@ -45,6 +45,23 @@ DEFAULT_TITLE = "Awesome Computed Tomography"
 TOOLKIT_GROUPS = ("engines", "classical", "learning", "simulation",
                   "correction", "platforms")
 
+# Canonical venue abbreviations. A paper's `venue` must use the short form;
+# the long form below is only ever a mistake (an import that kept the
+# journal's full name). validate() fails on any of these so the long form
+# cannot creep back in (N10, 2026-12-03: seven long forms were shortened
+# to CMIG / TCSVT / EAAI / J. Nondestruct. Eval. / Prog. Artif. Intell. /
+# Cyborg Bionic Syst. / Inf. Fusion). Add a row here when a new long form
+# is shortened, so the check keeps covering it.
+VENUE_ALIASES = {
+    "Comput. Med. Imaging Graph.": "CMIG",
+    "IEEE Trans. Circuits Syst. Video Technol.": "TCSVT",
+    "Eng. Appl. Artif. Intell.": "EAAI",
+    "Journal of Nondestructive Evaluation": "J. Nondestruct. Eval.",
+    "Progress in Artificial Intelligence": "Prog. Artif. Intell.",
+    "Cyborg and Bionic Systems": "Cyborg Bionic Syst.",
+    "Information Fusion": "Inf. Fusion",
+}
+
 
 # ---------------------------------------------------------------- helpers
 def fill(text, subs):
@@ -244,6 +261,13 @@ def validate(meta, papers, toolkits, datasets, benchmarks, learning, teams=None,
             if v and not re.match(r"^https?://", str(v)):
                 p.add(w, "%s is not an http(s) url" % k)
 
+        # Venues are stored abbreviated (see VENUE_ALIASES above); a long
+        # form is an import that kept the journal's full name.
+        v = e.get("venue")
+        if v and v in VENUE_ALIASES:
+            p.add(w, "venue '%s' should use the abbreviation '%s'"
+                  % (v, VENUE_ALIASES[v]))
+
         # The same work must appear once. Two entries that differ only in the
         # form of the link they carry (arXiv preprint vs journal DOI) are the
         # same paper: an earlier import pass deduplicated by `id` alone and
@@ -422,6 +446,19 @@ def validate_lineages(papers, lineages):
             p.add(w, "id '%s' collides with a reserved URL segment" % lid)
         for f in ("title", "description", "intro"):
             bilingual(w, f, lin.get(f))
+        # A lineage description/intro must not hard-code a paper count
+        # ("30 papers", "32 篇"): the count drifts every time a paper is
+        # added or removed. When a number is needed, the site renders the
+        # {n_lineage_papers} token from the live node list instead.
+        for f in ("description", "intro"):
+            v = lin.get(f) or {}
+            if isinstance(v, dict):
+                for lang in ("en", "zh"):
+                    text = str(v.get(lang) or "")
+                    if re.search(r"\d+\s*(papers|篇)", text):
+                        p.add(w, "'%s.%s' hard-codes a paper count "
+                              "(use the {n_lineage_papers} token instead)"
+                              % (f, lang))
         nodes = lin.get("nodes") or []
         if len(nodes) < 3:
             p.add(w, "lineage '%s' has %d nodes; a lineage needs at least 3"
@@ -785,6 +822,23 @@ def main():
         print("  %-22s %3d" % (t["name"], tc.get(t["id"], 0)))
 
     if args.check:
+        # Paper-note translation gap: a paper that carries an English note
+        # in data/papers.yaml but no translated note in a language overlay
+        # falls back to English on that language's site. That fallback is
+        # by design, so this is a statistic, not a failure — but the gap
+        # should not go unnoticed (2026-12-02: all 261 English notes had
+        # a Chinese one; a regression here means new notes went untranslated).
+        for e in langs:
+            if e["code"] == i18n.SOURCE:
+                continue
+            ov = overlays[e["code"]]
+            with_note = [p for p in papers if (p.get("note") or "").strip()]
+            missing = [p["id"] for p in with_note
+                       if not ov.item("papers", p["id"]).get("note")]
+            print("paper-note gap (%s): %d of %d papers with an English note "
+                  "lack a %s note%s"
+                  % (e["code"], len(missing), len(with_note), e["code"],
+                     (": " + ", ".join(missing)) if missing else ""))
         return
 
     # How much of each language is still English. Reported rather than enforced:

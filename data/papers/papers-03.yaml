@@ -347,7 +347,7 @@
   venue: "CVPR"
   topics: [inr, cbct]
   paper: "https://openaccess.thecvf.com/content/CVPR2026/html/Oh_GH-NAF_Grid-Adaptive_Hash-Level-Attended_Neural_Attenuation_Fields_for_Discrepancy-Aware_CBCT_CVPR_2026_paper.html"
-  code: "https://github.com/seongje-oh/GH-NAF"
+  project: "https://limchaeyeon1003.github.io/GH_NAF_CVPR/"
 
 - id: "iscs"
   abbr: "ISCS"

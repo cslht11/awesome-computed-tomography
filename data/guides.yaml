@@ -112,10 +112,10 @@ guides:
 
         The directory lists {n_papers_low_dose} low-dose CT papers, {n_code_low_dose} of them with code. The tables below are generated from those records.
     zh:
-      title: "低剂量 CT 去噪：基准、数据集与工具库"
-      description: "低剂量 CT 去噪对比：AAPM/Mayo 与 LoDoPaB-CT 基准、开放的低剂量数据集，以及用于模拟剂量和重建的工具库。"
+      title: "低剂量 CT 去噪：基准、数据集与工具包"
+      description: "低剂量 CT 去噪对比：AAPM/Mayo 与 LoDoPaB-CT 基准、开放的低剂量数据集，以及用于模拟剂量和重建的工具包。"
       answer: |
-        做低剂量 CT 去噪，应在 [2016 年 AAPM 低剂量 CT 大挑战](/benchmarks/aapm-low-dose-ct-grand-challenge/)的 Mayo Clinic 数据（现以 [LDCT-and-Projection-data](/datasets/ldct-and-projection-data/) 在 TCIA 发布）以及主要的模拟基准 [LoDoPaB-CT](/datasets/lodopab-ct/) 上评估。几乎每一篇低剂量 CT 论文至今仍在 AAPM 的切分上报告结果。重建可以用 ASTRA Toolbox、TIGRE、ODL 或 CIL 等开源工具库；如果需要数据集里没有的剂量水平，可以用 LD-CT simulator 生成。
+        做低剂量 CT 去噪，应在 [2016 年 AAPM 低剂量 CT 大挑战](/benchmarks/aapm-low-dose-ct-grand-challenge/)的 Mayo Clinic 数据（现以 [LDCT-and-Projection-data](/datasets/ldct-and-projection-data/) 在 TCIA 发布）以及主要的模拟基准 [LoDoPaB-CT](/datasets/lodopab-ct/) 上评估。几乎每一篇低剂量 CT 论文至今仍在 AAPM 的切分上报告结果。重建可以用 ASTRA Toolbox、TIGRE、ODL 或 CIL 等开源工具包；如果需要数据集里没有的剂量水平，可以用 LD-CT simulator 生成。
 
         目录目前收录 {n_papers_low_dose} 篇低剂量 CT 论文，其中 {n_code_low_dose} 篇附代码。下面的表格都由这些记录生成。
     blocks:
@@ -133,12 +133,12 @@ guides:
           zh: |
             投影域或双域方法需要原始正弦图；图像域去噪器也可以在重建好的切片上训练。“数据”一列说明每个数据集提供的是哪一种。
         table: {type: resources, kind: datasets, topic: low-dose}
-      - h2: {en: "Toolkits", zh: "工具库"}
+      - h2: {en: "Toolkits", zh: "工具包"}
         text:
           en: |
             General reconstruction toolkits provide projectors and iterative solvers, PyTorch libraries add learned and unrolled methods, and simulators turn full-dose images into realistic low-dose ones. Licences are those of the toolkits.
           zh: |
-            通用重建工具库提供投影算子和迭代求解器，PyTorch 库提供学习型方法和展开方法，模拟器则把全剂量图像转换成逼真的低剂量图像。表中的许可是各工具库自己的许可。
+            通用重建工具包提供投影算子和迭代求解器，PyTorch 库提供学习型方法和展开方法，模拟器则把全剂量图像转换成逼真的低剂量图像。表中的许可是各工具包自己的许可。
         table: {type: toolkits, names: ["ASTRA Toolbox", "TIGRE", "ODL", "Core Imaging Library (CIL)", "DeepInverse", "LION", "LD-CT simulator", "Physics-ArX"]}
       - h2: {en: "Where to start", zh: "从哪里开始"}
         text:
