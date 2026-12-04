@@ -47,6 +47,58 @@
 
   var stage = document.getElementById("graph-stage");
   if (!stage) return;
+
+  // Fallback-list search: wired here, not in init, so it works even
+  // when the canvas never starts. Without WebGL `new Sigma` throws
+  // inside init (and a failed data fetch skips init entirely), so no
+  // init listener would ever exist — yet the search box is still on
+  // screen (`.graph-bar { display: flex }` beats its `hidden`
+  // attribute), and the server-rendered fallback list is what the
+  // reader is actually looking at. Typing filters that list by
+  // substring on the shown label, case-insensitive, the same match
+  // the canvas search uses; clearing the query (or Reset) restores
+  // it. Groups whose every entry is filtered out hide their heading
+  // and list too.
+  var fbSearch = document.getElementById("graph-search");
+  var fbList = document.getElementById("graph-fallback");
+  function filterFallback(q) {
+    if (!fbList) return 0;
+    var query = (q || "").trim().toLowerCase();
+    var items = fbList.querySelectorAll("li");
+    var visible = 0;
+    for (var i = 0; i < items.length; i++) {
+      var show = !query ||
+        items[i].textContent.toLowerCase().indexOf(query) !== -1;
+      items[i].hidden = !show;
+      if (show) visible++;
+    }
+    var heads = fbList.querySelectorAll("h3");
+    for (var j = 0; j < heads.length; j++) {
+      var ul = heads[j].nextElementSibling;
+      if (!ul || ul.tagName !== "UL") continue;
+      var any = false;
+      var lis = ul.querySelectorAll("li");
+      for (var k = 0; k < lis.length; k++) {
+        if (!lis[k].hidden) { any = true; break; }
+      }
+      heads[j].hidden = !any;
+      ul.hidden = !any;
+    }
+    return visible;
+  }
+  if (fbSearch && fbList) {
+    fbSearch.addEventListener("input", function () {
+      filterFallback(fbSearch.value);
+    });
+    // Reset also clears a fallback filter; in the success path init's
+    // own Reset handler runs after this one and resets the canvas too.
+    var fbReset = document.getElementById("graph-reset");
+    if (fbReset) fbReset.addEventListener("click", function () {
+      fbSearch.value = "";
+      filterFallback("");
+    });
+  }
+
   if (typeof window.Sigma === "undefined" ||
       typeof window.graphology === "undefined") {
     // Library failed to load: say so instead of leaving a white box.
