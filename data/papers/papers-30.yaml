@@ -1,0 +1,17 @@
+# Batch: 2026-12-05 Saturday sweep DIP papers (user-approved frontier exception 2026-12-05, 2 papers).
+- id: "3d-dip-full-volume"
+  abbr: "3D-DIP"
+  title: "3D-DIP: Memory-Efficient Full-Volume Deep Image Prior for High-Resolution CT Reconstruction"
+  year: 2026
+  topics: [limited-angle, sparse-view, self-supervised]
+  paper: "https://arxiv.org/abs/2611.39298"
+  # Frontier exception approved 2026-12-05.
+  note: "Memory-efficient full-volume deep image prior for high-resolution sparse-view and limited-angle CT — a compact 3D U-Net performs DIP over the full 256^3 volume, pipelined optimization overlaps network computation with projection and backprojection for up to twofold per-iteration acceleration, and the estimate is upsampled to 512^3 and refined with ASD-POCS, which combines the CT forward model with explicit regularization to suppress network-specific artifacts. At 256^3 it improves SNR over ASD-POCS by 2.33-7.07 dB on brain and thoracic cases; at 512^3 it improves SNR by 3.13-3.83 dB for sparse-view and 6.91-7.57 dB for limited-angle CT. Peak GPU memory is about 18 GB, and total optimization takes about 13.3-13.7 minutes versus about 12 minutes for ASD-POCS alone, with no external training data. No code."
+- id: "pie-dip"
+  abbr: "PIE-DIP"
+  title: "Deep Image Prior for Ill-Posed CT Reconstruction With Case-Specific and Patch-Group Priors"
+  year: 2026
+  topics: [limited-angle, sparse-view, self-supervised]
+  paper: "https://arxiv.org/abs/2611.40192"
+  # Frontier exception approved 2026-12-05.
+  note: "Prior-information-enhanced deep image prior for sparse-view and limited-angle CT — a case-specific input built from measured projections combines the linear prior of back-projection with DIP's nonlinear architectural prior, and a collaborative patch-group constraint exploits reconstruction self-similarity with optional position-independent matching to reference patches, while a scheduled dictionary shifts from reference-derived to reconstruction-derived patches to limit reference artifacts. Evaluated on the FORBILD phantom, simulated LIDC-IDRI projections, measured cheese and walnut CT data, and SPARE Challenge Monte Carlo-simulated and clinical Varian raw projections, it achieves the best overall reconstruction performance among the iterative, reference-guided, DIP-based and pretrained-diffusion comparators on each dataset. The same author group posted an earlier version as SSRN 5510787 in September 2025. No code."

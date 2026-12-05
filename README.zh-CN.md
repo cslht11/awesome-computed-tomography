@@ -7,7 +7,7 @@
 
 **一份经过核验的 CT 重建研究精选列表**——涵盖 CT、CBCT 与显微 CT 的论文、工具包、数据集与基准。
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/网站-computedtomography.org-3f51b5?style=flat-square)](https://computedtomography.org/) [![Papers](https://img.shields.io/badge/论文-724-555?style=flat-square)](#论文) [![License](https://img.shields.io/badge/许可-CC%20BY--NC--SA%204.0-555?style=flat-square)](#许可)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/网站-computedtomography.org-3f51b5?style=flat-square)](https://computedtomography.org/) [![Papers](https://img.shields.io/badge/论文-726-555?style=flat-square)](#论文) [![License](https://img.shields.io/badge/许可-CC%20BY--NC--SA%204.0-555?style=flat-square)](#许可)
 
 **[网站](https://computedtomography.org/)** · [论文](#论文) · [工具包与库](#工具包与库) · [数据集](#数据集) · [基准与挑战赛](#基准与挑战赛) · [学习资源](#学习资源) · [研究团队](#研究团队) · [知识图谱](#知识图谱)
 
@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 724 篇论文 | 62 个工具包 | 86 个数据集 | 21 个基准 | 更新于 2026-12-04 |
+| 726 篇论文 | 62 个工具包 | 86 个数据集 | 21 个基准 | 更新于 2026-12-05 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -28,11 +28,11 @@
 
 | | | |
 | --- | --- | --- |
-| [综述与回顾](https://computedtomography.org/zh/topics/survey/) <sub>35</sub> | [经典与迭代重建](https://computedtomography.org/zh/topics/classical/) <sub>90</sub> | [稀疏视角 CT](https://computedtomography.org/zh/topics/sparse-view/) <sub>236</sub> |
-| [有限角层析](https://computedtomography.org/zh/topics/limited-angle/) <sub>71</sub> | [内部、感兴趣区与截断重建](https://computedtomography.org/zh/topics/interior/) <sub>12</sub> | [低剂量 CT 去噪](https://computedtomography.org/zh/topics/low-dose/) <sub>143</sub> |
+| [综述与回顾](https://computedtomography.org/zh/topics/survey/) <sub>35</sub> | [经典与迭代重建](https://computedtomography.org/zh/topics/classical/) <sub>90</sub> | [稀疏视角 CT](https://computedtomography.org/zh/topics/sparse-view/) <sub>238</sub> |
+| [有限角层析](https://computedtomography.org/zh/topics/limited-angle/) <sub>73</sub> | [内部、感兴趣区与截断重建](https://computedtomography.org/zh/topics/interior/) <sub>12</sub> | [低剂量 CT 去噪](https://computedtomography.org/zh/topics/low-dose/) <sub>143</sub> |
 | [金属伪影校正](https://computedtomography.org/zh/topics/metal-artifact/) <sub>62</sub> | [能谱与双能 CT](https://computedtomography.org/zh/topics/spectral/) <sub>47</sub> | [锥束 CT](https://computedtomography.org/zh/topics/cbct/) <sub>124</sub> |
 | [螺旋与多层 CT](https://computedtomography.org/zh/topics/helical/) <sub>8</sub> | [动态与 4D CT](https://computedtomography.org/zh/topics/dynamic/) <sub>33</sub> | [散射校正](https://computedtomography.org/zh/topics/scatter/) <sub>12</sub> |
-| [几何标定与运动补偿](https://computedtomography.org/zh/topics/geometry/) <sub>31</sub> | [深度展开与基于模型的学习](https://computedtomography.org/zh/topics/unrolling/) <sub>86</sub> | [自监督与免训练方法](https://computedtomography.org/zh/topics/self-supervised/) <sub>62</sub> |
+| [几何标定与运动补偿](https://computedtomography.org/zh/topics/geometry/) <sub>31</sub> | [深度展开与基于模型的学习](https://computedtomography.org/zh/topics/unrolling/) <sub>86</sub> | [自监督与免训练方法](https://computedtomography.org/zh/topics/self-supervised/) <sub>64</sub> |
 | [扩散与生成式先验](https://computedtomography.org/zh/topics/diffusion/) <sub>90</sub> | [隐式神经表示](https://computedtomography.org/zh/topics/inr/) <sub>34</sub> | [高斯溅射](https://computedtomography.org/zh/topics/gaussian/) <sub>36</sub> |
 | [其他主题](https://computedtomography.org/zh/topics/other/) <sub>51</sub> | [相关工作：重建之外](https://computedtomography.org/zh/topics/related/) <sub>25</sub> |  |
 

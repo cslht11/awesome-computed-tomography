@@ -389,6 +389,8 @@ papers:
     note: "会议论文（CVPR 2026），提出紧凑的逐高斯衰减参数化。同一课题组的 CGF 45(2) 2026 期刊论文为其扩展版。两篇均经同行评审，故一并收录。"
   "splat-based-metal-artifact-reduction-in-cone-beam-ct-via-pol":
     note: "期刊论文（Computer Graphics Forum 45(2), 2026）。在同一课题组的 CVPR 2026 会议论文基础上，增加了光谱联合自标定、系统响应建模，并公开发布一套合成 CBCT 数据集。两篇均经同行评审，故一并收录。"
+  "3d-dip-full-volume":
+    note: "面向高分辨率稀疏视角与有限角 CT 的内存高效全容积深度图像先验——紧凑 3D U-Net 在整个 256³ 体数据上做 DIP，流水线优化把网络计算与投影/反投影重叠，单步迭代加速可达 2 倍；估计上采样至 512³ 后用 ASD-POCS 细化，结合 CT 前向模型与显式正则化抑制网络特有伪影。256³ 下脑/胸病例 SNR 较 ASD-POCS 高 2.33–7.07 dB；512³ 下稀疏视角高 3.13–3.83 dB、有限角高 6.91–7.57 dB。峰值显存约 18 GB，总优化时间约 13.3–13.7 分钟，只比 ASD-POCS 本身的约 12 分钟多 1.3–1.7 分钟，无需外部训练数据。无代码。"
   "3d-dla":
     note: "在 105 例三维旋转血管造影数据（逾 1.5 亿标注体素）上训练的深度 CNN，将每个体素分类为血管、骨骼或软组织，仅凭一次增强 C 臂锥束 CT 采集、无需掩模即可生成三维脑血管造影。"
   "acus":
@@ -751,6 +753,8 @@ papers:
     note: "以修正流匹配作为 CT 重建的生成先验；在 256×256 Mayo 胸部图像上训练；流匹配方法（Plug-and-Play Flow、FlowDPS、Flower、Flow-Priors）以更少采样步数持续优于扩散基线（DDRM、DPS、DiffPIR）。代码尚未发布：正文 §4 脚注称“Code will be provided upon acceptance”（2026-11-10 18:46 CST 核实，论文中无任何 GitHub/Hugging Face 链接）——代码栏在发布前保持空白。"
   "physics-independent-pair":
     note: "物理驱动的独立对生成（学习正弦图先验＋低剂量 CT 噪声模型，二项／高斯 thinning）用于迭代自监督低剂量 CT 去噪；与监督基线相当。在投 IEEE TCSVT。"
+  "pie-dip":
+    note: "面向稀疏视角与有限角 CT 的先验信息增强深度图像先验——以实测投影构造的病例特异性输入把反投影的线性先验与 DIP 的非线性结构先验结合，协同 patch-group 约束利用重建自相似性，并可对参考 patch 做位置无关匹配；调度字典由参考 patch 渐变为重建 patch，以抑制参考伪影。在 FORBILD 体模、LIDC-IDRI 仿真投影、实测奶酪/核桃 CT 数据，以及 SPARE 挑战蒙特卡洛仿真与临床 Varian 原始投影上，在迭代、参考引导、DIP 与预训练扩散等对照方法中整体重建性能最优。同一作者组 2025 年 9 月已在 SSRN 发布过该工作的早期版本（SSRN 5510787）。无代码。"
   "pie-net":
     note: "Pie-Net 以低噪声虚拟单能图像为先验，对高分辨率冠脉光子计数 CTA 虚拟单能图像去噪，在 10 例患者上较 FBP 去噪 95%、较迭代重建去噪 60%，同时保留空间与谱特性。"
   "pin":
