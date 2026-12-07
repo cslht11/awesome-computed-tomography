@@ -1,0 +1,9 @@
+# Batch: 2026-12-07 user-submitted TIP 2026 paper (Curvature Priors 2D diffusion, user-approved add 2026-12-07, 1 paper).
+- id: "curvature-diffusion-3d-reconstruction"
+  abbr: "CurvDiff-3D"
+  title: "Efficient 3D Medical Reconstruction From Sparse Views via 2D Diffusion Models With Curvature Priors"
+  year: 2026
+  venue: "TIP"
+  topics: [sparse-view, limited-angle, diffusion]
+  paper: "https://doi.org/10.1109/TIP.2026.3736323"
+  note: "Efficient 3D reconstruction from sparse views by reusing 2D diffusion models pre-trained unconditionally on 2D slices, without any 3D or task-specific training — curvature-regularized model-based iterative reconstruction is integrated with the diffusion denoising steps via ADMM, where a z-axis curvature prior enforces inter-slice consistency and a variable-sharing scheme keeps the per-iteration cost close to purely 2D sampling. CT takes sinograms of 2, 4 or 8 views and MRI takes undersampled measurements; under sparse-view and limited-angle CT it improves PSNR and SSIM by up to 15% over baselines, with competitive MRI reconstruction across diverse datasets including out-of-distribution settings. No code."
