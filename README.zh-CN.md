@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 726 篇论文 | 63 个工具包 | 86 个数据集 | 21 个基准 | 更新于 2026-12-06 |
+| 726 篇论文 | 63 个工具包 | 87 个数据集 | 21 个基准 | 更新于 2026-12-07 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -42,7 +42,7 @@
 
 ## 数据集
 
-[在网站上浏览全部 86 条](https://computedtomography.org/zh/?tab=datasets)
+[在网站上浏览全部 87 条](https://computedtomography.org/zh/?tab=datasets)
 
 ## 基准与挑战赛
 

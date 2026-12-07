@@ -1010,6 +1010,8 @@ toolkits:
     note: "ESRF 光束线的重建代码——gridrec、FBP 与迭代方法，带用于传播型相位衬度层析的相位恢复。同步辐射领域长期的主力工具。"
   "PFITRE":
     note: "感知融合迭代层析重建引擎——把承载感知知识的 CNN 作为正则项嵌入迭代求解器，用于校正 X 射线纳米层析中的有限角伪影。附演示、数据生成脚本与预训练权重（Google Drive）。出自布鲁克海文国家实验室（NSLS-II），发表于 npj Computational Materials 2025。"
+  "TomoJAX":
+    note: "英国 Diamond 光源的 JAX 可微重建库，面向平行束、层析与实验室锥束 CT，提供 FBP/FDK 与迭代求解器（CGLS、SIRT/OS-SART、MLEM/OSEM、FISTA-TV、SPDHG-TV）及位姿联合对准；2026-11-22 首发（v1.0.0rc1）。官方基准称 warm 下几何平均 2.35× 快于 ASTRA。"
 
 # ------------------------------------------------------------------ 数据集
   "DIRECTT Reconstruction GUI":
@@ -1055,6 +1057,8 @@ datasets:
     note: "**Projection + image.** 面向增材制造（激光粉末床熔融）Ti-6Al-4V 与 Inconel 625 沙漏形内腔壁厚验证的锥束 CT–CMM 基准，粗糙态与化学铣削态各一（TomoBank tomo_00110–00114）。每例配齐原始投影、重建体、CT 表面分割、名义 CAD、带壁厚配对向量的 CMM 点云，以及派生的表面/壁厚偏差标签；另附 Chinook 旋翼毂叶片集作高衰减重建参照。Comet Yxlon FF35 采集（360°，4500 投影，33.3 µm 体素）；数据经 Globus 获取。配套预印本在 Research Square，已投 Scientific Reports 审稿中。"
   "LIDC-IDRI":
     note: "1,018 例胸部 CT，带四位放射科医师的结节标注。LoDoPaB-CT 与多数仿真低剂量数据所依据的解剖来源。"
+  "LIDC-RealPairs":
+    note: "179 例 LIDC-IDRI 患者，每例一对真实胸片（正位 PA + 侧位，带 DICOM 几何）配同一患者的胸部 CT，CT 导出肺部网格（TotalSegmentator 分割转表面网格）与配准位姿（CT 刚性配准到胸部模板）。专做 2D→3D 重建——首个用临床双平面 X 线配单独采集 CT 做 3D 形状重建的公开基准。2026-11-25 由慕尼黑工业大学（Rath、Bongratz、Wachinger）发布，是 SLUSH 论文（arXiv:2611.35961）的配套数据。共 358 张胸片，约 3.2 GB。访问受限，需在 Zenodo 上申请下载。"
   "DeepLesion":
     note: "覆盖 4,427 名患者、10,594 次检查的 32,735 处病灶标注——CT 域骨干网络的大规模预训练语料。"
   "LUNA16":

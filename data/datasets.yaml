@@ -87,6 +87,13 @@
   license: CC BY 3.0
   note: "1,018 thoracic CT scans with four-radiologist nodule annotations. The source anatomy behind LoDoPaB-CT and most simulated low-dose data."
 
+- name: LIDC-RealPairs
+  url: https://zenodo.org/records/24535683
+  modality: biplanar X-ray + CT
+  tasks: [reconstruction, benchmarking]
+  license: CC BY 3.0
+  note: "179 LIDC-IDRI patients, each with a pair of real chest radiographs (PA + lateral, with DICOM geometry) paired with the same patient's chest CT, from which lung meshes (TotalSegmentator segmentations as surface meshes) and registered poses (CT rigidly registered to a chest template) are derived. Built for 2D-to-3D reconstruction — the first public benchmark for 3D shape reconstruction from clinical biplanar X-rays paired with separately acquired CT. Released 2026-11-25 by TU Munich (Rath, Bongratz, Wachinger) as the companion data for the SLUSH paper (arXiv:2611.35961). 358 radiographs, about 3.2 GB. Access is restricted — request access on Zenodo to download."
+
 - name: DeepLesion
   url: https://nihcc.app.box.com/v/DeepLesion
   modality: helical CT
