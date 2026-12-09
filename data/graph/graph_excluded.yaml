@@ -95,6 +95,8 @@ excluded:
     reason: preprint
   - paper: geometry-aware-diffusion-approximate-posterior-sampling-for-
     reason: preprint
+  - paper: geometry-bridge-flow-matching
+    reason: preprint
   - paper: haru-net-hybrid-attention-residual-u-net-for-edge-preserving
     reason: weak-zero-cite
   - paper: higdiff
@@ -140,6 +142,8 @@ excluded:
   - paper: ml-spnp
     reason: preprint
   - paper: neighbor2inverse
+    reason: preprint
+  - paper: nemytskii-neural-operator-unrolling
     reason: preprint
   - paper: neural-discrete-representation-learning-for-sparse-view-cbct
     reason: preprint

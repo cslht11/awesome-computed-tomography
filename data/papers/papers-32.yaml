@@ -1,0 +1,16 @@
+# Batch: 2026-12-09 user-approved frontier preprints (Geometry-bridge, Nemytskii NNO; 2 papers).
+- id: "geometry-bridge-flow-matching"
+  abbr: "Geometry-Bridge"
+  title: "Geometry-bridge flow matching for blind rigid-motion correction in head cone-beam CT"
+  year: 2026
+  topics: [cbct, geometry, diffusion]
+  paper: "https://arxiv.org/abs/2611.23788"
+  code: "https://github.com/dbstjstod1/Flow_matching_motion_3D"
+  note: "Blind rigid-motion correction for head CBCT with a 3D flow-matching prior — a geometry bridge connects FDK reconstructions at progressively reduced simulated motion, and the forward projector's geometry derivative supplies analytic velocity targets along that path. Inference alternates learned image updates with spline-based pose estimation, conjugate-gradient data consistency and TV regularization, recovering both the volume and the unknown acquisition poses without markers or a tracker. On simulated 360-view scans from 30 held-out CQ500 patients it reaches 37.1 dB mean PSNR and 0.27 mm detector-plane reprojection error at 9.1 minutes per patient on an RTX A6000; all projections are simulated without noise, scatter or beam hardening, so real CBCT performance is not yet established. Code public."
+- id: "nemytskii-neural-operator-unrolling"
+  abbr: "NNO"
+  title: "Discretization-Invariant Unrolled Image Reconstruction with Nemytskii Neural Operators"
+  year: 2026
+  topics: [sparse-view, unrolling]
+  paper: "https://arxiv.org/abs/2611.35259"
+  note: "Discretization-invariant unrolled reconstruction formulated in function space, with a Nemytskii neural operator (NNO) as the learned prior — pointwise maps composed with Fourier transforms, spectral maps keyed to physical frequency, parameters shared across grids, and each data-consistency step using the forward operator discretized on the current grid, so training images keep their native grids and the same measurements can be reconstructed on different grids. The paper proves the grid implementations approximate one continuum network and that grid-wise losses approximate a shared continuum loss; on sparse-view CT and accelerated MRI, a coarse-grid-trained NNO is the most accurate prior on a four-times-finer grid and has the best average PSNR across grids among the priors tested. No code."
