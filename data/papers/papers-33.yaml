@@ -1,0 +1,15 @@
+# Batch: 2026-12-12 user-approved GRS pair (Meng group, XJTU + Southern Medical University).
+- id: "generalized-radon-space"
+  abbr: "GRS"
+  title: "Generalized Radon Space: Unified Projection Representation Across CT Geometries"
+  year: 2026
+  topics: [geometry, inr]
+  paper: "https://arxiv.org/abs/2612.12735"
+  note: "Generalized Radon Space (GRS): a unified continuous representation of 2D CT projections based on the Radon transform's common X-ray line parameterization, in which parallel-beam, fan-beam and static CT measurements are different sampling trajectories over one object-dependent ray-integral field, decoupling projection representation from acquisition geometry instead of discrete rebinning between prescribed grids. An implicit neural representation learns the field per object to estimate unmeasured projections at arbitrary ray coordinates, enabling intra-geometry completion, cross-geometry synthesis without paired supervision or target-specific retraining, and joint use of multi-geometry measurements; synthesized projections feed existing reconstruction algorithms unchanged. Simulated and real measured CT experiments show a more favorable domain for continuous projection modeling than sinogram coordinates. Pure arXiv preprint, no code; companion supervised version is S-GRS."
+- id: "s-grs"
+  abbr: "S-GRS"
+  title: "Cross-Geometry Supervised Projection Learning for CT in Generalized Radon Space"
+  year: 2026
+  topics: [geometry, sparse-view]
+  paper: "https://arxiv.org/abs/2612.12525"
+  note: "Dataset-level supervised projection learning directly in Generalized Radon Space (GRS), where every ray is identified by direction and offset independent of acquisition geometry: irregular observed rays from parallel-beam, fan-beam or static CT are encoded by continuous convolution and arbitrary target rays predicted by local coordinate-based querying, so within-geometry completion, cross-geometry conversion and multi-geometry fusion share one observation-to-query interface without regridding or per-object optimization. It beats regular-grid supervised networks on projection error and per-object GRS fitting on reconstruction quality while cutting test-time estimation from about ten minutes to under a second per image; end-to-end training with FBP-UNet adds up to 2.3 dB PSNR, and one checkpoint per target geometry handles seven input combinations and transfers to an unseen target geometry without fine-tuning. Pure arXiv preprint, no code."

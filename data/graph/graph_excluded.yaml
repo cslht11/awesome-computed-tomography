@@ -8,10 +8,11 @@
 # 2026-12-02: 3 newly added preprints (flowslide-gs, calibgs, lesionguard-ct) excluded on entry.
 # 2026-12-02: 1 survey paper moved from learning.yaml (deep-image-prior-for-computed-tomography-reconstruction); published in Handbook of Numerical Analysis, kept in graph.
 # 2026-12-05: 2 newly added preprints (3d-dip-full-volume, pie-dip) excluded on entry.
+# 2026-12-12: 2 newly added preprints (generalized-radon-space, s-grs) excluded on entry.
 # The library is untouched: these papers stay in the directory and in search.
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
-updated: "2026-12-05"
+updated: "2026-12-12"
 excluded:
   - paper: 2-step-sparse-view-ct-reconstruction-with-a-domain-specifi
     reason: preprint
@@ -92,6 +93,8 @@ excluded:
   - paper: ganext-a-fully-convnext-enhanced-generative-adversarial-netw
     reason: preprint
   - paper: gaussian-material-fields
+    reason: preprint
+  - paper: generalized-radon-space
     reason: preprint
   - paper: geometry-aware-diffusion-approximate-posterior-sampling-for-
     reason: preprint
@@ -186,6 +189,8 @@ excluded:
   - paper: residual-gaussian-splatting
     reason: preprint
   - paper: routediff
+    reason: preprint
+  - paper: s-grs
     reason: preprint
   - paper: scatter-dl
     reason: low-value

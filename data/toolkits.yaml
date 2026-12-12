@@ -599,3 +599,12 @@
   stars: 1
   tags: [JAX, GPU, parallel-beam, cone-beam, differentiable, iterative, FDK]
   note: JAX-based differentiable reconstruction library from Diamond Light Source for parallel-beam, laminography and lab cone-beam CT, with FBP/FDK and iterative solvers (CGLS, SIRT/OS-SART, MLEM/OSEM, FISTA-TV, SPDHG-TV) and joint pose alignment; first released 2026-11-22 (v1.0.0rc1). Official benchmarks claim a 2.35x geometric-mean speedup over ASTRA when warm.
+
+- name: TorchTomo
+  group: engines
+  repo: itu-biai/torchtomo
+  language: Python
+  license: CC BY-NC 4.0
+  stars: 19
+  tags: [PyTorch, GPU, parallel-beam, fan-beam, differentiable, FBP]
+  note: "Differentiable CT operators in PyTorch (BIAI Lab): parallel- and fan-beam projectors with exact discrete adjoints and FBP, gradients through image, sinogram and scan geometry, one API across CPU/CUDA/MPS; experimental cone-beam/FDK and breast tomosynthesis. pip-installable (v0.6.1, Nov 2026); non-commercial license."
