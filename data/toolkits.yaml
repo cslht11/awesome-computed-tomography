@@ -608,3 +608,12 @@
   stars: 19
   tags: [PyTorch, GPU, parallel-beam, fan-beam, differentiable, FBP]
   note: "Differentiable CT operators in PyTorch (BIAI Lab): parallel- and fan-beam projectors with exact discrete adjoints and FBP, gradients through image, sinogram and scan geometry, one API across CPU/CUDA/MPS; experimental cone-beam/FDK and breast tomosynthesis. pip-installable (v0.6.1, Nov 2026); non-commercial license."
+
+- name: TomosipoDynamic
+  group: engines
+  repo: ezgidetu/tomosipo_dynamic
+  language: Python
+  license: No license file
+  stars: 0
+  tags: [PyTorch, GPU, dynamic, cone-beam, ASTRA]
+  note: "Time-aware extension of tomosipo for dynamic CT (Demircan-Tureyen, Wang and Lucka; arXiv:2612.13229): one geometry and one operator for a whole acquisition instead of per-frame operators, temporal rebinning in a single call, streaming bounded-memory and multi-GPU handling of sequences larger than host or GPU memory, directly on PyTorch tensors with autograd support. The companion paper applies motion compensation, TD-DIP and video-diffusion strategies within the framework, including measured cone-beam data; the algorithms package it links (tsd_algorithms) was not publicly reachable as of 2026-12-13, so only tomosipo_dynamic is linked here. Requires a CUDA GPU, ASTRA 2.5.0 and tomosipo 0.7.0 (git tag); no licence file in the repository."

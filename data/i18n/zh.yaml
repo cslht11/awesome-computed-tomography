@@ -1024,6 +1024,8 @@ toolkits:
     note: "英国 Diamond 光源的 JAX 可微重建库，面向平行束、层析与实验室锥束 CT，提供 FBP/FDK 与迭代求解器（CGLS、SIRT/OS-SART、MLEM/OSEM、FISTA-TV、SPDHG-TV）及位姿联合对准；2026-11-22 首发（v1.0.0rc1）。官方基准称 warm 下几何平均 2.35× 快于 ASTRA。"
   "TorchTomo":
     note: "PyTorch 可微 CT 算子库（BIAI Lab）：平行束与扇束投影器、精确离散伴随与 FBP，梯度可穿过图像、正弦图与扫描几何，CPU/CUDA/MPS 同一 API；实验性锥束/FDK 与乳腺断层合成。可 pip 安装（v0.6.1，2026 年 11 月）；非商业许可证（CC BY-NC 4.0）。"
+  "TomosipoDynamic":
+    note: "tomosipo 的时间感知动态 CT 扩展（Demircan-Tureyen、Wang 与 Lucka；arXiv:2612.13229）：整段采集一个几何、一个算子，单次调用改变时间分辨率，流式有界内存与多 GPU 处理超显存序列，直接作用于 PyTorch 张量并支持自动微分。配套论文在该框架内应用运动补偿、TD-DIP 与视频扩散策略，含实测锥束数据；论文链接的算法包 tsd_algorithms 截至 2026-12-13 尚不可公开访问，此处只链 tomosipo_dynamic。需 CUDA GPU、ASTRA 2.5.0 与 tomosipo 0.7.0（git tag）；仓库无许可证文件。"
 
 # ------------------------------------------------------------------ 数据集
   "DIRECTT Reconstruction GUI":

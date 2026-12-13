@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 731 篇论文 | 64 个工具包 | 87 个数据集 | 21 个基准 | 更新于 2026-12-12 |
+| 731 篇论文 | 65 个工具包 | 87 个数据集 | 21 个基准 | 更新于 2026-12-13 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -38,7 +38,7 @@
 
 ## 工具包与库
 
-[在网站上浏览全部 64 条](https://computedtomography.org/zh/?tab=toolkits)
+[在网站上浏览全部 65 条](https://computedtomography.org/zh/?tab=toolkits)
 
 ## 数据集
 
