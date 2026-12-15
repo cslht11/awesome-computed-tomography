@@ -617,3 +617,32 @@
   stars: 0
   tags: [PyTorch, GPU, dynamic, cone-beam, ASTRA]
   note: "Time-aware extension of tomosipo for dynamic CT (Demircan-Tureyen, Wang and Lucka; arXiv:2612.13229): one geometry and one operator for a whole acquisition instead of per-frame operators, temporal rebinning in a single call, streaming bounded-memory and multi-GPU handling of sequences larger than host or GPU memory, directly on PyTorch tensors with autograd support. The companion paper applies motion compensation, TD-DIP and video-diffusion strategies within the framework, including measured cone-beam data; the algorithms package it links (tsd_algorithms) was not publicly reachable as of 2026-12-13, so only tomosipo_dynamic is linked here. Requires a CUDA GPU, ASTRA 2.5.0 and tomosipo 0.7.0 (git tag); no licence file in the repository."
+
+- name: WebCT
+  group: simulation
+  repo: WebxCT/WebCT
+  homepage: https://webct.io/
+  language: TypeScript / Python
+  license: GPL-3.0
+  stars: 40
+  tags: [simulation, GUI, cone-beam, GPU]
+  note: "Browser-based GUI for real-time X-ray CT simulation and reconstruction (Bangor University gVXR team; Mitchell et al., Tomography of Materials and Structures 8, 2025): upload a CAD model with editable materials, configure spectrum, filters and geometry, simulate radiographs with gVirtualXray and reconstruct in the same session (CIL/TIGRE/ASTRA backends), with exportable configurations for batch work. Still in development; hosting requires an NVIDIA GPU."
+
+- name: HTTomo
+  group: platforms
+  repo: DiamondLightSource/httomo
+  homepage: https://diamondlightsource.github.io/httomo/
+  language: Python
+  license: Apache-2.0 / GPL-3.0
+  stars: 12
+  tags: [synchrotron, pipeline, GPU, MPI]
+  note: "High-throughput tomography reconstruction pipeline from Diamond Light Source: YAML-defined processing pipelines over section/chunk/block data layout with MPI parallelism, method wrappers around httomolib/httomolibgpu (CPU/GPU), automatic memory-based chunking and reproducible pipeline files. Built for synchrotron beamline data volumes rather than interactive use; no web GUI."
+
+- name: fastCAT
+  group: simulation
+  repo: jerichooconnell/fastcat
+  language: Python
+  license: MIT
+  stars: 40
+  tags: [simulation, cone-beam, scatter, GPU]
+  note: "Fast cone-beam CT simulator (O'Connell and Bazalova-Carter, Medical Physics 2021): pre-calculated Monte Carlo scatter kernels and detector response functions combined with GPU ray tracing, supporting kV and MV beams, spectra, bowtie filtration and anti-scatter grids at a fraction of full Monte Carlo cost; experimentally validated against a Varian TrueBeam linac. One of the few open CBCT simulators with scatter modelling."

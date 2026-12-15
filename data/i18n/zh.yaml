@@ -1026,6 +1026,12 @@ toolkits:
     note: "PyTorch 可微 CT 算子库（BIAI Lab）：平行束与扇束投影器、精确离散伴随与 FBP，梯度可穿过图像、正弦图与扫描几何，CPU/CUDA/MPS 同一 API；实验性锥束/FDK 与乳腺断层合成。可 pip 安装（v0.6.1，2026 年 11 月）；非商业许可证（CC BY-NC 4.0）。"
   "TomosipoDynamic":
     note: "tomosipo 的时间感知动态 CT 扩展（Demircan-Tureyen、Wang 与 Lucka；arXiv:2612.13229）：整段采集一个几何、一个算子，单次调用改变时间分辨率，流式有界内存与多 GPU 处理超显存序列，直接作用于 PyTorch 张量并支持自动微分。配套论文在该框架内应用运动补偿、TD-DIP 与视频扩散策略，含实测锥束数据；论文链接的算法包 tsd_algorithms 截至 2026-12-13 尚不可公开访问，此处只链 tomosipo_dynamic。需 CUDA GPU、ASTRA 2.5.0 与 tomosipo 0.7.0（git tag）；仓库无许可证文件。"
+  "WebCT":
+    note: "浏览器端实时 X 射线 CT 仿真与重建 GUI（Bangor 大学 gVXR 团队；Mitchell 等，Tomography of Materials and Structures 8, 2025）：上传 CAD 模型并编辑材料，配置能谱、滤过与几何，用 gVirtualXray 仿真投影并在同一会话内重建（CIL/TIGRE/ASTRA 后端），配置可导出做批处理。仍在开发中；部署需 NVIDIA GPU。"
+  "HTTomo":
+    note: "英国钻石光源的高通量层析重建流水线：YAML 定义处理管线，section/chunk/block 数据布局加 MPI 并行，方法包装 httomolib/httomolibgpu（CPU/GPU），按内存自动分块，管线文件可复现。为同步辐射束线数据量设计，非交互式工具；无 Web GUI。"
+  "fastCAT":
+    note: "快速锥束 CT 仿真器（O'Connell 与 Bazalova-Carter，Medical Physics 2021）：预计算蒙特卡洛散射核与探测器响应函数结合 GPU 光线追踪，支持 kV/MV 射线、能谱、蝴蝶结滤过与防散射栅，成本远低于全蒙特卡洛；已用 Varian TrueBeam 直线加速器实测验证。少数带散射建模的开源 CBCT 仿真器之一。"
 
 # ------------------------------------------------------------------ 数据集
   "DIRECTT Reconstruction GUI":
