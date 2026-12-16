@@ -32,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import load, url_of, validate, REPO, ROOT  # noqa: E402
 import i18n  # noqa: E402
+import resource_pages as RP  # noqa: E402
 
 # 2 — dropped the per-paper `_q` blob. It was a lower-cased concatenation of
 #     title + abbr + venue + topic names + note + link hosts, shipped purely so
@@ -232,6 +233,38 @@ def build_payload(lang=None):
             r["software"] = re.sub(r"\s+", " ", sw).strip()
         out_teams.append(r)
 
+    out_datasets = side(datasets, "datasets", "name", ("url", "repo"),
+                        ("modality", "tasks", "license", "note", "homepage", "year"))
+    out_benchmarks = side(benchmarks, "benchmarks", "name", ("url", "repo"),
+                          ("year", "tasks", "note"))
+    # Detail-page links and the Guides group, exactly as build_site.py
+    # adds them to the payload it writes as data.json. They used to be
+    # added only there, so a standalone export overwriting site/data.json
+    # silently degraded it (no guides, no page links). The selection
+    # mirrors resource_pages.select(): a row gets a page unless
+    # data/resources.yaml skips it or it has no official link; the slug
+    # is the configured one or slugify(name).
+    res_cfg, guides_doc = RP.load_config()
+    for table, rows in (("datasets", out_datasets), ("benchmarks", out_benchmarks)):
+        conf = res_cfg.get(table) or {}
+        path = dict((t, p) for t, p, _k in RP.KINDS)[table]
+        for r in rows:
+            c = conf.get(r["name"]) or {}
+            if c.get("skip") or not r.get("url"):
+                continue
+            r["page"] = "%s%s/" % (path, c.get("slug") or RP.slugify(r["name"]))
+    rs_home = RP.strings(res_cfg, code)
+    guides_block = {
+        "label": rs_home["guides"], "kind": rs_home["guideKicker"],
+        "official": rs_home["homeOfficial"], "officialTitle": rs_home["official"],
+        "index": RP.GUIDES_PATH, "indexLabel": rs_home["homeGuidesAll"],
+        "items": [{"url": RP.GUIDES_PATH + g["slug"] + "/",
+                   "title": ((g.get(code) or {}).get("title") or g["en"]["title"]).strip(),
+                   "note": ((g.get(code) or {}).get("description")
+                            or g["en"]["description"]).strip()}
+                  for g in (guides_doc.get("guides") or [])],
+    }
+
     return {
         "schema": SCHEMA,
         "generated": datetime.date.today().isoformat(),
@@ -257,10 +290,9 @@ def build_payload(lang=None):
         "papers": out_papers,
         "toolkits": side(toolkits, "toolkits", "name", ("repo", "url"),
                          ("language", "license", "stars", "tags", "note", "homepage", "group")),
-        "datasets": side(datasets, "datasets", "name", ("url", "repo"),
-                         ("modality", "tasks", "license", "note", "homepage", "year")),
-        "benchmarks": side(benchmarks, "benchmarks", "name", ("url", "repo"),
-                           ("year", "tasks", "note")),
+        "datasets": out_datasets,
+        "benchmarks": out_benchmarks,
+        "guides": guides_block,
         "learning": side(learning, "learning", "name", ("url", "repo"), ("type", "note", "tasks")),
         "teams": out_teams,
         # web/app.js reads DATA.ui and falls back to {} — omit it and every

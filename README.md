@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 731 papers | 68 toolkits | 87 datasets | 21 benchmarks | Updated 2026-12-15 |
+| 731 papers | 68 toolkits | 87 datasets | 21 benchmarks | Updated 2026-12-16 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -34,7 +34,7 @@ Sparse-view, limited-angle, low-dose, metal-artifact, spectral, cone-beam and 4D
 | [Helical & Multislice CT](https://computedtomography.org/topics/helical/) <sub>8</sub> | [Dynamic & 4D CT](https://computedtomography.org/topics/dynamic/) <sub>33</sub> | [Scatter Correction](https://computedtomography.org/topics/scatter/) <sub>12</sub> |
 | [Geometry Calibration & Motion Compensation](https://computedtomography.org/topics/geometry/) <sub>34</sub> | [Deep Unrolling & Model-Based Learning](https://computedtomography.org/topics/unrolling/) <sub>87</sub> | [Self-Supervised & Untrained Methods](https://computedtomography.org/topics/self-supervised/) <sub>64</sub> |
 | [Diffusion & Generative Priors](https://computedtomography.org/topics/diffusion/) <sub>92</sub> | [Implicit Neural Representations](https://computedtomography.org/topics/inr/) <sub>35</sub> | [Gaussian Splatting](https://computedtomography.org/topics/gaussian/) <sub>36</sub> |
-| [Other Topics](https://computedtomography.org/topics/other/) <sub>51</sub> | [Related: Beyond Reconstruction](https://computedtomography.org/topics/related/) <sub>25</sub> |  |
+| [Other Topics](https://computedtomography.org/?topic=other) <sub>51</sub> | [Related: Beyond Reconstruction](https://computedtomography.org/?topic=related) <sub>25</sub> |  |
 
 ## Toolkits
 

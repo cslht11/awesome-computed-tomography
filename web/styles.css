@@ -155,7 +155,8 @@ header.top {
 }
 .bar { display: flex; align-items: center; gap: 18px; height: 58px; }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 650 18px var(--display); color: var(--hdr-fg); white-space: nowrap; letter-spacing: -.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 650 18px var(--display); color: var(--hdr-fg); white-space: nowrap; letter-spacing: -.01em; min-width: 0; }
+.brand span { overflow: hidden; text-overflow: ellipsis; }
 .brand:hover { text-decoration: none; opacity: .9; }
 .brand .logo { width: 26px; height: 26px; flex: none; }
 
@@ -168,29 +169,35 @@ header.top {
    overrides this with a column). */
 #tabs { justify-content: center; }
 #tabs .drawer-title, #tabs .drawer-close, #tabs .nav-ext.drawer-only { display: none; }
-#tabs button, #tabs .nav-ext {
+#tabs button[data-tab], #tabs .nav-ext {
   font: 400 14.5px var(--sans); color: var(--hdr-fg); opacity: .78;
   background: none; border: 0; padding: 0; height: 100%;
   cursor: pointer; position: relative; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 7px;
 }
 #tabs .ti { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#tabs button:hover, #tabs .nav-ext:hover { opacity: 1; text-decoration: none; }
-#tabs button[aria-selected="true"], #tabs .nav-ext[aria-current="page"] { opacity: 1; font-weight: 600; }
-#tabs button[aria-selected="true"]::after,
+#tabs button[data-tab]:hover, #tabs .nav-ext:hover { opacity: 1; text-decoration: none; }
+#tabs button[data-tab][aria-selected="true"], #tabs .nav-ext[aria-current="page"] { opacity: 1; font-weight: 600; }
+#tabs button[data-tab][aria-selected="true"]::after,
 #tabs .nav-ext[aria-current="page"]::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--hdr-fg); border-radius: 2px;
 }
 #tabs .n { display: none; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  #tabs, #tabs .tablist { gap: 20px; }
+  #tabs .ti { display: none; }
+}
 
 /* search sits on the coloured bar */
-header .gsearch { width: 300px; }
+header .gsearch { width: 300px; flex: 0 1 300px; min-width: 0; }
+header .star, header .lang-switch, header #theme { flex: none; }
 header #gq { height: 36px; color: var(--hdr-fg); background-color: rgba(0, 0, 0, .22); border-color: transparent; border-radius: 6px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='white' stroke-width='1.6'/%3E%3Cpath d='M11 11l3.5 3.5' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
 header #gq::placeholder { color: rgba(255, 255, 255, .75); }
 header #gq:focus { background-color: rgba(0, 0, 0, .32); border-color: transparent; box-shadow: none; }
 header #gq:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+header.top :focus-visible { outline-color: var(--hdr-fg); }
 header .gkbd { color: rgba(255, 255, 255, .8); background: transparent; border-color: rgba(255, 255, 255, .35); }
 header .gres { color: var(--fg); width: max(100%, 380px); }
 
@@ -600,12 +607,16 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
     background: var(--bg);
     box-shadow: var(--shadow-pop);
     transform: translateX(-105%);
-    transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+    visibility: hidden;
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .28s;
     overflow-y: auto;
     /* Keep a fling inside the drawer from dragging the page behind it. */
     overscroll-behavior: contain;
   }
-  body.drawer-open #tabs { transform: none; }
+  body.drawer-open #tabs { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+  /* Inside the drawer the surface is --bg, not the header colour, so the
+     header focus ring colour would vanish here. */
+  #tabs :focus-visible { outline-color: var(--accent); }
   #tabs .tablist { flex-direction: column; align-items: stretch; gap: 2px; height: auto; }
   #tabs .drawer-title { display: block; margin: 4px 10px 12px; font: 700 22px var(--display); letter-spacing: -.02em; color: var(--fg); }
   #tabs .drawer-close {
@@ -615,14 +626,14 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
     border: 0; border-radius: 8px; cursor: pointer; padding: 0;
   }
   #tabs .drawer-close:hover { background: var(--surface); }
-  #tabs button, #tabs .nav-ext {
+  #tabs button[data-tab], #tabs .nav-ext {
     height: auto; font-size: 16px; padding: 11px 10px; border-radius: 10px; justify-content: flex-start;
     color: var(--fg); opacity: 1;
   }
   #tabs .n { margin-left: auto; }
   #tabs .nav-ext.drawer-only { display: inline-flex; }
-  #tabs button[aria-selected="true"], #tabs .nav-ext[aria-current="page"] { background: var(--surface); }
-  #tabs button[aria-selected="true"]::after, #tabs .nav-ext[aria-current="page"]::after { display: none; }
+  #tabs button[data-tab][aria-selected="true"], #tabs .nav-ext[aria-current="page"] { background: var(--surface); }
+  #tabs button[data-tab][aria-selected="true"]::after, #tabs .nav-ext[aria-current="page"]::after { display: none; }
   #tabs .n { display: inline; font-size: 13px; font-weight: 400; color: var(--fg-faint); }
   #tabs .nav-ext { font-size: 15px; }
   #tabs .nav-ext.drawer-only { margin-top: 14px; border-top: 1px solid var(--border); border-radius: 0; padding-top: 18px; }
@@ -664,7 +675,7 @@ footer { margin-top: 56px; background: var(--surface); border-top: 1px solid var
   header .gsearch { width: auto; }
   .gsearch { width: auto; flex: 1 1 auto; min-width: 0; }
   .gkbd { display: none; }
-  .gres { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; }
+  header .gres, .gres { position: fixed; left: 12px; right: 12px; top: 60px; width: auto; }
   .bar .spacer { display: none; }
   .foot { padding: 20px 20px 8px; }
   .foot-legal { padding: 0 20px 24px; }
@@ -798,7 +809,7 @@ li.team {
   color: var(--fg-muted); cursor: pointer;
 }
 .gp-type {
-  display: inline-block; font: 600 11px var(--sans); color: #fff;
+  display: inline-block; font: 600 11px var(--sans); color: #000;
   border-radius: 6px; padding: 2px 8px;
 }
 .graph-panel h2 { margin: 8px 0 4px; font: 600 19px var(--display); }

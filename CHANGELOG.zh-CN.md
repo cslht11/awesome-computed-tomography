@@ -6,6 +6,18 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2026-12-16 — 只读核查修复：交互、检索、图谱与构建加固
+<!-- en: Read-only audit fixes: interaction, search, graph and build hardening -->
+
+### 修复
+
+- **Tab/抽屉选择器污染**：抽屉关闭按钮曾被当作 Tab，在 Papers 上按左方向键会隐藏全部面板并写入 `?tab=undefined`；选择器现要求 `data-tab`，未知 tab 回退 Papers，非法 `?tab=` 深链在 app.js 被阻断时也不再空白。
+- **全局搜索旧结果**：清空或改输后不再残留可被 Enter 打开的旧结果；中文输入法选词回车不再被拦截。
+- **移动端与可访问性**：小宽度下搜索下拉与页头不再横向溢出；抽屉打开时焦点陷阱、关闭时退出 Tab 序、跨 860px 断点清除 `inert`；页头焦点环与图谱类型徽章对比度达标；combobox/tablist 的 ARIA 状态补齐。
+- **检索准确性**：arXiv 编号精确匹配（只回 1 条，不再命中同前缀论文）；`github` 能找到全部带 GitHub 链接的论文；`C++`/`C#`/单字母查询行为一致；单字中文查询可高亮；子串回退不再漏 variant。
+- **内容与结构化数据**：README 中 Other/Related 主题链接不再 404；损坏的 DDDM 速读已重写；DaPT 补上已成真的代码链接；benchmark/topic 的 JSON-LD 面包屑与可见面包屑一致；受限数据集不再标记为免费访问；CC0 1.0 映射到许可 URL；无 JS 提示渲染为真链接；datasets 图谱文案如实说明无关联资源以孤立节点显示。
+- **图谱与构建**：图谱搜索大小写不敏感且同名节点可消歧；图谱构建跨哈希种子确定；空/全孤立图谱切片不再使构建崩溃；standalone JSON 导出与完整构建一致；About 源漂移使构建失败；中文详情页使用中文链接标签；i18n orphan 检查覆盖 papers；旧 CNAME 处理、origin 泄漏扫描与站点体积统计修复。
+
 ## 2026-12-02 — 审计修复 B 批：仓库规则、数据纠错、站点修复、中文 note
 <!-- en: Audit fixes batch B: repository rules, data corrections, site fixes, Chinese notes -->
 

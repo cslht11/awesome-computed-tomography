@@ -17,7 +17,7 @@
 
 <div align="center">
 
-| 731 篇论文 | 68 个工具包 | 87 个数据集 | 21 个基准 | 更新于 2026-12-15 |
+| 731 篇论文 | 68 个工具包 | 87 个数据集 | 21 个基准 | 更新于 2026-12-16 |
 | :-: | :-: | :-: | :-: | :-: |
 
 </div>
@@ -34,7 +34,7 @@
 | [螺旋与多层 CT](https://computedtomography.org/zh/topics/helical/) <sub>8</sub> | [动态与 4D CT](https://computedtomography.org/zh/topics/dynamic/) <sub>33</sub> | [散射校正](https://computedtomography.org/zh/topics/scatter/) <sub>12</sub> |
 | [几何标定与运动补偿](https://computedtomography.org/zh/topics/geometry/) <sub>34</sub> | [深度展开与基于模型的学习](https://computedtomography.org/zh/topics/unrolling/) <sub>87</sub> | [自监督与免训练方法](https://computedtomography.org/zh/topics/self-supervised/) <sub>64</sub> |
 | [扩散与生成式先验](https://computedtomography.org/zh/topics/diffusion/) <sub>92</sub> | [隐式神经表示](https://computedtomography.org/zh/topics/inr/) <sub>35</sub> | [高斯溅射](https://computedtomography.org/zh/topics/gaussian/) <sub>36</sub> |
-| [其他主题](https://computedtomography.org/zh/topics/other/) <sub>51</sub> | [相关工作：重建之外](https://computedtomography.org/zh/topics/related/) <sub>25</sub> |  |
+| [其他主题](https://computedtomography.org/zh/?topic=other) <sub>51</sub> | [相关工作：重建之外](https://computedtomography.org/zh/?topic=related) <sub>25</sub> |  |
 
 ## 工具包与库
 

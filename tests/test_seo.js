@@ -613,6 +613,77 @@ for (const L of LANGS) {
      missing.map((t) => t.id).join(", ") || (topics.length + " topics"));
 }
 
+
+/* CT-013/CT-018 regressions: JSON-LD breadcrumbs mirror the visible ones
+ * (benchmarks through /benchmarks/, topic pages through /topics/),
+ * gated datasets never claim isAccessibleForFree, CC0 1.0 maps to its
+ * canonical URL, and the noscript Markdown link renders as an anchor. */
+{
+  console.log("\nstructured-data breadcrumb/access regressions (CT-013/CT-018)");
+  const bad = [];
+  for (const L of LANGS) {
+    const base = ORIGIN + L.prefix;
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+      .filter((u) => u.startsWith(base) && (L.prefix || !u.startsWith(ORIGIN + "zh/")));
+    for (const u of urls) {
+      const rel = u.slice(base.length);
+      const file = path.join(SITE, L.prefix, rel, "index.html");
+      if (!fs.existsSync(file)) continue;
+      const h = fs.readFileSync(file, "utf8");
+      const crumbs = jsonld(h).find((b) => b["@type"] === "BreadcrumbList");
+      const items = crumbs ? crumbs.itemListElement.map((x) => x.item) : [];
+      if (/^benchmarks\/[^/]+\/$/.test(rel) &&
+          !(items.length === 3 && items[1] === base + "benchmarks/"))
+        bad.push(u + ": benchmark crumbs " + items.join(" > "));
+      if (/^topics\/[^/]+\/$/.test(rel) &&
+          !(items.length === 3 && items[1] === base + "topics/"))
+        bad.push(u + ": topic crumbs " + items.join(" > "));
+      const ds = jsonld(h).find((b) => b["@type"] === "Dataset");
+      if (ds && /restricted|request access|requires registration|login\/subscription/i.test(ds.description || "") &&
+          ds.isAccessibleForFree === true)
+        bad.push(u + ": gated dataset claims isAccessibleForFree");
+      if (ds && /CC0/.test(h) && ds.license === "CC0 1.0")
+        bad.push(u + ": CC0 1.0 licence not mapped to its URL");
+    }
+    const home = read(L.prefix + "index.html");
+    if (!home.includes('<a href="./data.json">data.json</a>') || home.includes("[data.json]"))
+      bad.push(L.code + ": noscript data.json link is not a real anchor");
+  }
+  // Named cases from the audit, checked directly so a rename cannot
+  // silently drop the coverage above.
+  const lidc = jsonld(read("datasets/lidc-realpairs/index.html"))
+    .find((b) => b["@type"] === "Dataset") || {};
+  if (lidc.isAccessibleForFree !== false)
+    bad.push("LIDC-RealPairs isAccessibleForFree=" + lidc.isAccessibleForFree);
+  const cc0 = jsonld(read("datasets/ct-cmm-benchmark/index.html"))
+    .find((b) => b["@type"] === "Dataset") || {};
+  if (cc0.license !== "https://creativecommons.org/publicdomain/zero/1.0/")
+    bad.push("CT-CMM CC0 licence=" + cc0.license);
+  ok("benchmark/topic crumbs, gated access, CC0 URL, noscript link",
+     bad.length === 0, bad.slice(0, 5).join("; ") || "all pages");
+}
+
+/* CT-011: every topic link in the READMEs must resolve. "other" and
+   "related" have no hub page (build_site.TOPIC_SKIP), so the README grid
+   links them to the homepage ?topic= filter; a /topics/<id>/ link whose
+   page was never built is a 404 shipped in both languages. */
+{
+  const bad = [];
+  for (const readme of ["README.md", "README.zh-CN.md"]) {
+    const text = fs.readFileSync(path.join(REPO, readme), "utf8");
+    const re = /computedtomography\.org\/(zh\/)?topics\/([a-z0-9-]+)\//g;
+    let m;
+    while ((m = re.exec(text))) {
+      const rel = (m[1] || "") + "topics/" + m[2] + "/index.html";
+      if (!fs.existsSync(path.join(SITE, rel))) bad.push(readme + " → /" + rel.replace("index.html", ""));
+    }
+    for (const id of ["other", "related"]) {
+      if (!text.includes("?topic=" + id)) bad.push(readme + " lacks ?topic=" + id + " link");
+    }
+  }
+  ok("README topic links resolve (no hub-less 404s)", bad.length === 0, bad.join("; ") || "both READMEs");
+}
+
 console.log("\nacross languages");
 ok("titles are unique per language", titles.size === LANGS.length);
 ok("descriptions are unique per language", descs.size === LANGS.length);

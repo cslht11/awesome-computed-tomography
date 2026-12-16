@@ -8,3 +8,4 @@
 # Add a line here whenever a page's slug disappears; never delete one.
 datasets/walnut-cbct/: datasets/walnut-cbct-fips-3d/        # merged into the specific FIPS record
 datasets/cbct-head-and-neck/: datasets/                     # entry replaced (its link had no CBCT)
+datasets/sharp-but-wrong-auditing-stopband-fabrication-and-dimensional-metrology-in-deep-ct-super-resolution/: datasets/sharp-but-wrong/   # slug shortened (title was 164 chars)

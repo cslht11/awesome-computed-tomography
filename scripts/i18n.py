@@ -63,7 +63,7 @@ I18N_DIR = os.path.join(ROOT, "data", "i18n")
 #: The language everything else is written in and falls back to.
 SOURCE = "en"
 
-_SECTIONS = ("topics", "toolkits", "datasets", "benchmarks", "learning", "teams")
+_SECTIONS = ("topics", "papers", "toolkits", "datasets", "benchmarks", "learning", "teams")
 
 #: ``ui.*`` keys handed to ``web/app.js`` through ``payload.ui``. These must
 #: stay unfilled: ``noMatch`` / ``showAll`` carry ``{q}`` / ``{n}`` that the
@@ -280,6 +280,11 @@ def check(overlay, topic_ids, names):
             valid[t] = set(names.get(t, ()))
 
     for section in _SECTIONS:
+        # `papers` is keyed by paper id; a caller that does not pass
+        # names["papers"] yet (scripts/build.py) must not flag every
+        # translated paper note as an orphan. build_site.py passes it.
+        if section == "papers" and "papers" not in names:
+            continue
         for k in (overlay.data.get(section) or {}):
             if k not in valid[section]:
                 problems.append("%s: %s '%s' does not exist in the English source"

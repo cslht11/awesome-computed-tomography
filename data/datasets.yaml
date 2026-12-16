@@ -555,7 +555,7 @@
   modality: micro-CT
   tasks: [reconstruction]
   license: CC BY 4.0
-  note: "**Projection only.** Raw CT data (RAW format) of granular microstructures + preview image. The record's specification fields are unfilled placeholders (voxel size, scanner, sample, reconstruction method), so usability is unverified."
+  note: "**Projection only.** Raw CT data (RAW format) of granular microstructures + preview image, companion to the GranulaX physics-guided reconstruction work (Zifan Li, China University of Geosciences (Wuhan); ICGdR 2026 programme). The record's specification fields are unfilled placeholders (voxel size, scanner, sample, reconstruction method) and no source publishing them was found, so usability is unverified."
 
 - name: Micro-CT spiders (amber)
   url: https://doi.org/10.5061/dryad.7m0cfxpv0

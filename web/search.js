@@ -24,7 +24,7 @@
  * Design notes
  * ------------
  * A library (lunr, FlexSearch, …) would be more code than this corpus needs:
- * ~450 short records fit in memory and are re-filtered per keystroke in well
+ * under a thousand short records fit in memory and are re-filtered per keystroke in well
  * under a millisecond. What actually decides result quality here is the
  * tokeniser and the ranking, and those are the parts a general-purpose library
  * gets wrong for Chinese titles.
@@ -40,7 +40,10 @@
   /* CJK ranges: Extension A, the main block, and the compatibility block.
      Anything outside these is treated as "latin" (letters, digits). */
   var HAN = "\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff";
-  var RUN = new RegExp("[a-z0-9]+|[" + HAN + "]+", "g");
+  /* A trailing "++" or "#" stays attached to a one-letter run, so "C++" and
+     "C#" are tokens in their own right instead of vanishing with the
+     one-letter rule below. */
+  var RUN = new RegExp("[a-z0-9]+(?:\\+\\+|#)?|[" + HAN + "]+", "g");
   var HAN_CHAR = new RegExp("[" + HAN + "]");
   var NON_WORD = new RegExp("[^a-z0-9" + HAN + "]", "g");
 
@@ -63,9 +66,14 @@
       .trim();
   }
 
-  /* "latin words of >= 2 chars" + "CJK unigrams and bigrams". */
+  /* "latin words of >= 2 chars" + "CJK unigrams and bigrams".
+     An arXiv-style id ("2607.14415") is fused into one token first: split at
+     the dot, its "2607" half matched every other paper from the same month,
+     so one exact id returned a handful of same-prefix strangers. Fused, the
+     id matches only itself; typing either half alone still finds it through
+     the substring fallback in matchSets(). */
   function tokenize(text) {
-    var s = fold(text);
+    var s = fold(text).replace(/(^|[^0-9])([0-9]{4})\.([0-9]{4,5})(?![0-9])/g, "$1$2$3");
     var out = [];
     var m;
     RUN.lastIndex = 0;
@@ -76,8 +84,13 @@
           out.push(run.charAt(i));
           if (i + 1 < run.length) out.push(run.substr(i, 2));
         }
-      } else if (run.length >= MIN_LATIN) {
+      } else if (/^[a-z](\+\+|#)$/.test(run)) {
         out.push(run);
+      } else {
+        /* A "++"/"#" tail on a longer run is punctuation, not part of the
+           word ("CT#" is still "ct"). */
+        run = run.replace(/(\+\+|#)$/, "");
+        if (run.length >= MIN_LATIN) { out.push(run); }
       }
     }
     return out;
@@ -91,6 +104,16 @@
     var tokens = [];
     for (var i = 0; i < raw.length; i++) {
       if (!seen[raw[i]]) { seen[raw[i]] = 1; tokens.push(raw[i]); }
+    }
+    /* A query with letters or digits but no surviving token ("R", "7") must
+       still count as a query. Returning no tokens made the three search
+       surfaces disagree: the global box said "No match", the toolkits tab
+       showed 0, and the papers tab treated it as no filter at all and showed
+       the whole list. The folded text itself becomes the token; one-letter
+       latin is not indexed (see MIN_LATIN), so it matches nothing — the same
+       nothing, everywhere. */
+    if (!tokens.length && /[a-z0-9]/.test(folded)) {
+      tokens.push(folded.replace(/\s+/g, ""));
     }
     return { text: String(text == null ? "" : text).trim(), folded: folded, tokens: tokens };
   }
@@ -156,30 +179,32 @@
     var best = 0;
     for (var i = 0; i < variants.length; i++) {
       var w = doc.map[variants[i]];
-      if (w > best) { best = w; }
+      if (w > best) { best = w; if (best >= W.title) { break; } }
     }
     /* A partial hit is real but weaker than a whole-token hit. */
     return best ? Math.max(1, best * 0.75) : 0;
   }
 
-  /* For every query token, the index keys worth trying. Latin tokens get a
-     substring fallback capped at MAX_VARIANTS so one broad token cannot make a
-     query scan the whole vocabulary; CJK uni/bigrams are already the smallest
-     useful units, so they are matched exactly. */
-  var MAX_VARIANTS = 48;
-
+  /* For every query token, the index keys worth trying as a substring
+     fallback. This runs whether or not the token itself is in the vocabulary:
+     an exact key somewhere used to disable the fallback everywhere, so
+     "mamba" missed "DenoMamba" (another record carried the bare word) and
+     "splat" missed most of the "splatting" records. weightFor() still prefers
+     an exact key and discounts a partial one, so exact hits keep their rank.
+     There is no cap on the variant list either — the old 48-variant ceiling
+     silently dropped records whose only matching key sorted past it, and the
+     vocabulary (~12k keys) is small enough to scan per token. CJK uni/bigrams
+     are already the smallest useful units, so they are matched exactly, and
+     so is a one-letter latin token: as a substring it occurs in nearly every
+     key, which would match the whole corpus ("R" returned all 967 records). */
   function matchSets(q, vocab) {
     var out = [];
     for (var i = 0; i < q.tokens.length; i++) {
       var t = q.tokens[i];
-      if (vocab[t]) { out.push(null); continue; }
-      if (HAN_CHAR.test(t)) { out.push(null); continue; }
+      if (t.length < 2 || HAN_CHAR.test(t)) { out.push(null); continue; }
       var found = [];
       for (var k in vocab) {
-        if (k.length > t.length && k.indexOf(t) >= 0) {
-          found.push(k);
-          if (found.length >= MAX_VARIANTS) { break; }
-        }
+        if (k.length > t.length && k.indexOf(t) >= 0) { found.push(k); }
       }
       out.push(found.length ? found : null);
     }
@@ -213,10 +238,12 @@
     var phrases = q.folded.split(" ");
     for (var i = 0; i < phrases.length; i++) {
       var p = phrases[i].replace(NON_WORD, "");
-      if (p.length >= 2) { set[p] = 1; }
+      /* A single ideograph is a real query ("稀" matches hundreds of
+         records), so it is worth marking; a single latin letter is not. */
+      if (p.length >= 2 || HAN_CHAR.test(p)) { set[p] = 1; }
     }
     for (var j = 0; j < q.tokens.length; j++) {
-      if (q.tokens[j].length >= 2) { set[q.tokens[j]] = 1; }
+      if (q.tokens[j].length >= 2 || HAN_CHAR.test(q.tokens[j])) { set[q.tokens[j]] = 1; }
     }
     var out = [];
     for (var k in set) { out.push(k); }
@@ -315,7 +342,7 @@
     return String(url || "").replace(/^[a-z]+:\/\//i, "").split("/")[0];
   }
 
-  /* An arXiv id is worth searching for in its own right — 151 of the papers
+  /* An arXiv id is worth searching for in its own right — over 150 of the papers
      link to one — but only as the bare id. Indexing the whole URL would let
      every other number in it (a record id, a version) match too, which is how
      typing one id used to land on an unrelated record. It goes in `meta`, not
@@ -354,13 +381,17 @@
         title: plain(p.title),
         abbr: p.abbr,
         meta: join([p.venue, p.year, topics, p.preprint ? "preprint" : "",
-                    arxivIds(links.paper, links.project, links.code)]),
+                    arxivIds(links.paper, links.project, links.code, links.data)]),
         /* Everything below the fields above still has to be findable: the
-           landmark note, and the link host so "github" or "arxiv" narrows.
-           These used to arrive pre-joined as a `_q` blob from the exporter;
-           building it here instead keeps one source of truth and drops ~68k
-           characters of duplicated payload (payload schema 2). */
-        body: join([p.note, p.note_zh, hostOf(links.paper || links.project || links.code)])
+           landmark note, and every link host so "github" or "arxiv" narrows.
+           All hosts, not just the first link's: the paper link is usually a
+           DOI, so indexing only its host hid the code link and "github"
+           found 3 of the 192 papers that link there. These used to arrive
+           pre-joined as a `_q` blob from the exporter; building it here
+           instead keeps one source of truth and drops ~68k characters of
+           duplicated payload (payload schema 2). */
+        body: join([p.note, p.note_zh].concat(
+          Object.keys(links).map(function (k) { return hostOf(links[k]); })))
       };
     }
 

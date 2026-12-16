@@ -19,10 +19,17 @@
       return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     } catch (e) { return "light"; }
   }
+  function syncPressed() {
+    var b = document.getElementById("theme");
+    if (b) b.setAttribute("aria-pressed", String(current() === "dark"));
+  }
   function set(v) {
     root.setAttribute("data-theme", v);
     try { localStorage.setItem(KEY, v); } catch (e) {}
+    syncPressed();
   }
+  /* The button does not exist yet when this head script runs. */
+  document.addEventListener("DOMContentLoaded", syncPressed);
   try {
     var saved = localStorage.getItem(KEY);
     if (saved) root.setAttribute("data-theme", saved);
@@ -44,7 +51,12 @@
    — visible on every language switch. app.js keeps this attribute in sync. */
 (function () {
   var m = /[?&]tab=([a-z]+)/.exec(location.search);
-  if (m && m[1] !== "papers") document.documentElement.setAttribute("data-tab", m[1]);
+  /* Whitelist, not just shape: html[data-tab] hides the Papers panel in
+     CSS, so an unknown value (?tab=bogus) matched no panel and left the
+     page blank until app.js ran — forever, if app.js was blocked. An
+     unknown tab simply falls back to Papers. */
+  var KNOWN = ["toolkits", "datasets", "benchmarks", "learning", "teams", "graph"];
+  if (m && KNOWN.indexOf(m[1]) !== -1) document.documentElement.setAttribute("data-tab", m[1]);
 })();
 </script>
 
@@ -59,8 +71,9 @@
       <input id="gq" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="{{UI_SEARCH}}" autocomplete="off" spellcheck="false" aria-label="{{UI_SEARCH_WHOLE_ARIA}}" aria-controls="gres" aria-expanded="false">
       <kbd class="gkbd">/</kbd>
       <div id="gres" class="gres" role="listbox" hidden></div>
+      <span id="gres-status" class="sr-only" aria-live="polite"></span>
     </div>
-    <button type="button" id="theme" class="icon-btn" aria-label="{{UI_THEME_ARIA}}" title="{{UI_THEME_TITLE}}">
+    <button type="button" id="theme" class="icon-btn" aria-pressed="false" aria-label="{{UI_THEME_ARIA}}" title="{{UI_THEME_TITLE}}">
       <svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="18.7" y2="5.3"/></g></svg>
     </button>
@@ -73,12 +86,12 @@
       <button type="button" id="drawer-close" class="drawer-close" aria-label="{{UI_DRAWER_CLOSE}}">×</button>
       <div class="tablist" role="tablist" aria-label="{{UI_SECTIONS_ARIA}}">
       <button type="button" role="tab" id="tab-papers" aria-controls="panel-papers" data-tab="papers" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>{{UI_TAB_PAPERS}}</button>
-      <button type="button" role="tab" id="tab-toolkits" aria-controls="panel-toolkits" data-tab="toolkits" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>{{UI_TAB_TOOLKITS}}</button>
-      <button type="button" role="tab" id="tab-datasets" aria-controls="panel-datasets" data-tab="datasets" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>{{UI_TAB_DATASETS}}</button>
-      <button type="button" role="tab" id="tab-benchmarks" aria-controls="panel-benchmarks" data-tab="benchmarks" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M12 20V5M17 20v-5"/></svg>{{UI_TAB_BENCHMARKS}}</button>
-      <button type="button" role="tab" id="tab-learning" aria-controls="panel-learning" data-tab="learning" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>{{UI_TAB_LEARNING}}</button>
-      <button type="button" role="tab" id="tab-teams" aria-controls="panel-teams" data-tab="teams" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>{{UI_TAB_TEAMS}}</button>
-      <button type="button" role="tab" id="tab-graph" aria-controls="panel-graph" data-tab="graph" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.3"/><circle cx="18.5" cy="8.5" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/><path d="M7.6 6.8l8.5 1.2M6.4 8.1l2 7.5M16.9 10.4l-5.6 5.7"/></svg>{{UI_TAB_GRAPH}}</button>
+      <button type="button" role="tab" id="tab-toolkits" aria-controls="panel-toolkits" data-tab="toolkits" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>{{UI_TAB_TOOLKITS}}</button>
+      <button type="button" role="tab" id="tab-datasets" aria-controls="panel-datasets" data-tab="datasets" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>{{UI_TAB_DATASETS}}</button>
+      <button type="button" role="tab" id="tab-benchmarks" aria-controls="panel-benchmarks" data-tab="benchmarks" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V12M12 20V5M17 20v-5"/></svg>{{UI_TAB_BENCHMARKS}}</button>
+      <button type="button" role="tab" id="tab-learning" aria-controls="panel-learning" data-tab="learning" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/></svg>{{UI_TAB_LEARNING}}</button>
+      <button type="button" role="tab" id="tab-teams" aria-controls="panel-teams" data-tab="teams" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></svg>{{UI_TAB_TEAMS}}</button>
+      <button type="button" role="tab" id="tab-graph" aria-controls="panel-graph" data-tab="graph" aria-selected="false" tabindex="-1"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.3"/><circle cx="18.5" cy="8.5" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/><path d="M7.6 6.8l8.5 1.2M6.4 8.1l2 7.5M16.9 10.4l-5.6 5.7"/></svg>{{UI_TAB_GRAPH}}</button>
       </div>
       <a class="nav-ext" href="./topics/"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg>{{UI_FOOT_TOPICS}}</a>
       <a class="nav-ext" href="./guides/"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 4.8 8 4 4.5 4v15c3.5 0 6 .8 7.5 2.5C13.5 19.8 16 19 19.5 19V4c-3.5 0-6 .8-7.5 2.5zM12 6.5v15"/></svg>{{UI_FOOT_GUIDES}}</a>
@@ -122,7 +135,7 @@
       </select></label>
       <span id="sort-help" class="sort-help" hidden></span>
       <span class="spacer"></span>
-      <span class="countbar"><span id="qtag" class="qtag" hidden></span><strong id="count">{{N_PAPERS}}</strong>&nbsp;{{UI_COUNT_OF}} {{N_PAPERS}} <button type="button" id="reset" class="link-btn">{{UI_LABEL_RESET}}</button><button type="button" id="share" class="link-btn">{{UI_LABEL_SHARE}}</button></span>
+      <span class="countbar"><span id="qtag" class="qtag" hidden></span><strong id="count">{{N_PAPERS}}</strong><span id="result-status" class="sr-only" aria-live="polite"></span>&nbsp;{{UI_COUNT_OF}} {{N_PAPERS}} <button type="button" id="reset" class="link-btn">{{UI_LABEL_RESET}}</button><button type="button" id="share" class="link-btn">{{UI_LABEL_SHARE}}</button></span>
     </div>
     <div id="topics" role="group" aria-label="{{UI_TOPICS_ARIA}}"></div>
     <p class="panel-intro">{{PAPERS_LEGEND}}</p>
@@ -206,7 +219,9 @@
         closeBtn = document.getElementById("drawer-close"),
         main = document.getElementById("main"),
         footer = document.querySelector("footer"),
-        bar = document.querySelector("header .bar");
+        bar = document.querySelector("header .bar"),
+        skip = document.querySelector(".skip");
+    var mq = window.matchMedia ? window.matchMedia("(max-width: 860px)") : null;
     /* A {drawer:1} history entry is on the stack for this open. Opening pushes
        one so Back closes the drawer instead of leaving the page; dismissing
        pops it again with history.back() so no extra entry is left behind. */
@@ -216,13 +231,49 @@
       if (main) main.inert = on;
       if (footer) footer.inert = on;
       if (bar) bar.inert = on;
+      if (skip) skip.inert = on;
     }
+
+    /* Closed on a phone, the drawer is only translated off-screen: its
+       links and buttons stayed in the Tab order and the accessibility
+       tree. Inert it then; on desktop the same nav is the tab row and
+       must stay live. (styles.css also visibility-hides it, for engines
+       without inert.) */
+    function syncNavInert() {
+      if (nav) nav.inert = !!(mq && mq.matches &&
+        !document.body.classList.contains("drawer-open"));
+    }
+    /* The drawer is a modal on phones: while it is open, Tab must cycle
+       inside it (main/footer/bar are inert, but the skip link and the
+       browser chrome were still reachable, and focus could leave the
+       drawer entirely). */
+    function trapTab(e) {
+      if (!document.body.classList.contains("drawer-open")) return;
+      var items = Array.prototype.filter.call(
+        nav.querySelectorAll("a[href], button"),
+        function (el) {
+          return el.tabIndex >= 0 && !el.disabled &&
+            getComputedStyle(el).display !== "none" &&
+            getComputedStyle(el).visibility !== "hidden";
+        });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      } else if (items.indexOf(document.activeElement) === -1) {
+        e.preventDefault(); first.focus();
+      }
+    }
+
 
     function set(open, opts) {
       opts = opts || {};
       var wasOpen = document.body.classList.contains("drawer-open");
       if (open === wasOpen) return;
       document.body.classList.toggle("drawer-open", open);
+      syncNavInert();
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       scrim.hidden = !open;
       setInert(open);
@@ -230,7 +281,7 @@
         try { history.pushState({ drawer: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
         if (closeBtn) closeBtn.focus();
       } else {
-        if (btn) btn.focus();
+        if (btn && !opts.noFocus && mq && mq.matches) btn.focus();
         /* viaLink: a drawer tab or link was picked; the tab switch already
            cleared the marker with replaceState (app.js writeUrl), and a link
            is handled by clearMarker below, so there is nothing to pop.
@@ -311,7 +362,22 @@
         if (a) goLink(a, e);
       }
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") set(false);
+      else if (e.key === "Tab") trapTab(e);
+    });
+    /* Crossing to desktop width with the drawer open used to strand the
+       page: menu and close button are display:none there, the scrim is
+       gone, but main/footer/bar stayed inert. Close it instead. */
+    function onViewportChange() {
+      if (mq && !mq.matches && document.body.classList.contains("drawer-open")) {
+        set(false, { noFocus: true });
+      }
+      syncNavInert();
+    }
+    if (mq && mq.addEventListener) mq.addEventListener("change", onViewportChange);
+    window.addEventListener("resize", onViewportChange);
+    syncNavInert();
   })();
 </script>
 <script>
@@ -366,6 +432,20 @@
     var OPEN_MIN = 2;
 
     var cur = [], sel = -1, nPapers = 0;
+    var status = document.getElementById("gres-status");
+    var IS_ZH = document.documentElement.lang === "zh-Hans";
+
+    /* Drop every trace of the previous query's results. Hiding the
+       dropdown alone left cur/sel/nPapers and the old DOM in place, so
+       Enter on a cleared box still opened the stale selected row, and
+       aria-expanded stayed true. */
+    function clearResults() {
+      cur = []; sel = -1; nPapers = 0;
+      res.innerHTML = ""; res.hidden = true;
+      box.setAttribute("aria-expanded", "false");
+      box.removeAttribute("aria-activedescendant");
+      if (status) status.textContent = "";
+    }
 
     function render() {
       var text = box.value.trim();
@@ -373,7 +453,8 @@
       sel = -1;
       nPapers = 0;
       for (var i = 0; i < cur.length; i++) { if (cur[i].item.k === "papers") { nPapers++; } }
-      if (!text) { res.hidden = true; box.setAttribute("aria-expanded", "false"); return; }
+      box.removeAttribute("aria-activedescendant");
+      if (!text) { clearResults(); return; }
       var terms = S.terms(text);
       /* Papers first in the dropdown (stable within each kind): the box is
          mostly used to find papers, and a team row used to outrank them.
@@ -383,7 +464,7 @@
       });
       var html = shown.slice(0, 8).map(function (h, n) {
         var it = h.item, sub = subtitle(it);
-        return '<a role="option" class="gr" data-i="' + n + '" href="' + esc(urlOf(it) || "#") + '" target="_blank" rel="noopener">' +
+        return '<a role="option" id="gres-opt-' + n + '" aria-selected="false" class="gr" data-i="' + n + '" href="' + esc(urlOf(it) || "#") + '" target="_blank" rel="noopener">' +
           '<span class="gk">' + KIND[it.k] + '</span><span class="gt">' + S.markHtml(it.rec.title, terms, esc) + '</span>' +
           (sub ? '<span class="gs">' + esc(sub) + '</span>' : "") + '</a>';
       }).join("");
@@ -395,39 +476,85 @@
         html += '<button type="button" class="gall">' + esc(tf(showKey, showFb, { n: nPapers })) + '</button>';
       }
       res.innerHTML = html; res.hidden = false; box.setAttribute("aria-expanded", "true");
-      var all = res.querySelector(".gall"); if (all) all.addEventListener("mousedown", function (e) { e.preventDefault(); commit(); });
+      if (status) {
+        status.textContent = cur.length
+          ? (IS_ZH ? cur.length + " \u6761\u7ed3\u679c" : cur.length + " results")
+          : tf("noMatch", "No match for \u201c{q}\u201d", { q: text });
+      }
+      var all = res.querySelector(".gall");
+      if (all) {
+        /* mousedown for the mouse (it must win against the blur timer),
+           click for the keyboard: a button reached by Tab and pressed
+           with Enter/Space fires click only, and used to do nothing.
+           The guard keeps the mouse's mousedown+click pair to one commit. */
+        var committed = false;
+        var go = function (e) { e.preventDefault(); if (!committed) { committed = true; commit(); } };
+        all.addEventListener("mousedown", go);
+        all.addEventListener("click", go);
+      }
     }
     function commit(tabName) {
       var text = box.value.trim();
       var tab = document.querySelector('#tabs [data-tab="' + (tabName || "papers") + '"]'); if (tab) tab.click();
       q.value = text; q.dispatchEvent(new Event("input"));
       tag.hidden = !text; tag.textContent = text ? "\u201c" + text + "\u201d" : "";
-      res.hidden = true; box.blur();
+      clearResults(); box.blur();
       var panel = document.getElementById("panel-" + (tabName || "papers"));
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function move(d) {
+      flush();
       var opts = res.querySelectorAll(".gr"); if (!opts.length) return;
       sel = (sel + d + opts.length) % opts.length;
-      opts.forEach(function (o, i) { o.classList.toggle("on", i === sel); });
+      opts.forEach(function (o, i) {
+        o.classList.toggle("on", i === sel);
+        o.setAttribute("aria-selected", String(i === sel));
+      });
+      box.setAttribute("aria-activedescendant", opts[sel].id);
     }
     // NB: not `var t` — that would shadow the t() string helper above, and the
     // first keystroke (which turns `t` into a timer id) would make the next
     // render() throw. Named `timer` so the two can never collide.
-    var timer; box.addEventListener("input", function () {
-      clearTimeout(timer);
+    var timer = null;
+    /* Run a pending debounced render now. Enter (and the arrow keys)
+       must act on the text in the box, not on the previous query's
+       results, which is what happened inside the 80 ms window. */
+    function flush() {
+      if (timer) { clearTimeout(timer); timer = null; render(); }
+    }
+    box.addEventListener("input", function () {
+      clearTimeout(timer); timer = null;
+      /* The old results no longer describe the text: invalidate the
+         selection and the counts at once, so nothing stale can be
+         acted on before the debounced render lands. */
+      sel = -1; cur = []; nPapers = 0;
+      box.removeAttribute("aria-activedescendant");
       // Clearing the box also clears the committed filter (otherwise the
       // old query keeps filtering the list with a stale ?q= in the URL).
-      if (!box.value.trim()) { q.value = ""; q.dispatchEvent(new Event("input")); tag.hidden = true; res.hidden = true; return; }
-      timer = setTimeout(render, 80);
+      if (!box.value.trim()) { q.value = ""; q.dispatchEvent(new Event("input")); tag.hidden = true; clearResults(); return; }
+      timer = setTimeout(function () { timer = null; render(); }, 80);
     });
     box.addEventListener("focus", function () { if (box.value.trim()) render(); });
-    box.addEventListener("blur", function () { setTimeout(function () { res.hidden = true; }, 150); });
+    box.addEventListener("blur", function (e) {
+      /* Focus moving into the dropdown (e.g. Tab to "Show all") is not
+         leaving the combobox. */
+      if (e.relatedTarget && res.contains(e.relatedTarget)) return;
+      setTimeout(function () {
+        if (res.contains(document.activeElement)) return;
+        res.hidden = true;
+        box.setAttribute("aria-expanded", "false");
+        box.removeAttribute("aria-activedescendant");
+        sel = -1;
+      }, 150);
+    });
     box.addEventListener("keydown", function (e) {
+      if (e.isComposing || e.keyCode === 229) return; // IME candidate confirmation
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
       else if (e.key === "Enter") {
         e.preventDefault();
+        flush();
+        if (!box.value.trim()) return;
         var o = res.querySelectorAll(".gr")[sel];
         // An explicitly selected row opens; otherwise filter the paper list when
         // the query found papers, and fall back to the best match when it did
@@ -450,7 +577,8 @@
         else if (cur.length && cur[0].s >= OPEN_MIN) { window.open(urlOf(cur[0].item) || "#", "_blank", "noopener"); }
         else { commit(); }
       } else if (e.key === "Escape") {
-        res.hidden = true;
+        clearTimeout(timer); timer = null;
+        clearResults();
         // Clear the committed filter too. The browser's native Escape-clear
         // of a search input is unreliable here — the blur below can suppress
         // the input event it fires — so do it explicitly; otherwise the box
@@ -463,7 +591,10 @@
         box.blur();
       }
     });
-    document.getElementById("reset").addEventListener("click", function () { box.value = ""; tag.hidden = true; });
+    document.getElementById("reset").addEventListener("click", function () {
+      box.value = ""; tag.hidden = true;
+      clearTimeout(timer); timer = null; clearResults();
+    });
     window.addEventListener("load", function () {
       if (q.value) { box.value = q.value; tag.hidden = false; tag.textContent = "\u201c" + q.value + "\u201d"; }
     });

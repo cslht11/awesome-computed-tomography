@@ -118,6 +118,8 @@ def _fr_subset(x, y, present, moving, pairs, degree, iterations, width,
     repulsion overwhelms its few attractions and the layout explodes
     out of the frame.
     """
+    if not present or not moving:
+        return
     pos_of = dict((g, i) for i, g in enumerate(present))
     lx = [x[g] for g in present]
     ly = [y[g] for g in present]

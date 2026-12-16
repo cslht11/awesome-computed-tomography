@@ -1366,7 +1366,8 @@
   venue: "TIP"
   topics: [related]
   paper: "https://doi.org/10.1109/TIP.2025.3644795"
-  note: "A degradation-aware prompted transformer using spatially compact prompts with optimal-transport regularization and prompt-routed experts, validated on MRI, CT, and PET; code repo is a placeholder."
+  code: "https://github.com/weijinbao1998/DaPT"
+  note: "A degradation-aware prompted transformer using spatially compact prompts with optimal-transport regularization and prompt-routed experts, validated on MRI, CT, and PET."
 
 - id: "tat"
   abbr: "TAT"

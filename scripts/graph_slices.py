@@ -176,8 +176,11 @@ def build_slices(graph):
             if len(core) >= CAP:
                 break
             core.add(a)
+        # The topic node itself always ships on its own slice, even
+        # when the topic has no papers yet: dropping it would leave
+        # an empty slice and lose the topic from its own page.
         out["topic/" + tid] = _drop_isolates(
-            _induced(nodes_by_id, core, edges))
+            _induced(nodes_by_id, core, edges), keep_isolated=[tnode])
 
     # Belt and braces: the trim above makes an isolate impossible,
     # and a future composition rule that reintroduced one should
@@ -193,6 +196,9 @@ def build_slices(graph):
             # only a paper with no edge would be a bug.
             bad = [nid for nid in bad
                    if not nid.startswith(("dataset:", "benchmark:"))]
+        if name.startswith("topic/"):
+            # An empty topic's own node ships alone by design.
+            bad = [nid for nid in bad if nid != "topic:" + name[len("topic/"):]]
         if bad:
             raise ValueError("slice %s still has isolates: %s"
                              % (name, bad[:5]))
@@ -267,6 +273,8 @@ def _pack_components(sl, pos):
     grid any more. Deterministic: ties break on node id.
     """
     comps = _components(sl)
+    if not comps:
+        return {}
 
     def bbox(c):
         xs = [pos[i][0] for i in c]
@@ -382,6 +390,8 @@ def _spread(sl, pos, rounds=5):
     or the rounds run out.
     """
     ids = [n["id"] for n in sl["nodes"]]
+    if not ids:
+        return {}
     degree = dict((nid, 0) for nid in ids)
     for s, t, _k in sl["edges"]:
         degree[s] += 1

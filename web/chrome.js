@@ -8,7 +8,9 @@
       closeBtn = document.getElementById("drawer-close"),
       main = document.getElementById("main"),
       footer = document.querySelector("footer"),
-      bar = document.querySelector("header .bar");
+      bar = document.querySelector("header .bar"),
+      skip = document.querySelector(".skip");
+  var mq = window.matchMedia ? window.matchMedia("(max-width: 860px)") : null;
   /* A {drawer:1} history entry is on the stack for this open. Opening pushes
      one so Back closes the drawer instead of leaving the page; dismissing
      pops it again with history.back() so no extra entry is left behind. */
@@ -18,6 +20,40 @@
     if (main) main.inert = on;
     if (footer) footer.inert = on;
     if (bar) bar.inert = on;
+    if (skip) skip.inert = on;
+  }
+
+  /* Closed on a phone, the drawer is only translated off-screen: its
+     links and buttons stayed in the Tab order and the accessibility
+     tree. Inert it then; on desktop the same nav is the tab row and
+     must stay live. (styles.css also visibility-hides it, for engines
+     without inert.) Keep in sync with the copy in web/index.html. */
+  function syncNavInert() {
+    if (nav) nav.inert = !!(mq && mq.matches &&
+      !document.body.classList.contains("drawer-open"));
+  }
+
+  /* The drawer is a modal on phones: while it is open, Tab must cycle
+     inside it (main/footer/bar are inert, but the skip link and the
+     browser chrome were still reachable). */
+  function trapTab(e) {
+    if (!document.body.classList.contains("drawer-open")) return;
+    var items = Array.prototype.filter.call(
+      nav.querySelectorAll("a[href], button"),
+      function (el) {
+        return el.tabIndex >= 0 && !el.disabled &&
+          getComputedStyle(el).display !== "none" &&
+          getComputedStyle(el).visibility !== "hidden";
+      });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    } else if (items.indexOf(document.activeElement) === -1) {
+      e.preventDefault(); first.focus();
+    }
   }
 
   function set(open, opts) {
@@ -25,6 +61,7 @@
     var wasOpen = document.body.classList.contains("drawer-open");
     if (open === wasOpen) return;
     document.body.classList.toggle("drawer-open", open);
+    syncNavInert();
     if (menu) menu.setAttribute("aria-expanded", String(open));
     if (scrim) scrim.hidden = !open;
     setInert(open);
@@ -32,7 +69,7 @@
       try { history.pushState({ drawer: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
       if (closeBtn) closeBtn.focus();
     } else {
-      if (menu) menu.focus();
+      if (menu && !opts.noFocus && mq && mq.matches) menu.focus();
       /* viaLink: a drawer link is navigating away; the marker is already
          cleared by clearMarker, so there is nothing to pop. fromPop: this
          close IS the popstate for a Back press, so do not go back again. */
@@ -109,7 +146,22 @@
     var a = e.target.closest ? e.target.closest("a") : null;
     if (a) goLink(a, e);
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") set(false);
+    else if (e.key === "Tab") trapTab(e);
+  });
+  /* Crossing to desktop width with the drawer open used to strand the
+     page: menu and close button are display:none there, the scrim is
+     gone, but main/footer/bar stayed inert. Close it instead. */
+  function onViewportChange() {
+    if (mq && !mq.matches && document.body.classList.contains("drawer-open")) {
+      set(false, { noFocus: true });
+    }
+    syncNavInert();
+  }
+  if (mq && mq.addEventListener) mq.addEventListener("change", onViewportChange);
+  window.addEventListener("resize", onViewportChange);
+  syncNavInert();
   /* "/" jumps to the search box, as on the homepage. */
   var gq = document.getElementById("gq");
   document.addEventListener("keydown", function (e) {

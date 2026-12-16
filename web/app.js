@@ -389,6 +389,11 @@
     listEl.textContent = "";
     listEl.appendChild(frag);
     countEl.textContent = rows.length;
+    var status = document.getElementById("result-status");
+    if (status) {
+      status.textContent = rows.length + " " + t("countOf", "of") + " " +
+        DATA.papers.length + " " + t("countPapers", "papers");
+    }
     emptyEl.hidden = rows.length !== 0;
     syncTopicCounts(rows);
   }
@@ -705,8 +710,17 @@
 
   /* Visibility only: the panel switch itself, without any rendering. */
   function showTab(name) {
-    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
-      b.setAttribute("aria-selected", String(b.dataset.tab === name));
+    /* Only real tabs: #tabs also holds the drawer close button, which has
+       no data-tab — treating it as a tab wrote aria-selected onto it and,
+       via the arrow-key handler, could select "undefined" and hide every
+       panel. An unknown name falls back to Papers for the same reason. */
+    if (!document.getElementById("panel-" + name)) { name = "papers"; }
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button[data-tab]"), function (b) {
+      var on = b.dataset.tab === name;
+      b.setAttribute("aria-selected", String(on));
+      /* Roving tabindex (tab pattern): only the selected tab is in the
+         Tab order; arrow keys move between the rest. */
+      b.tabIndex = on ? 0 : -1;
     });
     Array.prototype.forEach.call(document.querySelectorAll("section[role=tabpanel]"), function (s) {
       s.hidden = s.id !== "panel-" + name;
@@ -718,6 +732,7 @@
   }
 
   function setTab(name, push) {
+    if (!document.getElementById("panel-" + name)) { name = "papers"; }
     state.tab = name;
     showTab(name);
     if (name === "papers") {
@@ -974,7 +989,7 @@
       datasets: DATA.datasets.length, benchmarks: DATA.benchmarks.length,
       learning: DATA.learning.length, teams: (DATA.teams || []).length
     };
-    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button[data-tab]"), function (b) {
       /* No count, no badge: the graph tab has no entry count, so it used to
          show a "0" (counts[tab] || 0). Only render the badge when the tab
          actually has items. */
@@ -989,10 +1004,12 @@
       /* Arrow keys move between tabs (automatic activation, as the tab
          pattern prescribes): focus follows the key and the tab switches. */
       b.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        var tabs = Array.prototype.slice.call(document.querySelectorAll("#tabs button"));
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(e.key) === -1) return;
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("#tabs button[data-tab]"));
         var i = tabs.indexOf(b);
-        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        var next = e.key === "Home" ? tabs[0]
+          : e.key === "End" ? tabs[tabs.length - 1]
+          : tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
         e.preventDefault();
         next.focus();
         setTab(next.dataset.tab);

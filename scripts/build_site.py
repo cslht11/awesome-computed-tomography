@@ -121,6 +121,16 @@ def md_inline(text):
     """The legends in build.py are Markdown; the site needs HTML. Same words,
     so the README and the page cannot drift apart."""
     out = esc(text)
+    # Inline Markdown links ([data.json](./data.json) in the noscript
+    # string): render a real anchor. Only relative, root-relative,
+    # fragment, http(s) and mailto targets link; anything else stays text.
+    def _link(m):
+        label, target = m.group(1), m.group(2)
+        if re.match(r"^(?:https?://|mailto:|\./|\.\./|/|#)", target):
+            ext = ' target="_blank" rel="noopener"' if target.startswith(("http://", "https://")) else ""
+            return '<a href="%s"%s>%s</a>' % (target, ext, label)
+        return m.group(0)
+    out = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", _link, out)
     out = out.replace("`", "\x00")
     out = re.sub(r"\x00([^\x00]+)\x00", r"<code>\1</code>", out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
@@ -1016,7 +1026,7 @@ def render_topic_links(payload, current, root):
     return "<ul>\n" + "\n".join(items) + "\n</ul>"
 
 
-def head_extra_topic(cfg, base, langs, entry, tid, title, desc, payload):
+def head_extra_topic(cfg, base, langs, entry, tid, title, desc, payload, ov=None):
     """hreflang alternates + og + JSON-LD for one topic page."""
     desc = desc_short(desc, entry["code"])
     default = i18n.default_language(langs)
@@ -1047,7 +1057,12 @@ def head_extra_topic(cfg, base, langs, entry, tid, title, desc, payload):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": cfg["title"], "item": home},
-            {"@type": "ListItem", "position": 2, "name": topic["name"], "item": url},
+            # The visible breadcrumb is Home / Topics / <topic>; the
+            # JSON-LD must carry the same middle level (/topics/).
+            {"@type": "ListItem", "position": 2,
+             "name": ov.ui("footTopics", "Topics") if ov else "Topics",
+             "item": home + "topics/"},
+            {"@type": "ListItem", "position": 3, "name": topic["name"], "item": url},
         ],
     }
     coll = {
@@ -1603,12 +1618,13 @@ def _asset_version(rel):
 def _datasets_note(ov, sl, payload_en):
     """The datasets slice's honesty line, as HTML for under its intro.
 
-    The slice ships only resources with a recorded link to a paper
-    (scripts/graph_slices.py drops the rest), so the page says how
-    many that is out of the library's totals and points at the
-    datasets-and-benchmarks directory for everything else. Counts
-    come from the (trimmed) slice itself, so the line cannot drift
-    from what the graph actually shows.
+    Every dataset and benchmark ships on the slice (datasets are
+    never filtered by paper quality; scripts/graph_slices.py keeps
+    resource isolates), so shown == total and the line states the
+    totals and points at the datasets-and-benchmarks directory.
+    Counts come from the slice itself, so the line cannot drift
+    from what the graph actually shows. (The ui.graphDatasetsNote /
+    graphDatasetsDesc wording lives in data/i18n/*.yaml.)
     """
     types = Counter(n["t"] for n in sl["nodes"])
     note = esc(ov.ui("graphDatasetsNote", ""))
@@ -1851,6 +1867,8 @@ def load_config():
 
 
 def resolve_base(cfg, cli_url):
+    if cli_url:
+        cfg["_url_from_cli"] = True
     url = (cli_url or cfg.get("url") or "").strip()
     if not url:
         repo = cfg.get("repo") or ""
@@ -1938,15 +1956,18 @@ def main():
     }
 
     # The page bodies live in data/i18n so a translation can replace a whole
-    # page. web/pages/ is still the maintainers' copy of the English; say so
-    # loudly if the two ever drift apart instead of silently serving one.
+    # page; data/i18n/en.yaml `pages.*` is what the build serves, and
+    # web/pages/ is the maintainers' copy of the English. Drift between
+    # the two fails the build: a printed note that always fires is a note
+    # nobody reads, and the copy silently stops being the page.
     src_en = i18n.load(i18n.SOURCE)
     for name in PAGES:
         disk = re.sub(r"<!-- (title|description): .*? -->\n", "",
                       read(os.path.join(WEB, "pages", name + ".html"))).strip("\n")
         if disk.strip() != (src_en.page(name) or "").strip():
-            print("  note: web/pages/%s.html and data/i18n/en.yaml `pages.%s` "
-                  "differ; the build uses the yaml copy" % (name, name))
+            sys.exit("web/pages/%s.html and data/i18n/en.yaml `pages.%s` "
+                     "differ; sync the two (the build serves the yaml copy)"
+                     % (name, name))
 
     tpl = read(os.path.join(WEB, "page.html"))
     index_tpl = read(os.path.join(WEB, "index.html"))
@@ -1999,6 +2020,24 @@ def main():
         for x in g_problems:
             print("  -", x)
         sys.exit(1)
+    # i18n orphan check, papers included (keyed by paper id): a
+    # translation for a renamed/dropped entry silently stops applying,
+    # so it fails here. scripts/build.py runs the same check without
+    # the papers section until it passes names["papers"].
+    _orphan_names = dict((t, [r["name"] for r in payload_en[t]])
+                         for t in ("toolkits", "datasets", "benchmarks", "learning"))
+    _orphan_names["papers"] = [p["id"] for p in payload_en["papers"]]
+    _orphan_names["teams"] = [t["id"] for t in payload_en["teams"]]
+    _orphan_problems = []
+    for _e in langs:
+        _orphan_problems.extend(i18n.check(
+            i18n.load(_e["code"]),
+            [t["id"] for t in payload_en["topics"]], _orphan_names))
+    if _orphan_problems:
+        print("I18N ORPHAN CHECK FAILED:")
+        for x in _orphan_problems:
+            print("  -", x)
+        sys.exit(1)
     other = next((e["code"] for e in langs if e["code"] != i18n.SOURCE),
                  i18n.SOURCE)
     graph = graph_mod.build_graph(
@@ -2012,6 +2051,14 @@ def main():
             print("  -", x)
         sys.exit(1)
     graph_slices = graph_slices_mod.build_slices(graph)
+    # A payload topic with no graph node (empty topic) still gets its
+    # slice page below, which indexes graph_slices by topic id: fill
+    # any missing slice instead of crashing on a legal empty topic.
+    for _t in payload_en["topics"]:
+        graph_slices.setdefault("topic/" + _t["id"],
+                                {"nodes": [], "edges": [], "dropped": []})
+    graph_slices.setdefault("backbone", {"nodes": [], "edges": [], "dropped": []})
+    graph_slices.setdefault("datasets", {"nodes": [], "edges": [], "dropped": []})
     graph_slice_json = {}
     for name, sl in graph_slices.items():
         graph_slice_json[name] = graph_slices_mod.slice_json(
@@ -2415,7 +2462,7 @@ def main():
             html_ = add_to_head(html_, t_url, head_extra_topic(
                 cfg, base, langs, entry, tid,
                 "%s \u2014 %s" % (t_title, top_for(ov, code, "title", cfg["title"])),
-                t_desc, payload))
+                t_desc, payload, ov))
             write(os.path.join(sub, "topics", tid, "index.html"), html_)
             sitemap_urls.append((t_url, "weekly", "0.6"))
 
@@ -2632,8 +2679,16 @@ def main():
     # the domain is also set in Settings -> Pages, but writing it here keeps the
     # site's own record of where it belongs beside the canonical URL it was
     # built with, so the two cannot drift apart.
-    if not cfg.get("_url_from_repo"):
+    if not cfg.get("_url_from_repo") and not cfg.get("_url_from_cli"):
         write(os.path.join(out, "CNAME"), host_of(base) + "\n")
+    else:
+        # No configured custom domain (url cleared -> github.io origin)
+        # or a temporary --url preview: a CNAME left over from an
+        # earlier build would claim a domain this build is not for,
+        # and a --url build must not mint one for the preview host.
+        _stale_cname = os.path.join(out, "CNAME")
+        if os.path.exists(_stale_cname):
+            os.remove(_stale_cname)
 
     # ------------------------------------------------------------ self-check
     # A deployment must expose exactly one origin, or search engines split the
@@ -2650,13 +2705,22 @@ def main():
         problems.append("robots.txt sitemap points elsewhere")
     if not cfg.get("_url_from_repo"):
         own_pages = "%s.github.io" % (cfg["repo"].split("/")[0] or "\x00")
-        for fname in ("index.html", "robots.txt", "sitemap.xml"):
-            if own_pages in read(os.path.join(out, fname)):
-                problems.append("our own Pages address (%s) leaked into %s of a "
-                                "custom-domain build" % (own_pages, fname))
-        cname = os.path.join(out, "CNAME")
-        if not os.path.exists(cname) or read(cname).strip() != host_of(base):
-            problems.append("CNAME is missing or does not match the configured origin")
+        # Scan the whole output tree, not just the three root files:
+        # a leak into a subpage, data.json or llms.txt splits ranking
+        # exactly the same way.
+        for dirpath, _dirs, files in os.walk(out):
+            for fname in sorted(files):
+                if not fname.endswith((".html", ".txt", ".xml", ".json")):
+                    continue
+                fp = os.path.join(dirpath, fname)
+                if own_pages in read(fp):
+                    problems.append("our own Pages address (%s) leaked into %s of a "
+                                    "custom-domain build"
+                                    % (own_pages, os.path.relpath(fp, out)))
+        if not cfg.get("_url_from_cli"):
+            cname = os.path.join(out, "CNAME")
+            if not os.path.exists(cname) or read(cname).strip() != host_of(base):
+                problems.append("CNAME is missing or does not match the configured origin")
     # ------------------------------------------------------- note translation
     # A note lives in English in data/*.yaml and may be translated in
     # data/i18n/<code>.yaml. The overlay is merged at export time, so a
@@ -2999,6 +3063,10 @@ def main():
                 # never filtered by paper quality).
                 isolates = [i for i in isolates
                             if not i.startswith(("dataset:", "benchmark:"))]
+            if name.startswith("topic/"):
+                # An empty topic's own node ships alone by design.
+                isolates = [i for i in isolates
+                            if i != "topic:" + name[len("topic/"):]]
             if "dropped" in sl and isolates:
                 problems.append("%s/%s: slice ships %d isolated nodes "
                                 "(e.g. %s)"
@@ -3109,8 +3177,8 @@ def main():
             print("  -", x)
         sys.exit(1)
 
-    total = sum(os.path.getsize(os.path.join(out, f))
-                for f in os.listdir(out) if os.path.isfile(os.path.join(out, f)))
+    total = sum(os.path.getsize(os.path.join(dirpath, f))
+                for dirpath, _dirs, files in os.walk(out) for f in files)
     # `--out` may point at another drive (H: project, C: scratch). relpath
     # raises ValueError across drives rather than returning a path, so fall
     # back to the absolute one. Same guard as export_site_data.py.

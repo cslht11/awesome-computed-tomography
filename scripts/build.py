@@ -218,6 +218,31 @@ def canonical_keys(e):
     return out
 
 
+# Paper ids minted by truncating a title slug at 60 characters, 17 of which
+# landed exactly on a hyphen. An id is a permanent URL key (SITE.md: never
+# rename one), so these stay as they are; the list exists so validate() can
+# grandfather them while rejecting any *new* id of the same shape. When
+# minting an id from a title, truncate at a word boundary instead.
+LEGACY_TRAILING_HYPHEN_IDS = frozenset([
+    "cocodiff-a-contextual-conditional-diffusion-model-for-low-",
+    "generative-modeling-in-sinogram-domain-for-sparse-view-ct-",
+    "low-dose-ct-using-denoising-diffusion-probabilistic-model-",
+    "toward-ct-equivalent-image-quality-in-low-dose-radiotherapy-",
+    "prior-adapted-progressive-time-resolved-cbct-reconstruction-",
+    "time-resolved-dynamic-cbct-reconstruction-using-prior-model-",
+    "x-grm-large-gaussian-reconstruction-model-for-sparse-view-x-",
+    "geometry-aware-diffusion-approximate-posterior-sampling-for-",
+    "mindi-3d-iterative-deep-learning-in-3d-for-sparse-view-cone-",
+    "a-ct-geometry-with-multiple-centers-of-rotation-for-solving-",
+    "accelerated-optimization-of-implicit-neural-representations-",
+    "advancing-limited-angle-ct-reconstruction-through-diffusion-",
+    "semantic-contrastive-learning-for-orthogonal-x-ray-computed-",
+    "digs-dynamic-cbct-reconstruction-using-deformation-informed-",
+    "field-of-view-extension-in-dental-cone-beam-ct-via-implicit-",
+    "diffusion-based-limited-angle-ct-reconstruction-under-noisy-",
+    "find-net-fourier-integrated-network-with-dictionary-kernels-",
+])
+
 TEAM_REGIONS = ("north-america", "europe", "asia")
 TEAM_STATUSES = ("active", "legacy")
 TEAM_INTRO_MAX = 1000
@@ -251,6 +276,15 @@ def validate(meta, papers, toolkits, datasets, benchmarks, learning, teams=None,
         if e.get("id") in seen:
             p.add(w, "duplicate id '%s'" % e["id"])
         seen.add(e.get("id"))
+        # New ids are lower-case kebab-case with no leading/trailing hyphen:
+        # a trailing hyphen is the fingerprint of a slug truncated mid-way
+        # (see LEGACY_TRAILING_HYPHEN_IDS for the grandfathered 17).
+        pid = str(e.get("id") or "")
+        if pid and pid not in LEGACY_TRAILING_HYPHEN_IDS and \
+                not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", pid):
+            p.add(w, "id '%s' must be lower-case kebab-case without a "
+                     "leading/trailing hyphen (truncate at a word boundary)"
+                     % pid)
         for t in e.get("topics") or []:
             if t not in tset:
                 p.add(w, "unknown topic '%s'" % t)
@@ -592,16 +626,28 @@ def site_url():
 SITE_URL = site_url()
 
 
+# Topics with no hub page on the site (build_site.TOPIC_SKIP): "other" is a
+# catch-all and "related" sits outside the reconstruction scope, so neither
+# gets a /topics/<id>/ page. Their README cells link to the homepage topic
+# filter instead — linking the hub URL shipped four 404s (en + zh).
+NO_HUB_TOPICS = ("other", "related")
+
+
 def render_topic_grid(papers, meta, ov, site_base, cols=3):
     # Same 3-column grid as before, but each cell now links to the topic's
     # own hub page on the site (/topics/<id>/), where the per-topic paper
     # lists live — not in the README, and not to a homepage tab filter.
+    # The NO_HUB_TOPICS above are the exception: no hub exists to link to.
     cells = []
     for t in meta["topics"]:
         n = sum(1 for e in papers if t["id"] in e["topics"])
         if n:
             nm = ov.topic(t["id"]).get("name") or t["name"]
-            cells.append("[%s](%stopics/%s/) <sub>%d</sub>" % (nm, site_base, t["id"], n))
+            if t["id"] in NO_HUB_TOPICS:
+                url = "%s?topic=%s" % (site_base, t["id"])
+            else:
+                url = "%stopics/%s/" % (site_base, t["id"])
+            cells.append("[%s](%s) <sub>%d</sub>" % (nm, url, n))
     while len(cells) % cols:
         cells.append("")
     rows = [cells[i:i + cols] for i in range(0, len(cells), cols)]
@@ -801,6 +847,7 @@ def main():
     names = dict((t, [e["name"] for e in items]) for t, items in tables.items())
     # Teams are keyed by their permanent id, not by name.
     names["teams"] = [e["id"] for e in teams]
+    names["papers"] = [e["id"] for e in papers]
     topic_ids = [t["id"] for t in meta["topics"]]
     overlays = {}
     for e in langs:
@@ -826,7 +873,7 @@ def main():
         # in data/papers.yaml but no translated note in a language overlay
         # falls back to English on that language's site. That fallback is
         # by design, so this is a statistic, not a failure — but the gap
-        # should not go unnoticed (2026-12-02: all 261 English notes had
+        # should not go unnoticed (2026-12-15: all 268 English notes had
         # a Chinese one; a regression here means new notes went untranslated).
         for e in langs:
             if e["code"] == i18n.SOURCE:

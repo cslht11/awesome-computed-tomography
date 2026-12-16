@@ -48,6 +48,7 @@ LICENSE_URLS = {
     "CC BY-NC 3.0": "https://creativecommons.org/licenses/by-nc/3.0/",
     "CC BY-NC-SA 4.0": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "CC BY-NC-ND 3.0": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
 }
 # A `license` value that is not a licence at all, just a pointer to the
 # source's own terms ("see source") or a use restriction ("research use"):
@@ -190,6 +191,27 @@ def free_access(lic):
     """True only for a plain Creative Commons licence with no access caveat."""
     lic = (lic or "").strip()
     return lic in LICENSE_URLS
+
+
+# There is no structured `access` field in data/datasets.yaml, so a gated
+# download is stated in the English note ("Access is restricted ...",
+# "Download requires registration ..."). A CC licence on such a row does
+# not make it freely accessible, so JSON-LD must not claim
+# isAccessibleForFree for it. Patterns are deliberately specific:
+# "registration" alone is a task word (image registration) in other notes.
+RESTRICTED_ACCESS_RE = re.compile(
+    r"access is restricted|restricted access|access is gated|"
+    r"controlled-access request|request access|"
+    r"download requires registration|requires? an? [^.]*login|"
+    r"login/subscription to download|files not publicly listed", re.I)
+
+
+def restricted_access(row):
+    """True when the row's licence or English note states gated access."""
+    lic = (row.get("license") or "").strip().lower()
+    if lic.startswith("restricted"):
+        return True
+    return bool(RESTRICTED_ACCESS_RE.search(row.get("note") or ""))
 
 
 # Source domain -> the organisation that created the dataset, for the
@@ -489,7 +511,8 @@ class Site(object):
         self.page_of = dict(((pg["table"], pg["name"]), pg) for pg in pages)
         self.problems = []
         self.known = set(["", DATASETS_PATH, GUIDES_PATH, "about/", "contact/",
-                          "privacy/", "changelog/"])
+                          "privacy/", "changelog/", "benchmarks/", "toolkits/",
+                          "learning/", "teams/", "topics/", "graph/"])
         self.known.update("topics/%s/" % t for t in topic_ids)
         self.known.update(pg["rel"] for pg in pages)
         self.known.update(GUIDES_PATH + g["slug"] + "/" for g in self.guides())
@@ -520,7 +543,8 @@ class Site(object):
 
     def paper_links(self, p):
         return " \u00b7 ".join(
-            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["links"][k]), k)
+            '<a href="%s" target="_blank" rel="noopener">%s</a>'
+            % (esc(p["links"][k]), esc(self.h.paper_link_label(k, self.code)))
             for k in self.h.PAPER_LINK_LABELS if p["links"].get(k))
 
     def note(self, pg):
@@ -726,8 +750,12 @@ class Site(object):
                 ds["creator"] = {"@type": "Organization", "name": creator}
             if license_known(r_en.get("license")):
                 ds["license"] = license_url(r_en["license"]) or r_en["license"]
-                if free_access(r_en["license"]):
-                    ds["isAccessibleForFree"] = True
+            if restricted_access(r_en):
+                # Gated download (see restricted_access): say so plainly
+                # instead of letting the CC licence imply free access.
+                ds["isAccessibleForFree"] = False
+            elif free_access(r_en.get("license")):
+                ds["isAccessibleForFree"] = True
             # No licence recorded: omit `license` entirely. The source
             # URL is not a licence, and a homepage/paper URL in its
             # place fails Schema validation.
@@ -740,8 +768,13 @@ class Site(object):
                                "name": re.sub(r"\$([^$]+)\$", r"\1", self.papers[i]["title"]),
                                "url": self.h.paper_url(self.papers[i]),
                                "datePublished": str(self.papers[i]["year"])} for i in pg["cite"]]
-        crumbs = crumbs_ld([(self.home_name, home), (self.s["indexCrumb"], home + DATASETS_PATH),
-                            (pg["name"], url)])
+        # Mirror the visible breadcrumb in resource_body(): benchmarks
+        # crumb through /benchmarks/, datasets through the combined index.
+        if pg["table"] == "benchmarks":
+            mid = (self.s["benchmarks"], home + "benchmarks/")
+        else:
+            mid = (self.s["indexCrumb"], home + DATASETS_PATH)
+        crumbs = crumbs_ld([(self.home_name, home), mid, (pg["name"], url)])
         urls, xdef = self.lang_urls(pg["rel"])
         return head_bits(urls, self.entry, xdef, url, title, desc, [crumbs, ds],
                          self.base, self.langs, self.home_name, self.beacon)
@@ -878,7 +911,9 @@ class Site(object):
             for item in tp.get("start") or []:
                 p = self.papers[item["id"]]
                 why = (item.get(self.code) or item.get("en") or "").strip()
-                code = (' \u00b7 <a href="%s" target="_blank" rel="noopener">code</a>' % esc(p["links"]["code"])
+                code = (' \u00b7 <a href="%s" target="_blank" rel="noopener">%s</a>'
+                        % (esc(p["links"]["code"]),
+                           esc(self.h.paper_link_label("code", self.code)))
                         if p["links"].get("code") else "")
                 rows.append([self.ext(self.h.paper_url(p), self.h.paper_label(p)) + code,
                              self.venue(p), str(p["year"]), esc(why)])

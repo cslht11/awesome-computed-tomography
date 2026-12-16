@@ -13,6 +13,17 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2026-12-16 — Read-only audit fixes: interaction, search, graph and build hardening
+
+### Fixed
+
+- **Tab/drawer selector pollution**: the drawer close button was treated as a tab, so ArrowLeft on Papers hid every panel and wrote `?tab=undefined`; selectors now require `data-tab`, unknown tabs fall back to Papers, and an invalid `?tab=` deep link no longer blanks the page when app.js is blocked.
+- **Global search stale results**: clearing or retyping no longer leaves a selectable old result that Enter could open; IME composition Enter is no longer intercepted.
+- **Mobile and accessibility**: search dropdown and header no longer overflow at small widths; the drawer traps focus, stays out of the tab order when closed, and clears `inert` across the 860px breakpoint; header focus ring and graph type badges now meet contrast requirements; combobox/tablist ARIA state completed.
+- **Search accuracy**: arXiv ids match exactly (one result, not same-prefix papers); `github` finds every paper with a GitHub link; `C++`/`C#`/single-letter queries behave consistently; single-character CJK queries highlight; substring fallback no longer drops variants.
+- **Content and structured data**: README topic links for Other/Related no longer 404; a corrupted DDDM summary was rewritten; DaPT gained its now-real code link; benchmark/topic JSON-LD breadcrumbs match the visible ones; restricted datasets are no longer marked free to access; CC0 1.0 maps to its licence URL; the no-JS note renders a real data.json link; the datasets graph text now states that unlinked resources appear as unconnected nodes.
+- **Graph and build**: graph search is case-insensitive and disambiguates same-name nodes; graph builds are deterministic across hash seeds; empty/isolated graph slices no longer crash the build; the standalone JSON export matches the full build; About source drift now fails the build; Chinese detail pages use Chinese link labels; i18n orphan checks cover papers; stale CNAME handling, origin-leak scanning and site-size reporting fixed.
+
 ## 2026-12-02 — Audit fixes batch B: repository rules, data corrections, site fixes, Chinese notes
 
 ### Added

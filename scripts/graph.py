@@ -418,7 +418,7 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
     # ------------------------------------------------------------ papers
     venue_counts = Counter(p["venue"] for p in papers if p.get("venue"))
     venues = set(v for v, n in venue_counts.items() if n >= VENUE_MIN_PAPERS)
-    for v in venues:
+    for v in sorted(venues):
         node("venue:" + v, "venue", v, meta={"count": venue_counts[v]})
 
     starts = defaultdict(set)      # topic id -> paper ids it picks as starters
@@ -638,7 +638,7 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
         included = set(k for k, n in counts.items()
                        if n >= AUTHOR_MIN_PAPERS or k in team_of
                        or norm_person(names[k]) in pi_names)
-        for key in included:
+        for key in sorted(included):
             meta = {"papers": counts[key]}
             oa_url = None
             if key in oa_ids:

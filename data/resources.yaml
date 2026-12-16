@@ -64,6 +64,9 @@ datasets:
     short: "FleX-ray Walnut CBCT Collection"
   "Carved cheese (FIPS)":
     slug: carved-cheese
+  "Sharp but Wrong? Auditing Stopband Fabrication and Dimensional Metrology in Deep CT Super-Resolution":
+    slug: sharp-but-wrong
+    short: "Sharp but Wrong?"
 
 benchmarks:
   "AAPM CT-MAR Grand Challenge":

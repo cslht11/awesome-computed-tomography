@@ -247,7 +247,7 @@ ddcl: >-
   Sparse-view CT images from filtered back-projection suffer from artifacts and noise. This paper proposes a dual-domain closed-loop learning network coupling projection-to-image and image-to-projection mappings, while only the first mapping runs at inference, so inference time and hardware needs do not increase.
 
 dddm: >-
-  <p> A new deep-learning approach, dual-domain diffu?sion model (DDDM), is proposed for sparse-view CT reconstruc?tion, which is composed of a sinogram upgrading module (SUM) and an image refining module (IRM) connected in series. We release our code at: https://github.com/YC-Markus/code-for-DDDM. </p>
+  DDDM is a dual-domain diffusion model for sparse-view CT reconstruction, chaining a sinogram upgrading module (SUM) with an image refining module (IRM). SUM learns to reverse the degradation caused by successive down-sampling of scanning views, upgrading sparse-view sinograms step by step; IRM then applies an improved denoising diffusion framework, with a skip connection from the original sparse-view sinogram, to remove remaining artifacts and restore image details.
 
 deacnn: >-
   This paper proposes a unified CNN denoising framework for low-dose CT that encodes anatomical prior information from different body sites through an anatomical prior fusion module and a spatial attention mechanism, improving denoising across multiple anatomical sites with a single network.

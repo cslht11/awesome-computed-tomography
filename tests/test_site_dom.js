@@ -516,6 +516,158 @@ async function testDrawer() {
   win.close();
 }
 
+/* Audit regressions CT-001/002/004/008/009: tab/drawer selector
+   pollution, stale global-search results, drawer focus, bogus ?tab=,
+   and combobox/tablist/theme accessibility wiring. */
+async function testAuditFixes() {
+  console.log("\n[audit] CT-001/002/008/009 homepage");
+  const dom = await openPage("index.html");
+  const win = dom.window, doc = win.document;
+  const opened = [];
+  win.open = (u) => { opened.push(u); return null; };
+  win.Element.prototype.scrollIntoView = function () {};
+
+  /* CT-001: #drawer-close is not a tab. ArrowLeft from Papers wraps to
+     Graph (it used to select the close button's undefined data-tab and
+     hide every panel), and showTab never writes aria-selected onto it. */
+  ok("CT-001 drawer-close carries no aria-selected",
+    !doc.getElementById("drawer-close").hasAttribute("aria-selected"));
+  const papers = doc.querySelector('#tabs button[data-tab="papers"]');
+  papers.focus();
+  papers.dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+  ok("CT-001 ArrowLeft from Papers wraps to Graph, panel visible",
+    doc.documentElement.getAttribute("data-tab") === "graph" &&
+    doc.getElementById("panel-graph").hidden === false,
+    "data-tab=" + doc.documentElement.getAttribute("data-tab"));
+  doc.querySelector('#tabs button[data-tab="graph"]')
+    .dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+  ok("CT-001 ArrowRight from Graph wraps back to Papers",
+    !doc.documentElement.hasAttribute("data-tab") &&
+    doc.getElementById("panel-papers").hidden === false);
+  /* CT-009 roving tabindex + theme pressed state + live regions. */
+  ok("CT-009 roving tabindex: only the selected tab is tabbable",
+    papers.tabIndex === 0 &&
+    doc.querySelector('#tabs button[data-tab="graph"]').tabIndex === -1);
+  const theme = doc.getElementById("theme");
+  const pressed0 = theme.getAttribute("aria-pressed");
+  theme.click();
+  ok("CT-009 theme button aria-pressed tracks the theme",
+    (pressed0 === "true" || pressed0 === "false") &&
+    theme.getAttribute("aria-pressed") !== pressed0,
+    pressed0 + " -> " + theme.getAttribute("aria-pressed"));
+  theme.click();
+  ok("CT-009 result-count live region exists",
+    !!doc.querySelector("#result-status[aria-live]") &&
+    !!doc.querySelector("#gres-status[aria-live]"));
+
+  const gq = doc.getElementById("gq"), res = doc.getElementById("gres");
+  typeInput(win, gq, "denoising");
+  await wait(250);
+  const opt = res.querySelector(".gr");
+  ok("CT-009 options have ids and aria-selected",
+    !!opt && /^gres-opt-\d+$/.test(opt.id) && opt.getAttribute("aria-selected") === "false",
+    opt ? opt.id : "no option");
+  gq.dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+  ok("CT-009 ArrowDown sets aria-activedescendant + aria-selected",
+    gq.getAttribute("aria-activedescendant") === res.querySelector(".gr.on").id &&
+    res.querySelector(".gr.on").getAttribute("aria-selected") === "true");
+  ok("CT-009 search status announces a count",
+    /\d+ results/.test(doc.getElementById("gres-status").textContent),
+    doc.getElementById("gres-status").textContent);
+
+  /* CT-002: clearing drops the stale results entirely; Enter on the
+     empty box must not open the previously selected row. */
+  typeInput(win, gq, "");
+  await wait(30);
+  ok("CT-002 clearing empties the dropdown DOM and aria-expanded",
+    res.hidden === true && res.querySelectorAll(".gr").length === 0 &&
+    gq.getAttribute("aria-expanded") === "false" &&
+    !gq.hasAttribute("aria-activedescendant"));
+  gq.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  await wait(30);
+  ok("CT-002 Enter on a cleared box opens nothing", opened.length === 0, opened.join(","));
+
+  /* CT-002: Enter inside the 80 ms debounce window acts on the new
+     text (flush), not the previous query's selected row. */
+  typeInput(win, gq, "denoising");
+  await wait(250);
+  gq.dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+  typeInput(win, gq, "LoDoPaB");
+  gq.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  await wait(30);
+  ok("CT-002 Enter before the debounce fires does not open the old row",
+    opened.length === 0, opened.join(","));
+
+  /* CT-009: "Show all" works from the keyboard (click, no mousedown),
+     and Escape resets aria-expanded. */
+  typeInput(win, gq, "denoising");
+  await wait(250);
+  const gall = res.querySelector(".gall");
+  ok("CT-009 show-all button present", !!gall);
+  if (gall) gall.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await wait(30);
+  ok("CT-009 show-all click commits the filter",
+    doc.getElementById("q").value === "denoising" && res.hidden === true,
+    "q=" + doc.getElementById("q").value);
+  typeInput(win, gq, "denoising");
+  await wait(250);
+  gq.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+  ok("CT-009 Escape hides results and resets aria-expanded",
+    res.hidden === true && gq.getAttribute("aria-expanded") === "false");
+  win.close();
+
+  /* CT-008: an unknown ?tab= must not blank the page before app.js
+     runs (external scripts never load here, simulating a blocked
+     app.js); a known tab still pre-selects. */
+  const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  for (const [tab, want] of [["bogus", null], ["toolkits", "toolkits"]]) {
+    const d2 = new JSDOM(html, {
+      url: "https://computedtomography.org/?tab=" + tab,
+      runScripts: "dangerously", pretendToBeVisual: true,
+      virtualConsole: new VirtualConsole()
+    });
+    await wait(50);
+    ok("CT-008 ?tab=" + tab + " -> html[data-tab]=" + want,
+      d2.window.document.documentElement.getAttribute("data-tab") === want,
+      String(d2.window.document.documentElement.getAttribute("data-tab")));
+    d2.window.close();
+  }
+
+  /* CT-004: drawer focus on a phone viewport (matchMedia stubbed,
+     since jsdom's viewport is desktop-width). */
+  console.log("\n[audit] CT-004 drawer (chrome.js, phone viewport)");
+  const view = { mobile: true, handlers: [] };
+  const stubMq = (window) => {
+    window.matchMedia = (q) => ({
+      get matches() { return q.indexOf("860") !== -1 ? view.mobile : false; },
+      media: q,
+      addEventListener: (t, fn) => view.handlers.push(fn),
+      removeEventListener: () => {}
+    });
+  };
+  const { dom: ddom } = await openPageErrors(path.join("about", "index.html"), stubMq);
+  const dwin = ddom.window, ddoc = ddom.window.document;
+  const nav = ddoc.getElementById("tabs");
+  ok("CT-004 closed drawer nav is inert on a phone", nav.inert === true);
+  ddoc.getElementById("menu").click();
+  ok("CT-004 open drawer: nav live, page behind inert (skip link too)",
+    nav.inert === false && ddoc.getElementById("main").inert === true &&
+    ddoc.querySelector(".skip").inert === true);
+  const items = Array.prototype.filter.call(nav.querySelectorAll("a[href]"),
+    (a) => dwin.getComputedStyle(a).display !== "none");
+  items[items.length - 1].focus();
+  ddoc.dispatchEvent(new dwin.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
+  ok("CT-004 Tab from the last drawer item wraps inside the drawer",
+    nav.contains(ddoc.activeElement), ddoc.activeElement.textContent.trim());
+  view.mobile = false;
+  view.handlers.forEach((fn) => fn());
+  dwin.dispatchEvent(new dwin.Event("resize"));
+  ok("CT-004 widening past 860px closes the drawer and clears inert",
+    !ddoc.body.classList.contains("drawer-open") &&
+    ddoc.getElementById("main").inert === false && nav.inert === false);
+  dwin.close();
+}
+
 (async function () {
   console.log("site DOM smoke test (jsdom, against the real build)");
   await testEnglish();
@@ -524,6 +676,7 @@ async function testDrawer() {
   await testLineage();
   await testGraphSlice();
   await testDrawer();
+  await testAuditFixes();
   console.log("\n%d passed, %d failed", pass, failures.length);
   if (failures.length) {
     failures.forEach((f) => console.log("  ✗ " + f));

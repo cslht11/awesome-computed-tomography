@@ -458,6 +458,11 @@
       if (!panel || !n) return;
       document.getElementById("gp-type").textContent = t("type_" + n.t, n.t);
       document.getElementById("gp-type").style.background = COLORS[n.t] || "#999";
+      /* Badge text contrast (11px, needs 4.5:1): black on every type
+         colour is >=4.6:1 except venue #8c564b (3.6:1), which takes
+         white (5.9:1). Set every time so a venue's white cannot leak
+         onto the next node. styles.css defaults .gp-type to black. */
+      document.getElementById("gp-type").style.color = n.t === "venue" ? "#fff" : "#000";
       document.getElementById("gp-name").textContent = label(n);
       var meta = document.getElementById("gp-meta");
       meta.innerHTML = "";
@@ -559,21 +564,74 @@
       frameAll(true);
     });
 
-    // Search: datalist over this slice's node labels.
+    // Search: datalist over this slice's node labels. Matching is
+    // case-insensitive, and same-label nodes (LoDoPaB-CT the paper vs
+    // the dataset, Medical Segmentation Decathlon dataset vs
+    // benchmark, the two Incept-net papers) get disambiguated options
+    // -- "LoDoPaB-CT (Paper \u00b7 2021)" -- so every node is reachable
+    // from the list. Typing the bare shared label and pressing Enter
+    // repeatedly cycles through its nodes in slice order.
     var search = document.getElementById("graph-search");
     var list = document.getElementById("graph-search-list");
     if (search && list) {
-      var byLabel = {};
+      var byLabel = {};   // lower-cased label -> [node ids]
+      function addLabel(text, id) {
+        if (!text) return;
+        var key = text.trim().toLowerCase();
+        var ids = byLabel[key] || (byLabel[key] = []);
+        if (ids.indexOf(id) === -1) ids.push(id);
+      }
       G.nodes.forEach(function (n) {
-        var o = document.createElement("option");
-        o.value = label(n);
-        list.appendChild(o);
-        byLabel[label(n)] = n.id;
-        if (n.l && n.l !== label(n)) byLabel[n.l] = n.id;
+        addLabel(label(n), n.id);
+        addLabel(n.l, n.id);
+        addLabel(n.lz, n.id);
       });
+      var usedOption = {};
+      G.nodes.forEach(function (n) {
+        var text = label(n);
+        if ((byLabel[text.trim().toLowerCase()] || []).length > 1) {
+          var bits = [t("type_" + n.t, n.t)];
+          if (n.y) bits.push(String(n.y));
+          text = text + " (" + bits.join(" \u00b7 ") + ")";
+          if (usedOption[text.toLowerCase()] && n.m && n.m.title) {
+            text = label(n) + " (" + bits.join(" \u00b7 ") + " \u00b7 " +
+              n.m.title + ")";
+          }
+          if (usedOption[text.toLowerCase()]) {
+            text = text + " [" + n.id + "]";
+          }
+        }
+        usedOption[text.toLowerCase()] = n.id;
+        var o = document.createElement("option");
+        o.value = text;
+        list.appendChild(o);
+        addLabel(text, n.id);
+      });
+      var cycleKey = null, cycleAt = -1, enterHandledAt = 0;
+      function resolveSearch() {
+        var key = search.value.trim().toLowerCase();
+        var ids = byLabel[key];
+        if (!ids || !ids.length) return;
+        if (ids.length === 1) {
+          cycleKey = null; cycleAt = -1;
+          focusNode(ids[0]);
+          return;
+        }
+        cycleAt = (cycleKey === key) ? (cycleAt + 1) % ids.length : 0;
+        cycleKey = key;
+        focusNode(ids[cycleAt]);
+      }
       search.addEventListener("change", function () {
-        var id = byLabel[search.value.trim()];
-        if (id) focusNode(id);
+        // Enter already resolved this value; the change event that
+        // follows it must not cycle a second time.
+        if (Date.now() - enterHandledAt < 300) return;
+        resolveSearch();
+      });
+      search.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          enterHandledAt = Date.now();
+          resolveSearch();
+        }
       });
     }
   }

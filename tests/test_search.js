@@ -86,6 +86,42 @@ eq("search finds a suffix match (mamba → DenoMamba)", S.search(idx([["DenoMamb
 eq("search finds a prefix match (splat → splatting)", S.search(idx([["Gaussian Splatting", "x"]]), "splat").length, 1);
 eq("search finds a middle fragment", S.search(idx([["MetaInv-Net", "x"]]), "inv").length, 1);
 
+/* CT-007(f): an exact token somewhere must not disable the substring
+   fallback everywhere, and the variant list must not be capped. */
+eq("exact token does not disable substring fallback",
+  S.search(idx([["Mamba", "x"], ["DenoMamba", "x"]]), "mamba").length, 2);
+eq("exact hit still ranks above substring hit",
+  S.search(idx([["DenoMamba", "x"], ["Mamba", "x"]]), "mamba")[0].item[0], "Mamba");
+const manyVariants = [];
+for (let i = 0; i < 60; i++) { manyVariants.push(["Xabc" + String(i).padStart(2, "0"), "x"]); }
+eq("substring fallback is not capped at 48 variants",
+  S.search(idx(manyVariants), "abc").length, 60);
+
+/* CT-007(a): an arXiv id is one token, so a same-month prefix cannot match. */
+eq("tokenize fuses an arXiv id", S.tokenize("2607.14415").join(","), "260714415");
+eq("arXiv id search returns only that id",
+  S.search(idx([["Paper A", "2607.14415"], ["Paper B", "2607.22824"]]), "2607.14415").length, 1);
+eq("half an arXiv id still finds it", S.search(idx([["Paper A", "2607.14415"]]), "14415").length, 1);
+
+/* CT-007(c): C++/C# are tokens; a bare letter still counts as a query, so
+   every surface filters the same way instead of one showing the whole list. */
+eq("tokenize keeps C++", S.tokenize("C++ / Python").indexOf("c++") >= 0, true);
+eq("tokenize keeps C#", S.tokenize("C#").join(","), "c#");
+ok("parse of a bare letter yields a token", S.parse("R").tokens.length === 1, JSON.stringify(S.parse("R")));
+eq("bare-letter query matches nothing, not everything",
+  S.search(idx([["Reconstruction", "radiology"]]), "R").length, 0);
+
+/* CT-007(e): a single ideograph is highlighted. */
+ok("terms includes a single CJK character", S.terms("稀").indexOf("稀") >= 0, JSON.stringify(S.terms("稀")));
+ok("markHtml marks a single CJK character",
+  S.markHtml("稀疏视角", S.terms("稀"), esc).indexOf("<mark>稀</mark>") >= 0);
+
+/* CT-007(b): every link host is indexed, not only the first link's. */
+const ghIdx = S.build(
+  [{ title: "Paper", links: { paper: "https://doi.org/10.1/x", code: "https://github.com/a/b" } }],
+  S.mappers({}).papers);
+eq("paper found by its code-link host", S.search(ghIdx, "github").length, 1);
+
 /* CJK recall across a gap: the phrase never appears verbatim. */
 eq("search matches CJK across a gap", S.search(idx([["稀疏视角 CT 重建", "x"]]), "稀疏重建").length, 1);
 eq("search matches CJK from a note", S.search(idx([["Deep Learning", "用稀疏视角重建"]]), "稀疏视角").length, 1);
@@ -216,6 +252,26 @@ if ((EN.data.teams || []).length) {
     }),
     topHits(ZH, "剑桥").map(function (h) { return h.kind + ":" + h.title; }).join(" | "));
 }
+
+/* CT-007 on the real payload: an exact arXiv id returns only records that
+   carry that id, and "github" reaches every paper linking there. */
+const arxivPaper = EN.data.papers.find(function (p) {
+  return /arxiv\.org\/(?:abs|pdf)\/[0-9]{4}\.[0-9]{4,5}/.test((p.links || {}).paper || "");
+});
+if (arxivPaper) {
+  const aid = /arxiv\.org\/(?:abs|pdf)\/([0-9]{4}\.[0-9]{4,5})/.exec(arxivPaper.links.paper)[1];
+  const ahits = S.search(EN.index, aid);
+  ok("arXiv deep link " + aid + " returns only that id (" + ahits.length + " hit)",
+    ahits.length >= 1 && ahits.every(function (h) { return (h.item.rec.meta || "").indexOf(aid) >= 0; }),
+    ahits.map(function (h) { return h.item.rec.title; }).join(" | "));
+}
+const ghPapers = EN.data.papers.filter(function (p) {
+  return Object.values(p.links || {}).some(function (u) { return String(u).indexOf("github.com") >= 0; });
+}).length;
+const ghHits = S.search(EN.index, "github").filter(function (h) { return h.item.kind === "papers"; }).length;
+ok("github reaches all " + ghPapers + " papers linking there (" + ghHits + " hits)", ghHits >= ghPapers);
+ok("single CJK character recalls and highlights",
+  S.search(ZH.index, "稀").length > 0 && S.terms("稀").indexOf("稀") >= 0);
 
 /* ------------------------------------------------------------------ report */
 console.log("search core: %d passed, %d failed (%d records per language)",
