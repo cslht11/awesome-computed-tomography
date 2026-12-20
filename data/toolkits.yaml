@@ -646,3 +646,12 @@
   stars: 40
   tags: [simulation, cone-beam, scatter, GPU]
   note: "Fast cone-beam CT simulator (O'Connell and Bazalova-Carter, Medical Physics 2021): pre-calculated Monte Carlo scatter kernels and detector response functions combined with GPU ray tracing, supporting kV and MV beams, spectra, bowtie filtration and anti-scatter grids at a fraction of full Monte Carlo cost; experimentally validated against a Varian TrueBeam linac. One of the few open CBCT simulators with scatter modelling."
+
+- name: HolotomocuPy
+  group: engines
+  repo: tomography/holotomocupy
+  language: Python
+  license: BSD-3-Clause
+  stars: 6
+  tags: [synchrotron, GPU, CuPy, MPI, phase-contrast]
+  note: "X-ray holo-tomography reconstruction from Argonne's tomography organisation (same group as tomocupy): CuPy GPU with MPI multi-GPU scaling (near-linear from 1 to 1024 GPUs in their tests), modular projection / Fresnel propagation / B-spline displacement operators, and Bilinear-Hessian joint optimisation of object, probe and sample positions with checkpoint restart. v1.0.0 released 2026-12-06, v1.0.1 on 2026-12-13; companion paper in Optica 2026 (doi:10.1364/OPTICA.603920)."

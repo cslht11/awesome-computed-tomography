@@ -637,3 +637,11 @@
   license: CC BY 4.0
   year: 2022
   note: "**Projection + image.** The only publicly available PCB CT dataset with raw projections found so far: 5 printed circuit boards scanned on a GE v|tome|x m240 nano-CT with a flat-panel detector (360-degree 2D X-ray projections), with reconstructed volumes as 16-bit TIFF stacks (486–1920 slices per board), hand-segmented copper layers and semantic vertex annotations (e.g. PCB1: 164 vias, 55 traces, 29 pads). Origin is hardware assurance / reverse engineering (Trojan detection, netlist extraction), not reconstruction research, but the projection + reference-volume + layer-annotation combination is directly usable for reconstruction work. Download requires registration on PhysicalDB (Contact Us form, may need manual admin review; no Google login). Per-board projection counts are not stated on the public pages. The dataset pages state no separate licence; the accompanying paper is CC BY 4.0."
+
+- name: Diamond I12 Composite Bar
+  url: https://zenodo.org/records/23652033
+  modality: parallel-beam CT
+  tasks: [reconstruction, benchmarking]
+  license: CC BY 4.0
+  year: 2026
+  note: "**Projection + image.** Parallel-beam synchrotron CT of a cylindrical composite-material bar acquired in 2008 at Diamond Light Source beamline I12, released 2026-10-25: 3600 projections of 1426x529 at 0.05-degree steps, with dark and flat fields and a reconstructed volume (1120x1120x512). Ring artefacts and random scattered bright pixels are deliberately retained, making it a ready test case for artefact correction and preprocessing algorithms. About 6.1 GB."

@@ -860,6 +860,8 @@ papers:
     note: "稀疏视角 CT 图像切分为图像块作为循环神经网络的序贯输入以去除条纹伪影，与前馈网络比较；低噪声下恢复相当，高噪声下循环网络均方误差更低；按图像块计循环网络计算更高效，总体上前馈网络更高效。"
   "tod-net-low-dose":
     note: "下游任务的任务导向损失引导去噪（TOD-Net），改善任务相关区域与下游方法性能，优于任务无关损失。"
+  "tomori":
+    note: "多分辨率三维高斯稀疏视角 CT（东京大学 Sato 组，清单里 X-Splat、xSV-CT 同组）：细尺度基元锚定粗尺度父节点、按带宽逐级细化，加跨尺度几何约束，不用数据驱动先验也能压住稀疏伪影。AAAI 2027，arXiv 为扩展版；官方代码计划 2027 年 1 月底前放出，目前尚未公开，代码栏留空。"
   "tomoselfdeq":
     note: "直接在欠采样 CT 测量上训练的自监督深度均衡模型。"
   "tomotx":
@@ -1029,6 +1031,8 @@ toolkits:
     note: "tomosipo 的时间感知动态 CT 扩展（Demircan-Tureyen、Wang 与 Lucka；arXiv:2612.13229）：整段采集一个几何、一个算子，单次调用改变时间分辨率，流式有界内存与多 GPU 处理超显存序列，直接作用于 PyTorch 张量并支持自动微分。配套论文在该框架内应用运动补偿、TD-DIP 与视频扩散策略，含实测锥束数据；论文链接的算法包 tsd_algorithms 截至 2026-12-13 尚不可公开访问，此处只链 tomosipo_dynamic。需 CUDA GPU、ASTRA 2.5.0 与 tomosipo 0.7.0（git tag）；仓库无许可证文件。"
   "WebCT":
     note: "浏览器端实时 X 射线 CT 仿真与重建 GUI（Bangor 大学 gVXR 团队；Mitchell 等，Tomography of Materials and Structures 8, 2025）：上传 CAD 模型并编辑材料，配置能谱、滤过与几何，用 gVirtualXray 仿真投影并在同一会话内重建（CIL/TIGRE/ASTRA 后端），配置可导出做批处理。仍在开发中；部署需 NVIDIA GPU。"
+  "HolotomocuPy":
+    note: "X 射线全息断层重建（Argonne tomography 组织，与清单里的 tomocupy 同组）：CuPy GPU + MPI 多 GPU（实测 1 到 1024 卡近线性扩展），模块化投影/Fresnel 传播/B 样条位移算子，Bilinear-Hessian 联合优化物体、探针和样品位置，支持断点续跑。2026-12-06 发布 1.0.0、12-13 发布 1.0.1；配套 Optica 2026 论文（doi:10.1364/OPTICA.603920）。"
   "HTTomo":
     note: "英国钻石光源的高通量层析重建流水线：YAML 定义处理管线，section/chunk/block 数据布局加 MPI 并行，方法包装 httomolib/httomolibgpu（CPU/GPU），按内存自动分块，管线文件可复现。为同步辐射束线数据量设计，非交互式工具；无 Web GUI。"
   "fastCAT":
@@ -1080,6 +1084,8 @@ datasets:
     note: "1,018 例胸部 CT，带四位放射科医师的结节标注。LoDoPaB-CT 与多数仿真低剂量数据所依据的解剖来源。"
   "LIDC-RealPairs":
     note: "179 例 LIDC-IDRI 患者，每例一对真实胸片（正位 PA + 侧位，带 DICOM 几何）配同一患者的胸部 CT，CT 导出肺部网格（TotalSegmentator 分割转表面网格）与配准位姿（CT 刚性配准到胸部模板）。专做 2D→3D 重建——首个用临床双平面 X 线配单独采集 CT 做 3D 形状重建的公开基准。2026-11-25 由慕尼黑工业大学（Rath、Bongratz、Wachinger）发布，是 SLUSH 论文（arXiv:2611.35961）的配套数据。共 358 张胸片，约 3.2 GB。访问受限，需在 Zenodo 上申请下载。"
+  "Diamond I12 Composite Bar":
+    note: "**投影 + 图像。** 2008 年在英国钻石光源 I12 束线采集的圆柱复合材料棒平行束同步辐射 CT，2026-10-25 发布：3600 张 1426×529 投影、0.05° 步进，带暗场/亮场和重建体（1120×1120×512）。特意保留环状伪影与随机散点亮斑，适合做伪影校正和预处理算法测试。约 6.1 GB，CC BY 4.0。"
   "DeepLesion":
     note: "覆盖 4,427 名患者、10,594 次检查的 32,735 处病灶标注——CT 域骨干网络的大规模预训练语料。"
   "LUNA16":

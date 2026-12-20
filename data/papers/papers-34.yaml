@@ -1,0 +1,9 @@
+# Batch: 2026-12-20 user-approved (Tomori, AAAI 2027).
+- id: "tomori"
+  abbr: "Tomori"
+  title: "Tomori: Constraining Sparse-view Tomography with Geometry-preserving Gaussian Refinement"
+  year: 2027
+  venue: "AAAI"
+  topics: [sparse-view, gaussian]
+  paper: "https://arxiv.org/abs/2612.23843"
+  note: "Multi-resolution 3D Gaussian sparse-view CT (Dai, Liang, Zhou, Xu, Yamaguchi, Shen, Ijiri and Sato, University of Tokyo group behind X-Splat and xSV-CT): fine-scale primitives are anchored to coarse parent nodes and refined level by level by bandwidth, with cross-scale geometric constraints, suppressing sparse-view artefacts without a data-driven prior. AAAI 2027 paper; arXiv version is the extended version. Official code (github.com/OvO1111/tomori) is announced for release by end of January 2027 and is not yet public, so the code field is left empty."

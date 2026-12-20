@@ -1,0 +1,3 @@
+# Batch: 2026-12-20 user-approved (Tomori EN quick-read).
+tomori: >-
+  Tomori reconstructs sparse-view CT with a multi-resolution field of 3D Gaussians: fine-scale primitives are anchored to coarse parent nodes and refined level by level by bandwidth, while cross-scale geometric constraints keep the hierarchy coherent. The geometry-preserving refinement suppresses sparse-view artefacts without relying on a data-driven prior. From the University of Tokyo group behind X-Splat and xSV-CT; AAAI 2027, with the arXiv version as the extended version. Official code is announced for release by end of January 2027 and is not yet public.
