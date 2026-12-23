@@ -9,10 +9,11 @@
 # 2026-12-02: 1 survey paper moved from learning.yaml (deep-image-prior-for-computed-tomography-reconstruction); published in Handbook of Numerical Analysis, kept in graph.
 # 2026-12-05: 2 newly added preprints (3d-dip-full-volume, pie-dip) excluded on entry.
 # 2026-12-12: 2 newly added preprints (generalized-radon-space, s-grs) excluded on entry.
+# 2026-12-22: 1 newly added preprint (streak2inverse) excluded on entry.
 # The library is untouched: these papers stay in the directory and in search.
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
-updated: "2026-12-12"
+updated: "2026-12-22"
 excluded:
   - paper: 2-step-sparse-view-ct-reconstruction-with-a-domain-specifi
     reason: preprint
@@ -205,6 +206,8 @@ excluded:
   - paper: statistical-image-reconstruction-using-mixed-poisson-gauss
     reason: preprint
   - paper: stcnet
+    reason: preprint
+  - paper: streak2inverse
     reason: preprint
   - paper: texture-preserving-implicit-neural-representation-for-cone-b
     reason: preprint

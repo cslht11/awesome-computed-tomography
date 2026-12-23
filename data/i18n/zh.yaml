@@ -378,6 +378,8 @@ topics:
 # toolkits/datasets/benchmarks/learning tables below: what is listed here wins,
 # anything missing falls back to the English text in data/papers.yaml.
 papers:
+  "streak2inverse":
+    note: "暗场 CT 逐扫描零样本信号增强（TUM Pfeiffer/Rueckert 组）：把 Noise2Inverse 原理扩展到连续旋转 Talbot-Lau 干涉仪的实测干涉图域，针对采样不完整造成的暗场重建条纹伪影。复相量表示分开不相关噪声与系统偏置，两阶段细化：交错子集构成输入-目标对做衰减引导自监督去噪，随后相位更新细化，无需群体级训练。仿真提升约 7 dB，带离体猪肺实测。纯 arXiv 预印本，无代码；只进库不进图谱。"
   "tamp":
     note: "多尺度集成 Transformer 放大器（TAMP）。在 1,080 万张物理驱动的仿真非理想测量 CT 图像上预训练，之后用参数高效微调、仅凭少量切片即可适配某一具体协议——同一个骨干同时覆盖低剂量、稀疏视角与有限角三类退化。"
   "deepsparse":

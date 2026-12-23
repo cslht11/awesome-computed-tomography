@@ -1,0 +1,3 @@
+# Batch: 2026-12-22 user-approved (Streak2Inverse ZH quick-read).
+streak2inverse: >-
+  Streak2Inverse 处理暗场 CT 的条纹伪影：连续旋转 Talbot-Lau 干涉仪采样不完整，会污染用于肺功能成像的小角散射信号。它把 Noise2Inverse 原理扩展到实测干涉图域：复相量表示把不相关噪声与系统偏置分开，交错子集构成输入-目标对做衰减引导的自监督去噪，随后相位更新细化，全程逐扫描零样本、无需群体级训练。仿真提升约 7 dB，并有离体猪肺实测验证。纯 arXiv 预印本，无代码。

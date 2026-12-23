@@ -1,0 +1,3 @@
+# Batch: 2026-12-22 user-approved (Streak2Inverse EN quick-read).
+streak2inverse: >-
+  Streak2Inverse tackles streak artefacts in dark-field CT, where incomplete sampling of a continuously rotating Talbot-Lau interferometer corrupts the small-angle-scattering signal used for functional lung imaging. It extends Noise2Inverse to the measured interferogram domain: a complex phasor representation separates uncorrelated noise from systematic bias, interleaved subsets provide input-target pairs for attenuation-guided self-supervised denoising, and a phase-updated refinement follows, all per scan with no population-level training. Simulation gains about 7 dB, validated on ex vivo pig-lung measurements. Pure arXiv preprint, no code.

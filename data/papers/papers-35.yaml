@@ -1,0 +1,8 @@
+# Batch: 2026-12-22 user-approved (Streak2Inverse, library only).
+- id: "streak2inverse"
+  abbr: "Streak2Inverse"
+  title: "Streak2Inverse: Measurement-Consistent Zero-Shot Denoising for Dark-Field Computed Tomography"
+  year: 2026
+  topics: [self-supervised, other]
+  paper: "https://arxiv.org/abs/2612.31054"
+  note: "Zero-shot per-scan dark-field CT signal enhancement (Kallala et al., TUM Pfeiffer/Rueckert groups): extends the Noise2Inverse principle to the measured interferogram domain of a continuously rotating Talbot-Lau interferometer, where incomplete sampling causes pronounced streak artefacts in dark-field reconstructions. A complex phasor representation separates uncorrelated noise from systematic bias in a two-stage refinement: interleaved subsets give input-target pairs for attenuation-guided self-supervised denoising, followed by a phase-updated refinement, suppressing artefacts without population-level training. Simulation gains about 7 dB, with ex vivo pig-lung measurements. Pure arXiv preprint, no code; library only, excluded from the knowledge graph."
