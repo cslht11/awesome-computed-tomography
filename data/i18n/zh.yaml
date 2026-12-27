@@ -378,6 +378,10 @@ topics:
 # toolkits/datasets/benchmarks/learning tables below: what is listed here wins,
 # anything missing falls back to the English text in data/papers.yaml.
 papers:
+  "holotomography-inr-probe-estimation":
+    note: "X 射线近场全息断层端到端重建（DESY，含 Burger、Schroer）：相位恢复与断层重建耦合为一个逆问题利用三维一致性，三维体用隐式神经表示参数化、内存降 95% 以上；正则项软耦合相移与吸收，照明（含聚焦光学像差）在前向模型内一并估计。合成与实验数据均 SOTA。纯 arXiv 预印本，无代码；只进库不进图谱。"
+  "neuradon":
+    note: "三阶段神经算子把算子学习延伸到反投影本身（南方医科大学马建华组）：投影域自适应 ramp 滤波、探测器方向傅里叶谱混合、按周期求积的局部角度积分；几何条件化反投影算子结合解析标量反投影与局部物理探测器窗内连续多通道特征聚合；图像域融合初始反投影、特征图与逐像素角度覆盖图做残差细化。一套权重在 LDCT、LoDoPaB-CT、Mayo 联合训练，各几何优于 FBP 与 CT Neural Operator，零微调泛化到未见 DeepLesion 几何（PSNR 38.82→44.05 dB）。纯 arXiv 预印本，无代码；只进库不进图谱。"
   "streak2inverse":
     note: "暗场 CT 逐扫描零样本信号增强（TUM Pfeiffer/Rueckert 组）：把 Noise2Inverse 原理扩展到连续旋转 Talbot-Lau 干涉仪的实测干涉图域，针对采样不完整造成的暗场重建条纹伪影。复相量表示分开不相关噪声与系统偏置，两阶段细化：交错子集构成输入-目标对做衰减引导自监督去噪，随后相位更新细化，无需群体级训练。仿真提升约 7 dB，带离体猪肺实测。纯 arXiv 预印本，无代码；只进库不进图谱。"
   "tamp":
@@ -1043,6 +1047,8 @@ toolkits:
 # ------------------------------------------------------------------ 数据集
   "DIRECTT Reconstruction GUI":
     note: "基于 ASTRA 工具箱的 Python 图形界面，用于 X 射线 CT 数据重建，并内置 DIRECTT 算法。DIRECTT 面向的正是只有极少量投影、且扫描轨迹任意的情形，并把采集路径本身一并纳入反问题求解——多数基于算子的工具包基本不涉及这个角度。由德国联邦材料研究与测试研究所（BAM）开发，发表于 Review of Scientific Instruments 2020；运行 Main.py 即可启动。虽属小众、星标很少，但明确处理轨迹问题的工具本就寥寥无几。"
+  "midas-tomo":
+    note: "Argonne APS 的 MIDAS 套件里 gridrec CT 引擎的独立 pip 包（PyPI midas-tomo 0.3.3，2026-12-02）：傅里叶域 FBP，PSWF 插值到极坐标网格；NumPy API 一行 run_tomo，内置 pocketfft（可选 FFTW），HDF5 可选，deterministic 模式可复现。没有二进制 wheel，pip 安装时本地编译（需 C 编译器 + OpenMP，有 CUDA 同时编 GPU 版）。作者 Hemant Sharma（APS/Argonne）；星标为 MIDAS 仓库数。"
   "MIRTorch":
     note: "基于 PyTorch 的可微分图像重建与优化工具包，面向医学影像。"
   "xtomosim":
@@ -1086,6 +1092,12 @@ datasets:
     note: "1,018 例胸部 CT，带四位放射科医师的结节标注。LoDoPaB-CT 与多数仿真低剂量数据所依据的解剖来源。"
   "LIDC-RealPairs":
     note: "179 例 LIDC-IDRI 患者，每例一对真实胸片（正位 PA + 侧位，带 DICOM 几何）配同一患者的胸部 CT，CT 导出肺部网格（TotalSegmentator 分割转表面网格）与配准位姿（CT 刚性配准到胸部模板）。专做 2D→3D 重建——首个用临床双平面 X 线配单独采集 CT 做 3D 形状重建的公开基准。2026-11-25 由慕尼黑工业大学（Rath、Bongratz、Wachinger）发布，是 SLUSH 论文（arXiv:2611.35961）的配套数据。共 358 张胸片，约 3.2 GB。访问受限，需在 Zenodo 上申请下载。"
+  "VICTRE-Paired":
+    note: "**投影 + 图像。** FDA VICTRE 虚拟乳腺体模的 DBT 重建版（arXiv:2612.39259，已投 Scientific Data）：2,993 个体模、25 个投影（±25° 有限角）、全/50%/25%/10% 四档剂量线积分投影 + OS-SART 全剂量参考 + ASTRA cone_vec 几何，Hugging Face 上 CC BY 4.0、约 97.5 GB，生成代码 MIT。caveat：参考是全剂量重建不是体模真值，单一模拟器/几何。"
+  "HiLo-CBCT-LTR":
+    note: "**投影 + 图像。** 真机配对低/高剂量 CBCT（arXiv:2612.34808）：Philips Azurion C 臂扫可重构 3D 打印体模，1,045 对低/高剂量原始投影（238 vs 617 视角）+ TIGRE OS-ASD-POCS 重建体积，作者含 Biguri、Schönlieb。是体模不是人体数据；许可证 CC BY-NC-ND 4.0（非商业+禁演绎），比库里多数条目紧。"
+  "Ti6Al4V Fatigue Micro-CT":
+    note: "**仅图像。** 增材制造 Ti6Al4V 疲劳试样 micro-CT（Stellenbosch 大学 Ledwaba 博士工作；doi:10.25413/sun.35155600）：3 个试样共 25 次扫描（Alpha 10、Beta 5、Gamma 10），同一试样既有高质量也有低质量扫描，全部 3D TIFF 图像域数据、无原始投影。配对高/低质量体适合深度学习去噪、超分辨、超对比训练做裂纹检测。约 14 GB，CC BY 4.0。"
   "Diamond I12 Composite Bar":
     note: "**投影 + 图像。** 2008 年在英国钻石光源 I12 束线采集的圆柱复合材料棒平行束同步辐射 CT，2026-10-25 发布：3600 张 1426×529 投影、0.05° 步进，带暗场/亮场和重建体（1120×1120×512）。特意保留环状伪影与随机散点亮斑，适合做伪影校正和预处理算法测试。约 6.1 GB，CC BY 4.0。"
   "DeepLesion":

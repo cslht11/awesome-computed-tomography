@@ -10,10 +10,11 @@
 # 2026-12-05: 2 newly added preprints (3d-dip-full-volume, pie-dip) excluded on entry.
 # 2026-12-12: 2 newly added preprints (generalized-radon-space, s-grs) excluded on entry.
 # 2026-12-22: 1 newly added preprint (streak2inverse) excluded on entry.
+# 2026-12-27: 2 newly added preprints (neuradon, holotomography-inr-probe-estimation) excluded on entry.
 # The library is untouched: these papers stay in the directory and in search.
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
-updated: "2026-12-22"
+updated: "2026-12-27"
 excluded:
   - paper: 2-step-sparse-view-ct-reconstruction-with-a-domain-specifi
     reason: preprint
@@ -105,6 +106,8 @@ excluded:
     reason: weak-zero-cite
   - paper: higdiff
     reason: preprint
+  - paper: holotomography-inr-probe-estimation
+    reason: preprint
   - paper: hounsworld
     reason: preprint
   - paper: ilv-iterative-latent-volumes-for-fast-and-accurate-sparse-vi
@@ -148,6 +151,8 @@ excluded:
   - paper: neighbor2inverse
     reason: preprint
   - paper: nemytskii-neural-operator-unrolling
+    reason: preprint
+  - paper: neuradon
     reason: preprint
   - paper: neural-discrete-representation-learning-for-sparse-view-cbct
     reason: preprint

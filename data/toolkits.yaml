@@ -655,3 +655,13 @@
   stars: 6
   tags: [synchrotron, GPU, CuPy, MPI, phase-contrast]
   note: "X-ray holo-tomography reconstruction from Argonne's tomography organisation (same group as tomocupy): CuPy GPU with MPI multi-GPU scaling (near-linear from 1 to 1024 GPUs in their tests), modular projection / Fresnel propagation / B-spline displacement operators, and Bilinear-Hessian joint optimisation of object, probe and sample positions with checkpoint restart. v1.0.0 released 2026-12-06, v1.0.1 on 2026-12-13; companion paper in Optica 2026 (doi:10.1364/OPTICA.603920)."
+
+- name: midas-tomo
+  group: engines
+  repo: marinerhemant/MIDAS
+  homepage: https://github.com/marinerhemant/MIDAS/tree/master/packages/midas_tomo
+  language: Python / C
+  license: BSD-3-Clause
+  stars: 28
+  tags: [synchrotron, FBP, gridrec]
+  note: "Standalone pip package (PyPI midas-tomo 0.3.3, 2026-12-02) of the gridrec CT engine from Argonne APS's MIDAS suite: Fourier-domain FBP with PSWF interpolation onto a polar grid, one-line NumPy API run_tomo(data, dark, whites, workdir, thetas, shifts), built-in pocketfft (optional FFTW), optional HDF5 via h5py, deterministic mode for reproducibility. No binary wheels: pip install compiles the CPU binary locally (needs a C compiler and OpenMP) and the GPU version too when CUDA is present. By Hemant Sharma (APS/Argonne); stars are for the MIDAS repository."

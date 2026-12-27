@@ -645,3 +645,27 @@
   license: CC BY 4.0
   year: 2026
   note: "**Projection + image.** Parallel-beam synchrotron CT of a cylindrical composite-material bar acquired in 2008 at Diamond Light Source beamline I12, released 2026-10-25: 3600 projections of 1426x529 at 0.05-degree steps, with dark and flat fields and a reconstructed volume (1120x1120x512). Ring artefacts and random scattered bright pixels are deliberately retained, making it a ready test case for artefact correction and preprocessing algorithms. About 6.1 GB."
+
+- name: VICTRE-Paired
+  url: https://huggingface.co/datasets/yusuf-talha/victre-paired
+  modality: DBT (limited-angle)
+  tasks: [reconstruction, limited-angle, low-dose]
+  license: CC BY 4.0
+  year: 2026
+  note: "**Projection + image.** DBT reconstruction version of the FDA VICTRE virtual breast phantoms (arXiv:2612.39259, submitted to Scientific Data): 2,993 phantoms, 25 projections over a +-25-degree limited-angle arc, line-integral projections at full / 50% / 25% / 10% dose, OS-SART full-dose reference volumes and ASTRA cone_vec geometry. About 97.5 GB on Hugging Face; generation code MIT. Caveat: the reference is a full-dose reconstruction, not phantom ground truth, and there is a single simulator and geometry."
+
+- name: HiLo-CBCT-LTR
+  url: https://huggingface.co/datasets/Sepideh-Hatamikia/HiLo-CBCT-LTR
+  modality: cone-beam
+  tasks: [reconstruction, low-dose, sparse-view]
+  license: CC BY-NC-ND 4.0
+  year: 2026
+  note: "**Projection + image.** Real-scanner paired low/high-dose CBCT (arXiv:2612.34808): a Philips Azurion C-arm scanning a reconfigurable 3D-printed phantom, 1,045 low/high-dose raw projection pairs (238 vs 617 views) with TIGRE OS-ASD-POCS reconstructed volumes; authors include Biguri and Schoenlieb. Phantom data, not human data. Licence is non-commercial and no-derivatives (CC BY-NC-ND 4.0), tighter than most entries here."
+
+- name: Ti6Al4V Fatigue Micro-CT
+  url: https://scholardata.sun.ac.za/articles/dataset/Micro-CT_dataset_of_additively_manufactured_Ti6Al4V_fatigue_samples_for_crack_enhancement_paired_low-quality_and_high-quality_scans/35155600
+  modality: micro-CT
+  tasks: [denoising, benchmarking]
+  license: CC BY 4.0
+  year: 2026
+  note: "**Image only.** Micro-CT of additively manufactured Ti6Al4V fatigue samples (Stellenbosch University, Ledwaba doctoral work; doi:10.25413/sun.35155600): 3 samples, 25 scans in total (Alpha 10, Beta 5, Gamma 10), each sample scanned at both high and low quality, all as 3D TIFF image-domain data with no raw projections. Paired high/low-quality volumes suit deep-learning denoising, super-resolution and contrast-enhancement training for crack detection. About 14 GB."

@@ -1,0 +1,15 @@
+# Batch: 2026-12-27 user-approved (NeuRadon + holotomography INR, library only).
+- id: "neuradon"
+  abbr: "NeuRadon"
+  title: "NeuRadon: A Three-Stage Neural Operator for Multi-Geometry Sparse-View CT Reconstruction"
+  year: 2026
+  topics: [sparse-view, geometry]
+  paper: "https://arxiv.org/abs/2612.40511"
+  note: "Three-stage neural operator extending operator learning into the backprojection step itself (Wang, Hou, Bian, Ma and Zeng, Southern Medical University): the projection stage applies adaptive ramp filtering, Fourier spectral mixing along the detector and period-aware local angular integration, outputting filtered projections and multi-channel sinogram features; a geometry-conditioned backprojection operator combines analytic scalar backprojection with continuous multi-channel feature aggregation inside a local physical detector window; the image stage fuses the initial backprojection, feature maps and a per-pixel angular-coverage map for residual refinement. One set of weights jointly trained on LDCT, LoDoPaB-CT and Mayo beats FBP and CT Neural Operator on each training geometry and generalises zero-shot to an unseen DeepLesion geometry (PSNR 38.82 to 44.05 dB, RMSE 35.96 to 19.49 HU). Pure arXiv preprint, no code; library only, excluded from the knowledge graph."
+- id: "holotomography-inr-probe-estimation"
+  abbr: "Holotomography INR"
+  title: "X-Ray Holotomography with Probe Estimation using Implicit Neural Representations"
+  year: 2026
+  topics: [inr, other]
+  paper: "https://arxiv.org/abs/2612.37088"
+  note: "End-to-end X-ray near-field holotomography (Eberle et al., DESY, with Burger and Schroer): phase retrieval and tomographic reconstruction, usually solved in two separate steps, are coupled into one inverse problem exploiting inherent 3D consistency, with the 3D volume parameterised by an implicit neural representation instead of a voxel grid, cutting memory demand by over 95%. A regulariser softly couples phase shift and absorption, and the illumination including focusing-optics aberrations is estimated inside the forward model (probe estimation). State-of-the-art results on synthetic and experimental data. Pure arXiv preprint, no code; library only, excluded from the knowledge graph."
