@@ -1,0 +1,3 @@
+# Batch: 2026-12-28 user-approved (LEO-Gaussian EN quick-read).
+leo-gaussian: >-
+  LEO-Gaussian reconstructs continuous-time (4D) CT from sparse projections with a structure-first Lagrangian-Eulerian radiative Gaussian model. Channel-wise splitting assigns distinct roles to anchors and factorised fields: centre corrections are weighted toward a low-rank anchor scaffold, while a dense Eulerian field retains only complementary log-scale strain and conservative rotation updates, and local Jacobian analysis suppresses redundant transport and rigid rotation that let expressive deformation fields drift anatomically. On public 4D CT benchmarks it beats neural-field and radiative-Gaussian baselines in fidelity, temporal consistency and runtime. AAAI 2027, code public (MIT).

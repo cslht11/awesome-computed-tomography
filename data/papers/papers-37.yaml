@@ -1,0 +1,10 @@
+# Batch: 2026-12-28 user-approved (LEO-Gaussian, AAAI 2027).
+- id: "leo-gaussian"
+  abbr: "LEO-Gaussian"
+  title: "LEO-Gaussian: Structure-First Lagrangian-Eulerian Radiative Gaussian Splatting for Continuous-Time Tomographic Reconstruction"
+  year: 2027
+  venue: "AAAI"
+  topics: [dynamic, gaussian, sparse-view]
+  paper: "https://arxiv.org/abs/2612.16541"
+  code: "https://github.com/loveberryc/LEO-Gaussian"
+  note: "Structure-first Lagrangian-Eulerian radiative Gaussian splatting for continuous-time (4D) tomographic reconstruction from sparse projections (Guo, Zhao, Wang and Li): channel-wise splitting allocates centre correction and localised covariance residuals so centre corrections are weighted toward a low-rank anchor scaffold while a dense Eulerian field retains only complementary log-scale strain and conservative rotation updates, with local Jacobian analysis suppressing redundant transport and rigid rotation. On public 4D CT benchmarks it beats neural-field and radiative-Gaussian baselines in fidelity, temporal consistency and runtime, with held-out-view, multi-case HFEN/TRE/ROI, noise-jitter, initialisation and real biplanar experiments. AAAI 2027; code public (MIT)."

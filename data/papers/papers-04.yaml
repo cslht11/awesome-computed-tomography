@@ -1046,7 +1046,7 @@
 - id: "langmamba"
   abbr: "LangMamba"
   title: "LangMamba: A Language-driven Mamba Framework for Low-dose CT Denoising with Vision-language Models"
-  year: 2025
+  year: 2026
   venue: "TRPMS"
   topics: [low-dose]
   paper: "https://doi.org/10.1109/trpms.2025.3638141"
