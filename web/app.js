@@ -34,7 +34,11 @@
   function relevance() {
     if (!state.q) { return null; }
     var q = S.parse(state.q);
-    if (!q.tokens.length) { return null; }
+    if (!q.tokens.length) {
+      /* A query with no searchable tokens (pure punctuation) matches
+         nothing, not everything. */
+      return DATA.papers.map(function () { return 0; });
+    }
     var idx = ensurePaperIndex();
     var sets = S.matchSets(q, idx.vocab);
     var out = [];
@@ -1047,10 +1051,10 @@
     renderTopics();
     writeUrl();
 
-    document.getElementById("q").addEventListener("input", debounce(function (e) {
+    document.getElementById("q").addEventListener("input", function (e) {
       state.q = e.target.value.trim();
       apply();
-    }, 120));
+    });
 
     Array.prototype.forEach.call(document.querySelectorAll("#typeseg button"), function (b) {
       b.addEventListener("click", function () { setType(b.dataset.type); apply(); });

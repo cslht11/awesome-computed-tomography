@@ -396,8 +396,9 @@
         q = document.getElementById("q"), tag = document.getElementById("qtag");
     var KIND = { papers: t("kindPaper", "Paper"), toolkits: t("kindToolkit", "Toolkit"),
         datasets: t("kindDataset", "Dataset"), benchmarks: t("kindBenchmark", "Benchmark"),
-        learning: t("kindLearning", "Learning"), teams: t("kindTeam", "Team") };
-    var KINDS = ["papers", "toolkits", "datasets", "benchmarks", "learning", "teams"];
+        learning: t("kindLearning", "Learning"), teams: t("kindTeam", "Team"),
+        guides: t("kindGuide", "Guide") };
+    var KINDS = ["papers", "toolkits", "datasets", "benchmarks", "learning", "teams", "guides"];
 
     /* One index over all five sections, so the box finds a dataset, a toolkit or
        a book as readily as a paper. Built once, from data already in the page. */
@@ -406,7 +407,8 @@
     var M = S.mappers(topicName);
     var rows = [];
     KINDS.forEach(function (k) {
-      (D[k] || []).forEach(function (r) { rows.push({ k: k, r: r, rec: M[k](r) }); });
+      var list = k === "guides" ? ((D.guides || {}).items || []) : (D[k] || []);
+      list.forEach(function (r) { rows.push({ k: k, r: r, rec: M[k](r) }); });
     });
     var INDEX = S.build(rows, function (e) { return e.rec; });
 

@@ -173,7 +173,7 @@
   uses:
     - dataset: 2016 Low Dose CT Grand Challenge data
       usage: eval
-      evidence: "Experiments (Fig. 4 caption) — “Eight 512 × 512 images from the scans of two patients in the AAPM human phantom dataset [96] were used for testing.” The dataset footnote identifies it as “The 2016 NIH-AAPM-Mayo Clinic Low Dose CT Grand Challenge”, i.e. the TCIA release catalogued here; test images only, hence eval."
+      evidence: "Experiments (Fig. 4 caption) — “Eight 512 × 512 images from the scans of two patients in the AAPM human phantom dataset [96] were used for testing.” The dataset footnote identifies it as “The 2016 NIH-AAPM-Mayo Clinic Low Dose CT Grand Challenge”, i.e. the 2016 challenge release catalogued here (not a TCIA release); test images only, hence eval."
 
 - paper: casredscan
   uses:

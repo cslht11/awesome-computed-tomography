@@ -754,7 +754,11 @@ li.team {
 .graph-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
   margin: 18px 0 10px;
+  /* Reserve the toolbar + legend height before JS unhides it, so the
+     stage does not jump down on load (CLS). */
+  min-height: 76px; align-content: flex-start;
 }
+.graph-bar[hidden] { display: flex; visibility: hidden; }
 .graph-bar input[type="search"] {
   font: 400 14.5px var(--sans); color: var(--fg);
   background: var(--surface); border: 1px solid var(--border-control);

@@ -155,6 +155,7 @@ ui:
   kindBenchmark: "基准"
   kindLearning: "学习资源"
   kindTeam: "研究团队"
+  kindGuide: "指南"
   # ---- 团队区
   regionNorthAmerica: "北美"
   regionEurope: "欧洲"
@@ -1071,7 +1072,7 @@ toolkits:
     note: "澳大利亚国立大学的 GPU（CUDA）Python 库，用于模拟 X 射线 CT 透射实验并重建真实或仿真数据，带常用操作的命令行接口。显存外正投影支持任意平板探测器几何，覆盖体素化体积与 FORBILD 体模（精确线积分）；显存外解析重建支持扇束圆轨迹与锥束圆柱扫描；任意几何可用显存内 Landweber 与 SIRT 迭代重建。目前仅支持单 GPU 与方形像素平板数据，作者明言这是研究代码沙盒、可能随时有破坏性变更。2026 年 11 月发布首个正式版 v0.1.0，已上 PyPI。最新版本 v0.1.8（2026 年 11 月 30 日）。"
 datasets:
   "CT-RATE":
-    note: "50,188 个重建完成的三维胸部 CT 体积（1,430 万张二维切片），来自 21,304 名患者的 25,692 次扫描；每个体积都配对一份影像科报告，并标注 18 类异常。体积由多种重建方法与窗宽窗位生成，因此天然带有重建差异——但只有图像域，不含原始投影。CT-CLIP 与 CT-CHAT 的训练语料。"
+    note: "**仅图像。** Hugging Face 上访问受门禁（需同意条款；禁止再分发、仅限学术用途），不是自由下载。50,188 个重建完成的三维胸部 CT 体积（1,430 万张二维切片），来自 21,304 名患者的 25,692 次扫描；每个体积都配对一份影像科报告，并标注 18 类异常。体积由多种重建方法与窗宽窗位生成，因此天然带有重建差异，不含原始投影。CT-CLIP 与 CT-CHAT 的训练语料。"
   "LoDoPaB-CT":
     note: "**Projection + image.** 42,895 对仿真人体胸腔切片（LIDC/IDRI），单一噪声水平（N0 = 4096）——其他剂量水平需自行重仿真。事实上的低剂量 CT 标准基准；附有调优良好的 FBP/U-Net 参考流程。"
   "LDCT-and-Projection-data":
@@ -1081,19 +1082,17 @@ datasets:
   "2DeteCT":
     note: "**Projection + image.** 5,000 张真实实验采集的混合物体二维切片，三个剂量水平，多种源-探测器几何。非常适合做可复现的真实数据 CT 基准测试。"
   "Helsinki Tomography Challenge 2022":
-    note: "**Projection only.** 体模与莲藕的真实有限角正弦图；配套挑战赛定义了标准的有限角协议。适合检验有限角重建算法在真实测量数据上的表现。"
+    note: "**投影 + 图像。** 26 个塑料体模（5 个训练体模 + 21 个挑战体模）的真实有限角扇束正弦图，数据包另含真值重建与分割示例；配套挑战赛定义了标准的有限角协议。适合检验有限角重建算法在真实测量数据上的表现。"
   "SPARE 4D-CBCT":
     note: "**Projection + image.** 用于呼吸运动分辨重建的胸部四维锥束 CT；动态 CBCT 的参照基准。数据来自悉尼大学 Image X 研究所的 SPARE 挑战赛。"
   "ToothFairy2":
-    note: "480 例牙科 CBCT 扫描，带三维牙齿与颌骨标注；规模可观，适合做 CBCT 域预训练。**Image domain only** — 只发布体数据，不带原始投影。"
+    note: "**仅图像。** 480 例牙科 CBCT 扫描，带三维牙齿与颌骨标注；规模可观，适合做 CBCT 域预训练。只发布体数据，不带原始投影。访问受门禁——需在挑战赛网站注册才能下载；Zenodo 记录（10990960）只是简短说明 PDF，不是数据本身。许可证 CC BY-NC-SA 4.0。"
   "Pancreatic-CT-CBCT-SEG":
     note: "**Image only.** 40 例胰腺癌放疗患者（MSKCC），每例含一次屏气计划 CT 与两次 kV CBCT 扫描——80 次 CBCT 中有 58 次为 200° 有限角采集——两类图像上都有专家勾画的危及器官轮廓。真实的配对 CT–CBCT 数据，可用于 CBCT 校正、配准与合成 CT 研究；只提供重建体，没有原始投影。"
   "CT-CMM Benchmark":
     note: "**Projection + image.** 面向增材制造（激光粉末床熔融）Ti-6Al-4V 与 Inconel 625 沙漏形内腔壁厚验证的锥束 CT–CMM 基准，粗糙态与化学铣削态各一（TomoBank tomo_00110–00114）。每例配齐原始投影、重建体、CT 表面分割、名义 CAD、带壁厚配对向量的 CMM 点云，以及派生的表面/壁厚偏差标签；另附 Chinook 旋翼毂叶片集作高衰减重建参照。Comet Yxlon FF35 采集（360°，4500 投影，33.3 µm 体素）；数据经 Globus 获取。配套预印本在 Research Square，已投 Scientific Reports 审稿中。"
   "LIDC-IDRI":
     note: "1,018 例胸部 CT，带四位放射科医师的结节标注。LoDoPaB-CT 与多数仿真低剂量数据所依据的解剖来源。"
-  "LIDC-RealPairs":
-    note: "179 例 LIDC-IDRI 患者，每例一对真实胸片（正位 PA + 侧位，带 DICOM 几何）配同一患者的胸部 CT，CT 导出肺部网格（TotalSegmentator 分割转表面网格）与配准位姿（CT 刚性配准到胸部模板）。专做 2D→3D 重建——首个用临床双平面 X 线配单独采集 CT 做 3D 形状重建的公开基准。2026-11-25 由慕尼黑工业大学（Rath、Bongratz、Wachinger）发布，是 SLUSH 论文（arXiv:2611.35961）的配套数据。共 358 张胸片，约 3.2 GB。访问受限，需在 Zenodo 上申请下载。"
   "VICTRE-Paired":
     note: "**投影 + 图像。** FDA VICTRE 虚拟乳腺体模的 DBT 重建版（arXiv:2612.39259，已投 Scientific Data）：2,993 个体模、25 个投影（±25° 有限角）、全/50%/25%/10% 四档剂量线积分投影 + OS-SART 全剂量参考 + ASTRA cone_vec 几何，Hugging Face 上 CC BY 4.0、约 97.5 GB，生成代码 MIT。caveat：参考是全剂量重建不是体模真值，单一模拟器/几何。"
   "HiLo-CBCT-LTR":
@@ -1107,7 +1106,7 @@ datasets:
   "LUNA16":
     note: "888 例薄层胸部 CT，统一重采样到 1 mm 并带结节标注；干净、整理得当的去噪/检测基准。源自 LIDC-IDRI，是肺结节检测最常用的公开基准之一。"
   "KiTS23":
-    note: "599 例腹部 CT（489 训练 + 110 测试），带肾肿瘤与囊肿标注，来自 KiTS23 一届。"
+    note: "**仅图像。** 599 例腹部 CT（489 训练 + 110 测试），带肾肿瘤与囊肿标注，来自 KiTS23 一届。许可证 CC BY-NC-SA 4.0（含相同方式共享）。"
   "Pancreas-CT (NIH)":
     note: "82 例腹部增强 CT，带专家标注的胰腺掩模；规模不大但使用极广的参照集。"
   "BTCV (Beyond the Cranial Vault)":
@@ -1143,7 +1142,7 @@ datasets:
   "AutoPET-II":
     note: "1,014 例全身 PET/CT 检查，带病灶掩模；当 CT 重建要喂给下游任务相位关。"
   "HECKTOR":
-    note: "头颈部 PET/CT，带原发肿瘤勾画；五届标注口径一致。"
+    note: "**仅图像。** 头颈部 PET/CT，带原发肿瘤勾画；五届标注口径一致（2020–2022、2025、2026）。访问目前关闭——主办方明确表示现阶段无法提供数据；参赛需签协议并获批准，未标明 CC 许可证。"
   "CT Lymph Nodes":
     note: "176 例腹部 CT，带纵隔与腹部淋巴结标注。"
   "NLST":

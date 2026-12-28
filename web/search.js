@@ -452,9 +452,13 @@
       };
     }
 
+    function guide(r) {
+      return { title: plain(r.title), meta: "guide", body: join([r.note]) };
+    }
+
     return {
       papers: paper, toolkits: toolkit, datasets: dataset,
-      benchmarks: benchmark, learning: learning, teams: team
+      benchmarks: benchmark, learning: learning, teams: team, guides: guide
     };
   }
 

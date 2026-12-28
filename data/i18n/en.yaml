@@ -176,6 +176,7 @@ ui:
   kindBenchmark: "Benchmark"
   kindLearning: "Learning"
   kindTeam: "Team"
+  kindGuide: "Guide"
   noMatch: "No match for “{q}”"
   showAll: "Show all {n} matching papers ↵"
   showAllOne: "Show all {n} matching paper ↵"

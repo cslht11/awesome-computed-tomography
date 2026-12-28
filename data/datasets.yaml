@@ -39,7 +39,7 @@
   modality: 2D fan-beam
   tasks: [limited-angle, reconstruction]
   license: CC BY 4.0
-  note: "**Projection only.** Real limited-angle sinograms of phantoms and of a lotus root; the accompanying challenge defines the standard limited-angle protocol."
+  note: "**Projection + image.** Real limited-angle fan-beam sinograms of 26 plastic phantoms (5 training + 21 challenge phantoms) with ground-truth reconstructions and segmentation examples in the deposit; the accompanying challenge defines the standard limited-angle protocol."
 
 - name: SPARE 4D-CBCT
   url: https://image-x.sydney.edu.au/spare-challenge/
@@ -49,12 +49,12 @@
   note: "**Projection + image.** Thoracic 4D cone-beam CT for breathing-motion-resolved reconstruction; the reference benchmark for dynamic CBCT."
 
 - name: ToothFairy2
-  url: https://doi.org/10.5281/zenodo.10990960
+  url: https://toothfairy2.grand-challenge.org/dataset/
   homepage: https://toothfairy2.grand-challenge.org/
   modality: cone-beam, dental
   tasks: [cbct, reconstruction, segmentation]
-  license: CC BY 4.0
-  note: "480 dental CBCT scans with 3D tooth and jaw annotations; large-scale and useful for CBCT-domain pretraining. **Image domain only** — volumes are released without raw projections."
+  license: CC BY-NC-SA 4.0
+  note: "**Image only.** 480 dental CBCT scans with 3D tooth and jaw annotations; large-scale and useful for CBCT-domain pretraining. Volumes are released without raw projections. Access is gated — registration on the challenge site is required to download; the Zenodo record (10990960) is only a short description PDF, not the data."
 
 - name: Pancreatic-CT-CBCT-SEG
   url: https://www.cancerimagingarchive.net/collection/pancreatic-ct-cbct-seg/
@@ -78,7 +78,7 @@
   modality: chest CT
   tasks: [reconstruction, denoising, detection, segmentation]
   license: CC BY-NC-SA 4.0
-  note: "50,188 reconstructed 3D chest CT volumes (14.3M 2D slices) from 25,692 scans of 21,304 patients, every volume paired with its radiology report and labelled for 18 abnormalities. Reconstructed with several methods and window settings, so it carries realistic reconstruction variability — but image domain only, with no raw projections. The corpus behind CT-CLIP and CT-CHAT."
+  note: "**Image only.** Access is gated on Hugging Face (agreement required; redistribution prohibited, academic use only), so it is not freely downloadable. 50,188 reconstructed 3D chest CT volumes (14.3M 2D slices) from 25,692 scans of 21,304 patients, every volume paired with its radiology report and labelled for 18 abnormalities. Reconstructed with several methods and window settings, so it carries realistic reconstruction variability — but image domain only, with no raw projections. The corpus behind CT-CLIP and CT-CHAT."
 
 - name: LIDC-IDRI
   url: https://www.cancerimagingarchive.net/collection/lidc-idri/
@@ -86,13 +86,6 @@
   tasks: [denoising, segmentation, low-dose]
   license: CC BY 3.0
   note: "1,018 thoracic CT scans with four-radiologist nodule annotations. The source anatomy behind LoDoPaB-CT and most simulated low-dose data."
-
-- name: LIDC-RealPairs
-  url: https://zenodo.org/records/24535683
-  modality: biplanar X-ray + CT
-  tasks: [reconstruction, benchmarking]
-  license: CC BY 3.0
-  note: "179 LIDC-IDRI patients, each with a pair of real chest radiographs (PA + lateral, with DICOM geometry) paired with the same patient's chest CT, from which lung meshes (TotalSegmentator segmentations as surface meshes) and registered poses (CT rigidly registered to a chest template) are derived. Built for 2D-to-3D reconstruction — the first public benchmark for 3D shape reconstruction from clinical biplanar X-rays paired with separately acquired CT. Released 2026-11-25 by TU Munich (Rath, Bongratz, Wachinger) as the companion data for the SLUSH paper (arXiv:2611.35961). 358 radiographs, about 3.2 GB. Access is restricted — request access on Zenodo to download."
 
 - name: DeepLesion
   url: https://nihcc.app.box.com/v/DeepLesion
@@ -112,8 +105,8 @@
   url: https://kits-challenge.org/kits23/
   modality: contrast CT
   tasks: [segmentation, reconstruction]
-  license: CC BY-NC 4.0
-  note: "599 abdominal CT scans (489 training + 110 test) with kidney-tumour and cyst annotations, from the KiTS23 edition."
+  license: CC BY-NC-SA 4.0
+  note: "**Image only.** 599 abdominal CT scans (489 training + 110 test) with kidney-tumour and cyst annotations, from the KiTS23 edition."
 
 - name: Pancreas-CT (NIH)
   url: https://www.cancerimagingarchive.net/collection/pancreas-ct/
@@ -224,8 +217,8 @@
   url: https://hecktor.grand-challenge.org/
   modality: PET/CT
   tasks: [segmentation, prognosis]
-  license: CC BY-NC 4.0
-  note: "Head-and-neck PET/CT with primary-tumour delineations; five editions of consistent annotations."
+  license: see source
+  note: "**Image only.** Head-and-neck PET/CT with primary-tumour delineations; five editions of consistent annotations (2020-2022, 2025, 2026). Access is currently closed — the organisers state they cannot give access to the dataset at this time; participation requires a signed agreement and approval, and no CC licence is stated."
 
 - name: CT Lymph Nodes
   url: https://www.cancerimagingarchive.net/collection/ct-lymph-nodes/
@@ -634,7 +627,7 @@
   homepage: https://physicaldb.ece.ufl.edu/index.php/pcb-x-ray-raw-data-collection/
   modality: industrial cone-beam CT
   tasks: [reconstruction, segmentation]
-  license: CC BY 4.0
+  license: see source
   year: 2022
   note: "**Projection + image.** The only publicly available PCB CT dataset with raw projections found so far: 5 printed circuit boards scanned on a GE v|tome|x m240 nano-CT with a flat-panel detector (360-degree 2D X-ray projections), with reconstructed volumes as 16-bit TIFF stacks (486–1920 slices per board), hand-segmented copper layers and semantic vertex annotations (e.g. PCB1: 164 vias, 55 traces, 29 pads). Origin is hardware assurance / reverse engineering (Trojan detection, netlist extraction), not reconstruction research, but the projection + reference-volume + layer-annotation combination is directly usable for reconstruction work. Download requires registration on PhysicalDB (Contact Us form, may need manual admin review; no Google login). Per-board projection counts are not stated on the public pages. The dataset pages state no separate licence; the accompanying paper is CC BY 4.0."
 

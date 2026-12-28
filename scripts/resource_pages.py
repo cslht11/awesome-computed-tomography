@@ -54,7 +54,7 @@ LICENSE_URLS = {
 # source's own terms ("see source") or a use restriction ("research use"):
 # structured data omits `license` for these rather than publishing a
 # free-text string Google cannot recognise as a licence.
-UNKNOWN_LICENSE = ("", "see source", "unknown", "research use")
+UNKNOWN_LICENSE = ("", "unknown")  # "see source"/"research use" are shown as-is: a stated restriction beats a blank
 
 
 def esc(s):
@@ -155,7 +155,7 @@ def plain(md):
     return re.sub(r"\s+", " ", t).strip()
 
 
-DOMAIN_RE = re.compile(r"^\s*\*\*(Projection \+ image|Projection only)\.\*\*\s*", re.I)
+DOMAIN_RE = re.compile(r"^\s*\*\*(Projection \+ image|Projection only|Image only)\.\*\*\s*", re.I)
 
 
 def domain_of(note_en):
@@ -166,7 +166,8 @@ def domain_of(note_en):
     "only image domain" in its note. Anything else is "not stated"."""
     m = DOMAIN_RE.match(note_en or "")
     if m:
-        return "both" if "image" in m.group(1).lower() else "projection"
+        g = m.group(1).lower()
+        return "both" if g.startswith("projection +") else ("image" if g.startswith("image") else "projection")
     low = (note_en or "").lower()
     if "image domain only" in low or "only image domain" in low or "image-domain only" in low:
         return "image"

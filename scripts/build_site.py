@@ -195,10 +195,18 @@ def abbr_title(p):
     # Inline TeX like "$K$-NeAS" shows as plain text: drop the $ delimiters.
     title = re.sub(r"\$([^$]+)\$", r"\1", p["title"])
     if name and title.lower().startswith(name.lower()):
-        rest = title[len(name):].lstrip(" :\u2014\u2013-")
-        if rest:
-            return name, rest
-        return name, title
+        head = title.strip().split()[0].rstrip(".,:;").lower() if title.strip() else ""
+        if head == name.lower():
+            rest = title[len(name):].lstrip(" \t\r\n:,\u2014\u2013-")
+            m = re.search(r"\(([^()]*)\)\s*$", rest)
+            if m:
+                body = m.group(1).strip().lower()
+                low = name.lower()
+                if body == low or body.endswith(": " + low) or body.split(", ")[-1] == low:
+                    rest = rest[:m.start()].rstrip(" ,;")
+            if rest:
+                return name, rest
+            return name, title
     return name, title
 
 
@@ -892,9 +900,11 @@ def paper_url(p):
 
 def paper_label(p):
     name, rest = abbr_title(p)
-    if rest.startswith(","):
-        # "LoDoPaB-CT, a benchmark dataset ..." is not "LoDoPaB-CT: , a ...".
-        return re.sub(r"\$([^$]+)\$", r"\1", p["title"])
+    title = re.sub(r"\$([^$]+)\$", r"\1", p["title"])
+    if name and title.lower().startswith(name.lower() + ","):
+        # "LoDoPaB-CT, a benchmark dataset ..." keeps its comma, matching
+        # the citation name in the Dataset JSON-LD.
+        return title
     return ("%s: %s" % (name, rest)) if name and rest != p["title"] and rest != name else (
         re.sub(r"\$([^$]+)\$", r"\1", p["title"]))
 

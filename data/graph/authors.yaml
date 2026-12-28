@@ -8,15 +8,17 @@ tamp:
   - name: Zhan Wu
     openalex_author_id: https://openalex.org/A5040315468
   - name: Shangwen Yang
-    openalex_author_id: null
+    openalex_author_id: https://openalex.org/A5023376768
   - name: Yuan Gao
-    openalex_author_id: null
+    openalex_author_id: https://openalex.org/A5163787404
   - name: Chenyu You
     openalex_author_id: https://openalex.org/A5076320750
   - name: Ge Wang
     openalex_author_id: https://openalex.org/A5100400458
   - name: Shuo Li
     openalex_author_id: https://openalex.org/A5100386630
+  - name: Yuting He
+    openalex_author_id: https://openalex.org/A5101476695
   - name: Yang Chen
     openalex_author_id: https://openalex.org/A5100639746
   matched_by: doi

@@ -50,7 +50,7 @@ dual-dict: >-
   This few-view reconstruction method couples SART with dictionary learning, sparse representation, and TV minimization using two dictionaries — a transitional one for atom matching and a global one for image updating — outperforming SART and SART-TV on simulated and real projections.
 
 dual-domain-u-nets-with-embedded-back-projection-operators-f: >-
-  We propose a deep learning method for motion-resolved 4D CBCT reconstruction from conventional free-breathing scans, without a respiratory signal or explicit projection binning. Experts preferred our method for tumor visibility (59% vs.
+  We propose a deep learning method for motion-resolved 4D CBCT reconstruction from conventional free-breathing scans, without a respiratory signal or explicit projection binning. Experts preferred our method for tumor visibility in a reader study.
 
 dudodp-mar: >-
   In this paper, we propose an unsupervised MAR method based on the diffusion model, a generative model with a high capacity to represent data distributions. Moreover, our method demonstrates superior visual results compared to both supervised and unsupervised methods on clinical datasets.
@@ -194,7 +194,7 @@ h3d-marnet-wavelet-guided-dual-path-learning-for-metal-artif: >-
   We propose H3D-MarNet, a two-stage framework for artifact-aware CT domain transformation from kilo-voltage CT (kVCT) to mega-voltage CT (MVCT). In the first stage, a wavelet-based preprocessing module suppresses metal-induced artifacts through frequency-aware denoising while preserving anatomical structures.
 
 haru-net-hybrid-attention-residual-u-net-for-edge-preserving: >-
-  To address this research gap, we propose a novel Hybrid Attention Residual U-Net (HARU-Net) for high-quality denoising of CBCT data, trained on a cadaver dataset of human hemimandibles acquired using a high-resolution protocol of the 3D Accuitomo 170 (J.
+  To address this research gap, we propose a novel Hybrid Attention Residual U-Net (HARU-Net) for high-quality denoising of CBCT data, trained on a cadaver dataset of human hemimandibles acquired using a high-resolution protocol of the 3D Accuitomo 170.
 
 hd-cnn: >-
   The suppression of streak artifacts in computed tomography with a limited-angle configuration is challenging. In this paper, we present a hybrid-domain convolutional neural network (hdNet) for the reduction of streak artifacts in limited-angle computed tomography.
