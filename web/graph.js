@@ -132,6 +132,15 @@
     svg.setAttribute("aria-label", t("graphTitle", "Knowledge graph"));
     svg.style.cssText = "width:100%;height:100%;display:block;touch-action:none;cursor:grab";
     var view = { x: minx-40, y: miny-40, w: (maxx-minx)+80, h: (maxy-miny)+80 };
+    // Fit the stage aspect: expand the shorter view dimension so the
+    // slice fills the frame instead of letterboxing into a corner.
+    var rect0 = stage.getBoundingClientRect();
+    if (rect0.width > 0 && rect0.height > 0) {
+      var want = rect0.width / rect0.height, have = view.w / view.h;
+      if (have < want) { var nw = view.h * want; view.x -= (nw - view.w) / 2; view.w = nw; }
+      else { var nh = view.w / want; view.y -= (nh - view.h) / 2; view.h = nh; }
+    }
+    var homeView = { x: view.x, y: view.y, w: view.w, h: view.h };
     function applyView(){ svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h); }
     applyView();
     var edgeEls = EDGES.map(function (e) {
@@ -218,7 +227,7 @@
     if (counts) counts.textContent = G.nodes.length + " / " + (G.total||G.nodes.length);
     var reset=document.getElementById("graph-reset");
     if (reset) reset.addEventListener("click", function(){
-      view={x:minx-40,y:miny-40,w:(maxx-minx)+80,h:(maxy-miny)+80};
+      view={x:homeView.x,y:homeView.y,w:homeView.w,h:homeView.h};
       applyView(); highlight(null); });
     var search=document.getElementById("graph-search");
     if (search) search.addEventListener("change", function(){
