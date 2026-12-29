@@ -78,14 +78,14 @@ jobs:
         if: steps.fresh.outputs.stale != 'true'
         run: python scripts/build.py --check
 
-      - name: Build site
-        if: steps.fresh.outputs.stale != 'true'
-        run: python scripts/build_site.py
-
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: steps.fresh.outputs.stale != 'true'
         with:
           node-version: "22"
+
+      - name: Build site
+        if: steps.fresh.outputs.stale != 'true'
+        run: python scripts/build_site.py
 
       # P0-2: the deploy must not ship what validation rejects. These are
       # the same suites validate.yml runs — test_search, test_seo and
