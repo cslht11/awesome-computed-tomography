@@ -136,9 +136,12 @@
     // slice fills the frame instead of letterboxing into a corner.
     var rect0 = stage.getBoundingClientRect();
     if (rect0.width > 0 && rect0.height > 0) {
-      var want = rect0.width / rect0.height, have = view.w / view.h;
-      if (have < want) { var nw = view.h * want; view.x -= (nw - view.w) / 2; view.w = nw; }
-      else { var nh = view.w / want; view.y -= (nh - view.h) / 2; view.h = nh; }
+      var want = rect0.width / rect0.height;
+      // Fill the frame width (sigma frames by the larger span and crops
+      // the other axis); letterboxing a tall slice left it half-width.
+      var cx0 = view.x + view.w / 2, cy0 = view.y + view.h / 2;
+      view.h = view.w / want;
+      view.x = cx0 - view.w / 2; view.y = cy0 - view.h / 2;
     }
     var homeView = { x: view.x, y: view.y, w: view.w, h: view.h };
     function applyView(){ svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h); }
