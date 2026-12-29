@@ -10966,3 +10966,54 @@ deep-image-prior-for-computed-tomography-reconstruction:
   - name: Željko Kereta
     openalex_author_id: https://openalex.org/A5075218826
   matched_by: doi
+curvature-diffusion-3d-reconstruction:
+  openalex: https://openalex.org/W7214785609
+  authors:
+  - name: Qing Zhou
+    openalex_author_id: https://openalex.org/A5100763993
+  - name: Ming Li
+    openalex_author_id: https://openalex.org/A5153533814
+  - name: Xiangyu Xu
+    openalex_author_id: https://openalex.org/A5100729469
+  - name: Xihang Qiu
+    openalex_author_id: https://openalex.org/A5108978360
+  - name: Vladimir Ternovskii
+    openalex_author_id: https://openalex.org/A5153490686
+  - name: Zhang Ye
+    openalex_author_id: https://openalex.org/A5115590655
+  - name: Siyuan Liu
+    openalex_author_id: https://openalex.org/A5100406620
+  - name: Chun Li
+    openalex_author_id: https://openalex.org/A5100373880
+  - name: Fei Richard Yu
+    openalex_author_id: https://openalex.org/A5100420016
+tomori:
+  openalex: https://openalex.org/W7252496062
+  authors:
+  - name: Linrui Dai
+    openalex_author_id: https://openalex.org/A5169319460
+  - name: Jinxiu Liang
+    openalex_author_id: https://openalex.org/A5067164547
+  - name: Chu Zhou
+    openalex_author_id: https://openalex.org/A5169291451
+  - name: Wangze Xu
+    openalex_author_id: https://openalex.org/A5113145182
+  - name: Mae Yamaguchi
+    openalex_author_id: https://openalex.org/A5094306159
+  - name: I‐Chao Shen
+    openalex_author_id: https://openalex.org/A5063942521
+  - name: Takashi Ijiri
+    openalex_author_id: https://openalex.org/A5033075918
+  - name: Imari Sato
+    openalex_author_id: https://openalex.org/A5101052713
+leo-gaussian:
+  openalex: https://openalex.org/W7250277000
+  authors:
+  - name: Kaiyu Guo
+    openalex_author_id: https://openalex.org/A5102936495
+  - name: Liang Zhao
+    openalex_author_id: https://openalex.org/A5168015021
+  - name: Biao Wang
+    openalex_author_id: https://openalex.org/A5133716420
+  - name: Kang Li
+    openalex_author_id: https://openalex.org/A5168050875
