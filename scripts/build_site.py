@@ -531,6 +531,16 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
         for e in langs)
     hreflang += ('<link rel="alternate" hreflang="x-default" href="%s">'
                  % esc(i18n.url_for(root, default)))
+    # Maintainer Person: only the existing public identity (the GitHub
+    # handle), per the maintainer's 2026-12-29 decision — no real name,
+    # no ORCID, no email. The project itself stays an Organization.
+    ld_person = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": base + "#maintainer",
+        "name": cfg.get("author", "cslht11"),
+        "sameAs": ["https://github.com/" + cfg.get("author", "cslht11")],
+    }
     ld_org = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -538,6 +548,7 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
         "name": cfg["title"],
         "url": base,
         "sameAs": [cfg["repo_url"]],
+        "maintainer": {"@id": base + "#maintainer"},
     }
     ld_site = {
         "@context": "https://schema.org",
@@ -578,6 +589,7 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
         '<meta name="twitter:description" content="%s">' % esc(desc),
         '<link rel="license" href="%s">' % esc(cfg["content_license_url"]),
         '<link rel="alternate" type="application/json" href="./data.json" title="Machine-readable dataset">',
+        '<script type="application/ld+json">%s</script>' % safe_json(ld_person),
         '<script type="application/ld+json">%s</script>' % safe_json(ld_org),
         '<script type="application/ld+json">%s</script>' % safe_json(ld_site),
         '<script type="application/ld+json">%s</script>' % safe_json(ld_catalog),
