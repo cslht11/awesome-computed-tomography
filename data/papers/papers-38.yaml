@@ -1,0 +1,8 @@
+# Batch: 2026-12-29 user-approved (LPO-FP, library only).
+- id: "lpo-fp-limited-angle-diffusion"
+  abbr: "LPO-FP"
+  title: "Listwise Preference Optimization for Diffusion Model-based Limited-angle CT Reconstruction"
+  year: 2026
+  topics: [limited-angle, diffusion, self-supervised]
+  paper: "https://arxiv.org/abs/2612.41621"
+  note: "Listwise preference optimization (LPO-FP) adapting pretrained diffusion models (DDS/DOLCE) to limited-angle CT without paired ground truth (Shi et al., corresponding author Hengyong Yu, UMass Lowell): candidate reconstructions are ranked by a fixed reward combining projection fidelity, weak-observation frequency-component consistency and frozen diffusion-prior consistency, with a frozen TAP-CT encoder modulating regularisation strength. On CT-RATE, LIDC-IDRI and NSCLC-Radiomics under simulated 90-degree limited-angle acquisition, the full pipeline gains +0.70-3.13 dB PSNR, and +0.38-0.96 dB under an equal-budget 8-candidate selection, with bootstrap confidence intervals excluding zero. Pure arXiv preprint, no code; library only, excluded from the knowledge graph."

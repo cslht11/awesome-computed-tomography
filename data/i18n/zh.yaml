@@ -683,6 +683,8 @@ papers:
     note: "自训练生成模型在单一深度网络中结合数据似然与图像先验，含全变分正则化与约束物理解的 ADMM 求解器；代码与数据仅应要求提供。"
   "low-dose-dcnn-tomography":
     note: "深度 CNN 改善记录的投影质量，使低剂量快速采集将采集到的 X 射线层析信号提升至少 10 倍，CNN 增强的短曝光 SNR 接近长曝光投影，在仿真样本与小鼠脑数据上验证。"
+  "lpo-fp-limited-angle-diffusion":
+    note: "listwise 偏好优化（LPO-FP）把预训练扩散模型（DDS/DOLCE）适配到有限角 CT，无配对真值（通讯 Hengyong Yu，UMass Lowell）：候选重建按固定奖励排序，奖励结合投影保真、弱观测频率分量一致性与冻结扩散先验一致性，冻结 TAP-CT 编码器调正则强度。CT-RATE、LIDC-IDRI、NSCLC-Radiomics 模拟 90° 有限角下完整管线 PSNR +0.70–3.13 dB，bootstrap 区间不含零。纯 arXiv 预印本，无代码；只进库不进图谱。"
   "lwcdnet-metal-artifact":
     note: "基于迭代软阈值算法构建的可解释网络，以学习加权卷积字典单元表示伪影特征，轻量残差网络改善组织衰减恢复，金属掩模判别表示与跨分量约束；在合成与临床数据集上验证。"
   "maisi":

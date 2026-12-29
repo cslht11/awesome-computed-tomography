@@ -1,0 +1,3 @@
+# Batch: 2026-12-29 user-approved (LPO-FP EN quick-read).
+lpo-fp-limited-angle-diffusion: >-
+  LPO-FP adapts pretrained diffusion models (DDS/DOLCE) to limited-angle CT without paired ground truth, using listwise preference optimization: candidate reconstructions are ranked by a fixed reward combining projection fidelity, weak-observation frequency-component consistency and frozen diffusion-prior consistency, with a frozen TAP-CT encoder modulating regularisation strength. On CT-RATE, LIDC-IDRI and NSCLC-Radiomics under simulated 90-degree limited-angle acquisition, the full pipeline gains +0.70-3.13 dB PSNR with bootstrap intervals excluding zero. Pure arXiv preprint, no code.

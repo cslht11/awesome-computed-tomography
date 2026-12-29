@@ -1,0 +1,3 @@
+# Batch: 2026-12-29 user-approved (LPO-FP ZH quick-read).
+lpo-fp-limited-angle-diffusion: >-
+  LPO-FP 用 listwise 偏好优化把预训练扩散模型（DDS/DOLCE）适配到有限角 CT，无需配对真值：候选重建按固定奖励排序，奖励结合投影保真、弱观测频率分量一致性与冻结扩散先验一致性，冻结的 TAP-CT 编码器调正则强度。CT-RATE、LIDC-IDRI、NSCLC-Radiomics 三数据集、模拟 90° 有限角下，完整管线 PSNR +0.70–3.13 dB，bootstrap 置信区间不含零。纯 arXiv 预印本，无代码。
