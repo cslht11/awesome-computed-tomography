@@ -138,7 +138,29 @@ TASK_ZH = {
     "synthetic-ct": "合成 CT",
     "quality-assessment": "质量评估",
     "self-supervised": "自监督",
+    "classical": "经典方法",
+    "diffusion": "扩散模型",
+    "gaussian": "高斯溅射",
+    "inr": "隐式神经表示",
+    "other": "其他",
+    "survey": "综述",
+    "unrolling": "深度展开",
 }
+
+
+def link_label(s, url, default):
+    """Facts-table label naming what the link actually is (audit L-12):
+    an arXiv URL is not an official page, a DOI is not a homepage."""
+    u = str(url or "")
+    if "arxiv.org/abs/" in u:
+        return s.get("factArxiv", "arXiv")
+    if "doi.org/" in u:
+        return s.get("factPaperDoi", "Paper (DOI)")
+    if "zenodo.org/" in u:
+        return s.get("factZenodo", "Zenodo record")
+    if "github.com/" in u:
+        return s.get("factGithub", "GitHub")
+    return default
 
 
 def localize_tasks(tasks, code):
@@ -649,9 +671,11 @@ class Site(object):
             facts.append((s["factLicense"], self.ext(lu, r["license"]) if lu else esc(r["license"])))
         if r.get("year"):
             facts.append((s["factYear"], esc(r["year"])))
-        facts.append((s["factLink"], self.ext(r["url"], r["url"])))
+        facts.append((link_label(s, r["url"], s["factLink"]),
+                      self.ext(r["url"], r["url"])))
         if r.get("homepage"):
-            facts.append((s["factHomepage"], self.ext(r["homepage"], r["homepage"])))
+            facts.append((link_label(s, r["homepage"], s["factHomepage"]),
+                          self.ext(r["homepage"], r["homepage"])))
         dois = self.dois(pg)
         if dois:
             facts.append((s["factDoi"], ", ".join(self.ext("https://doi.org/" + d, d) for d in dois)))

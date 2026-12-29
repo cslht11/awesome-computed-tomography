@@ -581,7 +581,8 @@
     renderTable(host, cols,
       rows.map(function (l) {
         var nm = '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label || l.name) + "</a>";
-        return ["@@HTML@@" + nm, l.type || "-", "@@HTML@@" + mdInline(l.note)];
+        var TYPE_ZH = { book: "图书", course: "课程", list: "清单", tool: "工具", tutorial: "教程" };
+        return ["@@HTML@@" + nm, (IS_ZH && TYPE_ZH[l.type]) || l.type || "-", "@@HTML@@" + mdInline(l.note)];
       }));
     /* The site's own guides, as a small group above the outside resources. */
     var table = host.querySelector("table");

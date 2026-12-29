@@ -130,6 +130,10 @@ strings:
     factYear: Year
     factLink: Official page
     factHomepage: Homepage
+    factArxiv: arXiv
+    factPaperDoi: "Paper (DOI)"
+    factZenodo: Zenodo record
+    factGithub: GitHub
     factDoi: DOI
     domainBoth: "Projection + image"
     domainProjection: "Projection only"
@@ -204,6 +208,10 @@ strings:
     factYear: 年份
     factLink: 官方页面
     factHomepage: 主页
+    factArxiv: arXiv
+    factPaperDoi: "论文（DOI）"
+    factZenodo: Zenodo 记录
+    factGithub: GitHub
     factDoi: DOI
     domainBoth: "投影 + 图像"
     domainProjection: "仅投影"

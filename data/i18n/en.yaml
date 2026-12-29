@@ -210,6 +210,8 @@ ui:
   graphLineageCounts: "{n} milestones \u00b7 {y0}\u2013{y1}"
   treeHint: "Drag to pan \u00b7 Ctrl/\u2318 + scroll or pinch to zoom \u00b7 double-click for the whole tree"
   treeReset: "Reset view"
+  treeZoomOut: "Zoom out"
+  treeZoomIn: "Zoom in"
   treeHeading: "The tree"
   treeLegendCited: "Solid: the later paper cites the earlier one ({n})."
   treeLegendEditorial: "Dashed: a step the curators drew between related work, not a citation ({n})."

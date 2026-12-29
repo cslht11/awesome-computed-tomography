@@ -125,7 +125,7 @@
   url: https://github.com/LoraLinH/Awesome-CT-Reconstruction
   type: list
   tasks: [survey]
-  note: "The best-known prior CT reconstruction list. Useful for cross-checking coverage of the 2020-2024 literature."
+  note: "The best-known prior CT reconstruction list. Useful for cross-checking coverage of the literature through March 2025."
 
 - name: CT Denoising Review
   url: https://github.com/SSinyu/CT-Denoising-Review

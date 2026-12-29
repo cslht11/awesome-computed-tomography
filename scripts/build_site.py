@@ -1436,13 +1436,15 @@ def render_lineage_body(payload, ov, code, lineage):
     bits.append('<h2 class="sr-only">%s</h2>' % esc(ov.ui("treeHeading", "The tree")))
     bits.append(
         '<div class="tree-ui"><div class="tree-bar"><span class="tree-hint">%s</span>'
-        '<span class="tree-btns"><button type="button" class="tree-btn" data-act="out" aria-label="Zoom out">\u2212</button>'
-        '<button type="button" class="tree-btn" data-act="in" aria-label="Zoom in">+</button>'
+        '<span class="tree-btns"><button type="button" class="tree-btn" data-act="out" aria-label="%s">\u2212</button>'
+        '<button type="button" class="tree-btn" data-act="in" aria-label="%s">+</button>'
         '<button type="button" class="tree-btn" data-act="reset">%s</button></span></div>'
         '<div class="tree-viewport" tabindex="0">%s</div>'
         '<script type="application/json" class="tree-layout">%s</script>'
         '<script src="{{ROOT}}lineage.js?v=%s"></script></div>'
         % (esc(ov.ui("treeHint", "Drag to pan \u00b7 scroll to zoom")),
+           esc(ov.ui("treeZoomOut", "Zoom out")),
+           esc(ov.ui("treeZoomIn", "Zoom in")),
            esc(ov.ui("treeReset", "Reset view")), "".join(stage),
            safe_json(layout), _asset_version("lineage.js")))
 

@@ -196,6 +196,8 @@ ui:
   graphLineageCounts: "{n} 个里程碑 · {y0}–{y1}"
   treeHint: "拖拽平移 · Ctrl/⌘ + 滚轮或双指捏合缩放 · 双击查看全图"
   treeReset: "重置视图"
+  treeZoomOut: "缩小"
+  treeZoomIn: "放大"
   treeHeading: "谱系树"
   treeLegendCited: "实线：后一篇论文引用了前一篇（{n} 条）。"
   treeLegendEditorial: "虚线：策展人依据研究脉络画出的承接关系，并非引用（{n} 条）。"
@@ -1351,7 +1353,7 @@ learning:
   "SimpleITK":
     note: "医学体数据的标准 I/O 与重采样层；本列表中几乎所有 CT 数据集都通过它加载最省事。"
   "Awesome CT Reconstruction (LoraLinH)":
-    note: "最知名的前作 CT 重建列表。适合交叉核对 2020–2024 年文献的覆盖情况。"
+    note: "最知名的前作 CT 重建列表。适合交叉核对截至 2025 年 3 月的文献覆盖情况。"
   "CT Denoising Review":
     note: "专注低剂量 CT 去噪，侧重 SSinyu/Mayo 一脉的方法。"
   "Awesome 3D Gaussian Splatting":
