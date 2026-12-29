@@ -273,6 +273,26 @@ ok("github reaches all " + ghPapers + " papers linking there (" + ghHits + " hit
 ok("single CJK character recalls and highlights",
   S.search(ZH.index, "稀").length > 0 && S.terms("稀").indexOf("稀") >= 0);
 
+
+/* Hand-labeled query set (tests/search_labels.json): the stage-2 ranking
+   guardrail. Every labeled query must keep an expected title in its top 5;
+   IDF/coverage/bigram tuning is judged against this set, not anecdotes. */
+const labels = JSON.parse(fs.readFileSync(path.join(__dirname, "search_labels.json"), "utf8"));
+[["en", EN], ["zh", ZH]].forEach(function (pair) {
+  (labels[pair[0]] || []).forEach(function (c) {
+    const hits = S.search(pair[1].index, c[0]).slice(0, 5).map(function (h) {
+      return { title: h.item.rec.title + " " + (h.item.rec.body || "") };
+    });
+    ok("label " + pair[0] + " " + JSON.stringify(c[0]),
+      hits.some(function (h) {
+        return c[1].some(function (w) {
+          return h.title.toLowerCase().indexOf(w.toLowerCase()) >= 0;
+        });
+      }),
+      hits.map(function (h) { return h.title; }).join(" | "));
+  });
+});
+
 /* ------------------------------------------------------------------ report */
 console.log("search core: %d passed, %d failed (%d records per language)",
   pass, failures.length, EN.all.length);

@@ -144,20 +144,23 @@
   /* Score one indexed record. 0 means "no match".
      `sets` (optional) maps each query token to the index keys it should try —
      see matchSets(). Without it, only exact token hits count. */
-  function score(doc, q, sets) {
+  function score(doc, q, sets, idf) {
     var toks = q.tokens;
     if (!toks.length) { return 0; }
     var sum = 0;
     var hit = 0;
     for (var i = 0; i < toks.length; i++) {
       var w = weightFor(doc, toks[i], sets ? sets[i] : null);
-      if (w) { sum += w; hit++; }
+      if (w) { sum += w * (idf && idf[toks[i]] ? idf[toks[i]] : 1); hit++; }
     }
     if (!hit) { return 0; }
     /* Coverage factor: a record matching every term beats one that matches a
        single high-weight term. The floor keeps a lone strong hit useful. */
     var coverage = hit / toks.length;
-    var s = sum * (0.35 + 0.65 * coverage);
+    /* Coverage tiers: matching every query token is a different class of
+       hit from matching most of them (a Chinese compound query decomposes
+       into uni/bigrams that generic records partially match). */
+    var s = sum * (0.35 + 0.65 * coverage) * (coverage >= 1 ? 1.6 : 1);
     /* Verbatim bonus: the query typed as one string is the strongest signal a
        substring search can give, so it is worth more than token overlap. */
     if (q.folded.length >= 2) {
@@ -223,7 +226,7 @@
     var sets = matchSets(q, index.vocab);
     var out = [];
     for (var i = 0; i < index.entries.length; i++) {
-      var s = score(index.entries[i].doc, q, sets);
+      var s = score(index.entries[i].doc, q, sets, index.idf);
       if (s > 0) { out.push({ item: index.entries[i].item, s: s }); }
     }
     out.sort(function (a, b) { return b.s - a.s; });
@@ -325,12 +328,20 @@
   function build(items, toRecord) {
     var entries = [];
     var vocab = Object.create(null);
+    var df = Object.create(null);
     for (var i = 0; i < items.length; i++) {
       var doc = index(toRecord(items[i]));
-      for (var k in doc.map) { vocab[k] = 1; }
+      for (var k in doc.map) { vocab[k] = 1; df[k] = (df[k] || 0) + 1; }
       entries.push({ doc: doc, item: items[i] });
     }
-    return { entries: entries, vocab: vocab };
+    /* IDF per token (audit stage 2): a rare token ("walnut") must outweigh
+       a corpus-common one ("dataset", "ct") at the same field weight, or
+       generic words flood the top hits. log(1 + N/df) keeps the factor in
+       a narrow band so field weights still dominate. */
+    var idf = Object.create(null);
+    var n = Math.max(1, entries.length);
+    for (var t in df) { idf[t] = Math.log(1 + n / df[t]); }
+    return { entries: entries, vocab: vocab, idf: idf };
   }
 
   /* ---------------------------------------------------------------- records
