@@ -496,6 +496,65 @@ async function testGraphSlice() {
   }
 }
 
+
+/* SVG renderer (?renderer=svg): jsdom can run it (no WebGL needed) with a
+   stubbed fetch serving the slice data.json from disk. Covers the parity
+   blockers: nodes render, click opens the panel with a title, fallback
+   collapses into details, legend checkboxes exist, no nested-interactive
+   role=img wrapper. */
+async function testGraphSvg() {
+  console.log("\n[graph] SVG renderer");
+  const rel = path.join("graph", "topic", "sparse-view", "index.html");
+  const data = JSON.parse(fs.readFileSync(
+    path.join(SITE, "graph", "topic", "sparse-view", "data.json"), "utf8"));
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", (e) => errors.push(e && e.message ? e.message : String(e)));
+  const dom = await JSDOM.fromFile(path.join(SITE, rel), {
+    runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
+    virtualConsole: vc,
+    url: "file://" + path.join(SITE, rel) + "?renderer=svg",
+    beforeParse: (window) => {
+      window.fetch = () => Promise.resolve({
+        ok: true, json: () => Promise.resolve(data) });
+      window.matchMedia = window.matchMedia || (() => ({ matches: false }));
+    }
+  });
+  await new Promise((resolve) => {
+    if (dom.window.document.readyState === "complete") resolve();
+    else dom.window.addEventListener("load", resolve);
+  });
+  await wait(500);
+  const win = dom.window, doc = win.document;
+  const svg = doc.querySelector("#graph-stage svg");
+  ok("[svg] svg renders in stage", !!svg);
+  ok("[svg] svg is not role=img (nested-interactive)",
+    !!svg && svg.getAttribute("role") !== "img", svg && svg.getAttribute("role"));
+  const nodes = svg ? svg.querySelectorAll("g[data-nid]") : [];
+  ok("[svg] nodes render", nodes.length > 50, nodes.length + " nodes");
+  ok("[svg] roving tabindex: one tabbable node",
+    Array.prototype.filter.call(nodes, (g) => g.getAttribute("tabindex") === "0").length === 1);
+  ok("[svg] legend checkboxes exist",
+    doc.querySelectorAll(".graph-legend input[type=checkbox]").length >= 3);
+  const fb = doc.getElementById("graph-fallback");
+  ok("[svg] fallback collapsed into details",
+    !!fb && fb.parentNode && fb.parentNode.tagName === "DETAILS");
+  if (nodes.length) {
+    nodes[0].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+    await wait(100);
+    const panel = doc.getElementById("graph-panel");
+    const name = doc.getElementById("gp-name");
+    ok("[svg] click opens panel with title",
+      !!panel && panel.hidden === false && !!name && name.textContent.trim().length > 0,
+      name ? name.textContent.trim() : "no gp-name");
+    const nb = doc.getElementById("gp-neighbours");
+    ok("[svg] panel neighbours rendered", !!nb && nb.querySelectorAll("a").length > 0);
+  }
+  const ownErrors = errors.filter((m) => !/sigma|graphology|canvas|webgl|navigationStart/i.test(m));
+  ok("[svg] no page-script errors", ownErrors.length === 0, errors.join("; ") || "clean");
+  win.close();
+}
+
 /* P0-5 (drawer half): chrome.js on a static page. */
 async function testDrawer() {
   console.log("\n[drawer] site/about/index.html");
@@ -675,6 +734,7 @@ async function testAuditFixes() {
   await testChinese();
   await testLineage();
   await testGraphSlice();
+  await testGraphSvg();
   await testDrawer();
   await testAuditFixes();
   console.log("\n%d passed, %d failed", pass, failures.length);

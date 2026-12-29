@@ -1750,10 +1750,13 @@ def render_graph_slice_body(ov, code, title, intro, sl, back="../",
              # graph.js then leaves the static fallback in charge.
              # The ?v= hashes keep HTML, renderer and data from the
              # same deploy (see _asset_version).
-             '<script src="{{ROOT}}graphology.min.js?v=%s"></script>'
-             % _asset_version(os.path.join("vendor", "graphology.min.js")),
-             '<script src="{{ROOT}}sigma.min.js?v=%s"></script>'
-             % _asset_version(os.path.join("vendor", "sigma.min.js")),
+             # Vendor scripts load only for the default sigma renderer;
+             # ?renderer=svg must not pay their download/parse cost.
+             '<script>if(!/[?&]renderer=svg\\b/.test(location.search)){'
+             'document.write(\'<script src="{{ROOT}}graphology.min.js?v=%s"><\\/script>\');'
+             'document.write(\'<script src="{{ROOT}}sigma.min.js?v=%s"><\\/script>\');}</script>'
+             % (_asset_version(os.path.join("vendor", "graphology.min.js")),
+                _asset_version(os.path.join("vendor", "sigma.min.js"))),
              '<script src="{{ROOT}}graph.js?v=%s"></script>'
              % _asset_version("graph.js")]
     return "\n".join(bits)

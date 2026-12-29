@@ -128,7 +128,7 @@
         miny=Math.min.apply(null,ys), maxy=Math.max.apply(null,ys);
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("role", "img");
+    svg.setAttribute("role", "group");
     svg.setAttribute("aria-label", t("graphTitle", "Knowledge graph"));
     svg.style.cssText = "width:100%;height:100%;display:block;touch-action:none;cursor:grab";
     var view = { x: minx-40, y: miny-40, w: (maxx-minx)+80, h: (maxy-miny)+80 };
@@ -172,15 +172,56 @@
     function showPanel(n) {
       var panel = document.getElementById("graph-panel");
       if (!panel) return;
-      var title = document.getElementById("gp-title");
-      if (title) title.textContent = label(n);
+      var typeEl = document.getElementById("gp-type");
+      if (typeEl) { typeEl.textContent = t("type_"+n.t, n.t);
+        typeEl.style.background = COLORS[n.t] || "#999";
+        typeEl.style.color = n.t === "venue" ? "#fff" : "#000"; }
+      var nameEl = document.getElementById("gp-name");
+      if (nameEl) nameEl.textContent = label(n);
       var meta = document.getElementById("gp-meta");
-      if (meta) meta.textContent = [t("type_"+n.t, n.t), n.y||""].filter(Boolean).join(" · ");
+      if (meta) {
+        meta.innerHTML = "";
+        var m = n.m || {}, rows = [];
+        function row(k,v){ if(v) rows.push([t(k,k),v]); }
+        if (n.y) row("mYear", String(n.y));
+        if (m.title) row("mTitle", m.title);
+        if (m.venue) row("mVenue", m.venue);
+        if (m.institution) row("mInstitution", m.institution);
+        if (m.license) row("mLicense", m.license);
+        if (m.modality) row("mModality", m.modality);
+        if (m.stars != null) row("mStars", String(m.stars));
+        rows.forEach(function(r){
+          var dt=document.createElement("dt"); dt.textContent=r[0];
+          var dd=document.createElement("dd"); dd.textContent=r[1];
+          meta.appendChild(dt); meta.appendChild(dd); });
+      }
+      var wrap = document.getElementById("gp-neighbours");
+      if (wrap) {
+        wrap.innerHTML = "";
+        var groups = {};
+        EDGES.forEach(function(e){
+          if (e[0]===n.id) (groups[e[2]]=groups[e[2]]||[]).push(e[1]);
+          if (e[1]===n.id) (groups[e[2]]=groups[e[2]]||[]).push(e[0]); });
+        Object.keys(groups).sort().forEach(function(kind){
+          var h=document.createElement("h4");
+          h.textContent=t("edge_"+kind,kind)+" · "+groups[kind].length;
+          wrap.appendChild(h);
+          var ul=document.createElement("ul");
+          groups[kind].slice(0,40).forEach(function(id){
+            var li=document.createElement("li"), a=document.createElement("a");
+            a.href="#"; a.textContent=label(byId[id]);
+            a.addEventListener("click", function(ev){ ev.preventDefault();
+              highlight(id); showPanel(byId[id]); });
+            li.appendChild(a); ul.appendChild(li); });
+          wrap.appendChild(ul); });
+      }
       var open = document.getElementById("gp-open");
       if (open) {
         if (n.href) { open.hidden=false;
           open.href = /^https?:/.test(n.href) ? n.href
             : new URL(n.href, new URL(ROOT, window.location.href)).href;
+          open.target = /^https?:/.test(n.href) ? "_blank" : "";
+          open.rel = "noopener";
         } else open.hidden = true;
       }
       panel.hidden = false;
@@ -213,9 +254,12 @@
     svg.addEventListener("click", function(){ highlight(null);
       var p=document.getElementById("graph-panel"); if(p) p.hidden=true; });
     var drag=null;
-    svg.addEventListener("pointerdown", function(ev){ drag={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y};
-      svg.setPointerCapture(ev.pointerId); });
+    svg.addEventListener("pointerdown", function(ev){
+      drag={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y,captured:false,pid:ev.pointerId}; });
     svg.addEventListener("pointermove", function(ev){ if(!drag) return;
+      if (!drag.captured && Math.hypot(ev.clientX-drag.x, ev.clientY-drag.y) > 4) {
+        drag.captured=true; svg.setPointerCapture(drag.pid); }
+      if (!drag.captured) return;
       var r=svg.getBoundingClientRect();
       view.x=drag.vx-(ev.clientX-drag.x)*view.w/r.width;
       view.y=drag.vy-(ev.clientY-drag.y)*view.h/r.height; applyView(); });
@@ -319,13 +363,17 @@
         if (byLabel[text.trim().toLowerCase()].indexOf(n.id)<0)
           byLabel[text.trim().toLowerCase()].push(n.id);
       });
-      var cycleKey=null, cycleAt=-1;
-      searchEl.addEventListener("change", function(){
+      var cycleKey=null, cycleAt=-1, enterAt=0;
+      function resolveSearch(){
         var key=searchEl.value.trim().toLowerCase();
         var ids=byLabel[key]; if(!ids||!ids.length) return;
         cycleAt=(cycleKey===key)?(cycleAt+1)%ids.length:0; cycleKey=key;
         var n=byId[ids[cycleAt]]; highlight(n.id); showPanel(n); flyTo(n);
-      });
+      }
+      searchEl.addEventListener("keydown", function(ev){
+        if (ev.key==="Enter") { enterAt=Date.now(); resolveSearch(); } });
+      searchEl.addEventListener("change", function(){
+        if (Date.now()-enterAt < 300) return; resolveSearch(); });
     }
     if (window.ResizeObserver) {
       var ro=new ResizeObserver(function(){
@@ -341,12 +389,28 @@
     labelBudget();
 
     var bar=document.querySelector(".graph-bar"); if(bar) bar.hidden=false;
+    var fb=document.getElementById("graph-fallback");
+    if (fb && fb.parentNode && fb.parentNode.tagName!=="DETAILS") {
+      var det=document.createElement("details"); det.className="graph-list";
+      var sum=document.createElement("summary");
+      sum.textContent=t("listToggle","Show this graph as a list");
+      det.appendChild(sum); fb.parentNode.insertBefore(det, fb); det.appendChild(fb); }
+    var closeBtn=document.getElementById("gp-close");
+    if (closeBtn) closeBtn.addEventListener("click", function(){
+      var p=document.getElementById("graph-panel"); if(p) p.hidden=true;
+      highlight(null); });
     var counts=document.getElementById("graph-counts");
     if (counts) counts.textContent = G.nodes.length + " / " + (G.total||G.nodes.length);
     var reset=document.getElementById("graph-reset");
     if (reset) reset.addEventListener("click", function(){
-      view={x:homeView.x,y:homeView.y,w:homeView.w,h:homeView.h};
-      applyView(); highlight(null); });
+      var r=stage.getBoundingClientRect();
+      view={x:minx-40,y:miny-40,w:(maxx-minx)+80,h:(maxy-miny)+80};
+      if (r.width>0 && r.height>0) {
+        var cx=view.x+view.w/2, cy=view.y+view.h/2;
+        view.h=view.w/(r.width/r.height);
+        view.x=cx-view.w/2; view.y=cy-view.h/2; }
+      homeView={x:view.x,y:view.y,w:view.w,h:view.h};
+      applyView(); highlight(null); labelBudget(); });
   }
 
   if (typeof window.Sigma === "undefined" ||
