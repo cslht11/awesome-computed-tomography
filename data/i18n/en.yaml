@@ -121,7 +121,7 @@ ui:
   tableToolkit: "Toolkit"
   tableLanguage: "Language"
   tableLicense: "License"
-  tableStars: "Stars"
+  tableStars: "Stars (2026-12-02 snapshot)"
   tableNotes: "Notes"
   toolkitGroupEngines: "Reconstruction engines"
   toolkitGroupClassical: "Operators, solvers & classical algorithms"
@@ -424,7 +424,7 @@ pages:
     <p>The list changes continuously, so cite a fixed snapshot: the repository URL together with a commit hash, or the page URL with the date you accessed it.</p>
 
     <h2 id="topics">Browse by topic</h2>
-    <p>Each topic has its own page with a short introduction, a start-here reading list, its newest papers and the datasets and toolkits that go with them.</p>
+    <p>Most topics have their own page with a short introduction, a start-here reading list, its newest papers and the datasets and toolkits that go with them.</p>
     {{TOPIC_LINKS}}
 
     <h2 id="datasets-guides">Datasets, benchmarks and guides</h2>

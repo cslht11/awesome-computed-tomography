@@ -13,6 +13,14 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2026-12-29 — Comprehensive audit fixes: content accuracy, search and graph counts
+
+### Fixed
+
+- **Dataset licences and access**: ToothFairy2, KiTS23, FICS PCB X-ray, CT-RATE and HECKTOR now state their real licence/access terms (gated or closed access is no longer marked free in structured data); the withdrawn LIDC-RealPairs record was removed; Helsinki Tomography Challenge composition corrected to 5 training + 21 challenge phantoms; image-only datasets are labelled as such.
+- **Search and graph**: the hidden search input no longer waits 120 ms; guides are in the global search index; punctuation-only queries match nothing; static and dynamic paper titles agree; graph counts are slice-local; the graph toolbar reserves its space so the stage no longer jumps on load.
+- **Build**: the site build cleans its output tree first, so a deleted entry's page cannot linger and mask a broken reference.
+
 ## 2026-12-16 — Read-only audit fixes: interaction, search, graph and build hardening
 
 ### Fixed

@@ -104,7 +104,7 @@ ui:
   tableToolkit: "工具包"
   tableLanguage: "语言"
   tableLicense: "许可"
-  tableStars: "星标"
+  tableStars: "星标（2026-12-02 快照）"
   tableNotes: "说明"
   toolkitGroupEngines: "重建引擎"
   toolkitGroupClassical: "算子、求解器与经典算法"
@@ -676,7 +676,7 @@ papers:
   "leda":
     note: "以 LLM 引导低剂量 CT 去噪的语言参与双空间对齐损失。"
   "leo-gaussian":
-    note: "结构优先的拉格朗日-欧拉辐射高斯连续时间断层重建（Guo、Zhao、Wang、Li）：通道拆分让中心修正偏向低秩锚点骨架，稠密欧拉场只保留对数尺度应变与保守旋转更新，局部雅可比分析压掉冗余输运与僵硬旋转。公开 4D CT 基准上保真度、时间一致性、运行时间优于神经场与辐射高斯基线，含留出视角、多病例 HFEN/TRE/ROI、噪声抖动、初始化与真实双平面实验。AAAI 2027，代码公开（MIT）。"
+    note: "结构优先的拉格朗日-欧拉辐射高斯连续时间断层重建（Guo、Zhao、Wang、Li）：通道拆分让中心修正偏向低秩锚点骨架，稠密欧拉场只保留对数尺度应变与保守旋转更新，局部雅可比分析压掉冗余输运与刚性旋转。公开 4D CT 基准上保真度、时间一致性、运行时间优于神经场与辐射高斯基线，含留出视角、多病例 HFEN/TRE/ROI、噪声抖动、初始化与真实双平面实验。AAAI 2027，代码公开（MIT）。"
   "lesionguard-ct":
     note: "任务约束的稀疏视角 CT 重建，投影一致性结合病变感知约束，使结节测量在重建后得以保留。在 LIDC-IDRI/LUNA16 的 60 视角下：PSNR 36.4 dB、SSIM 0.951、结节直径 MAE 1.04 mm、结节 Dice 0.790，优于最强对比方法 FLIC（36.0 dB、1.23 mm、0.750）；直径 MAE 在 30–120 视角下最优，去掉病变项后 MAE 升至 1.25 mm、漏检病变从 8 例增至 14 例。作者声明结果不能证明剂量降低或临床部署就绪。无代码。"
   "limited-angle-deep-image-physics-priors":
@@ -1341,7 +1341,7 @@ learning:
   "DeepInverse documentation":
     note: "现代的 PyTorch 优先教程路径：物理算子、学习型去噪器、即插即用与扩散采样器，全部配有 CT 示例。"
   "XDesign":
-    note: "可微分的 CT 采集仿真——在训练循环内建模多色能谱、探测器响应与几何。最初与 CIL 一同开发，现由 Advanced Photon Source 维护。"
+    note: "可配置的 X 射线体模生成、采集仿真与重建基准工具，用于开发和比较新的断层重建方法；解析解让仿真保持快速。由 Advanced Photon Source 维护。"
   "SpekPy":
     note: "X 射线管能谱仿真（TASMIP/IPEM 一脉），以 Python 包发布。用它生成逼真的多色能谱，用于射束硬化实验。"
   "TomoPhantom":
@@ -1573,7 +1573,7 @@ teams:
       CT 系统在美国的首个临床评估站点，并于 2022 年 11 月完成首批人体扫描。
   purdue-bouman:
     institution: "普渡大学"
-    software: "SVMBIR（GitHub：cabouman/svmbir）——面向平行束/扇束 CT 的有监督模型重建。"
+    software: "SVMBIR（GitHub：cabouman/svmbir）——面向平行束/扇束 CT 的超体素模型重建。"
     intro: >
       普渡大学 Charles Bouman 课题组从事 X 射线 CT 的基于模型的迭代重建
       （MBIR）研究，将重建表述为带有显式前向模型和马尔可夫随机场先验的统计

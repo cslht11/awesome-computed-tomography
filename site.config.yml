@@ -13,7 +13,7 @@
 # github.io URL can never leak into a custom-domain deployment.
 
 title: "Awesome Computed Tomography"
-tagline: "A curated list of CT reconstruction resources"
+tagline: "A curated, verified list of CT reconstruction research"
 
 # The counts are placeholders, filled in by build_site.py from the same tokens
 # as the i18n overlay. Do not write numbers here: this is the text search

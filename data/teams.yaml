@@ -217,7 +217,7 @@
     toolkits: [svmbir]
     datasets: []
     benchmarks: []
-  software: "SVMBIR (GitHub: cabouman/svmbir) — supervised MBIR for parallel/fan-beam CT."
+  software: "SVMBIR (GitHub: cabouman/svmbir) — super-voxel MBIR for parallel/fan-beam CT."
   verified: 2026-11-16
 
 - id: llnl-leap
@@ -504,7 +504,7 @@
   country: "South Korea"
   region: asia
   pi: ["Jong Chul Ye"]
-  homepage: "https://gsai.kaist.ac.kr/"
+  homepage: "https://bispl-website.github.io/"
   focus: [diffusion, sparse-view, limited-angle, self-supervised]
   status: active
   intro: >

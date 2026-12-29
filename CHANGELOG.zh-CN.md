@@ -6,6 +6,15 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2026-12-29 — 综合审查修复：内容准确性、检索与图谱计数
+<!-- en: Comprehensive audit fixes: content accuracy, search and graph counts -->
+
+### 修复
+
+- **数据集许可与访问**：ToothFairy2、KiTS23、FICS PCB X-ray、CT-RATE 与 HECKTOR 已按真实许可/访问条件标注（门禁或关闭访问不再在结构化数据中标记为免费）；已撤回的 LIDC-RealPairs 记录已删除；Helsinki Tomography Challenge 组成更正为 5 个训练体模 + 21 个挑战体模；仅图像数据集已正确标注。
+- **检索与图谱**：隐藏搜索输入不再等待 120 ms；指南已进入全局搜索索引；纯标点查询不再匹配全部；静态与动态论文标题一致；图谱计数改为切片内口径；图谱工具栏预留空间，画布加载时不再跳动。
+- **构建**：站点构建先清理输出目录，删除条目的页面不会残留掩盖坏引用。
+
 ## 2026-12-16 — 只读核查修复：交互、检索、图谱与构建加固
 <!-- en: Read-only audit fixes: interaction, search, graph and build hardening -->
 

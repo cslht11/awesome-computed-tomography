@@ -821,7 +821,7 @@ class Site(object):
                '<a href="%s">%s</a> / %s</p></nav>' % (root, esc(s["home"]), esc(s["indexCrumb"])),
                "<h1>%s</h1>" % esc(s["indexTitle"]),
                '<p class="lede">%s</p>' % esc(fmt(s["indexLede"], **kw)),
-               "<p>%s</p>" % self.rich(fmt(s["indexRest"], **kw), root, "datasets index"),
+               ("<p>%s</p>" % self.rich(fmt(s["indexRest"], **kw), root, "datasets index")) if n_rest else "",
                "<p>%s</p>" % self.rich(s["indexGuide"], root, "datasets index")]
         ds = [pg for pg in self.pages if pg["table"] == "datasets"]
         bm = [pg for pg in self.pages if pg["table"] == "benchmarks"]

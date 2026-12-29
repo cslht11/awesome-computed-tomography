@@ -1942,6 +1942,12 @@ def main():
     # in the page's own language; see `shared["coverage"]` below.
 
     out = args.out
+    # Clean the output tree first: a deleted entry's page must not linger
+    # in a local build and mask a broken reference (the LIDC-RealPairs
+    # SEO-test failure shipped exactly that way). Guarded to a directory
+    # named like a site output, never the repo root.
+    if os.path.isdir(out) and os.path.basename(os.path.abspath(out)) not in ("", os.path.basename(ROOT)):
+        shutil.rmtree(out)
     meta = yaml.safe_load(io.open(os.path.join(ROOT, "data", "meta.yaml"),
                                   encoding="utf-8"))
     langs = i18n.languages(meta)
@@ -2072,7 +2078,7 @@ def main():
     graph_slice_json = {}
     for name, sl in graph_slices.items():
         graph_slice_json[name] = graph_slices_mod.slice_json(
-            graph_slices_mod.slice_payload(sl, total=len(graph["nodes"])))
+            graph_slices_mod.slice_payload(sl, total=len(sl["nodes"]) + len(sl.get("dropped") or [])))
         print("  graph slice %-24s %3d nodes, %4d edges, %.0f KB"
               % (name, len(sl["nodes"]), len(sl["edges"]),
                  len(graph_slice_json[name].encode("utf-8")) / 1024.0))

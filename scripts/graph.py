@@ -453,7 +453,7 @@ def build_graph(payload, payload_zh, topic_doc, topic_resources, rp_pages,
         page_of[(pg["table"], pg["name"])] = pg["rel"]
 
     side_meta = {
-        "toolkits": lambda r: dict((k, r[k]) for k in ("language", "license", "stars") if r.get(k)),
+        "toolkits": lambda r: dict((k, r[k]) for k in ("language", "license", "stars") if r.get(k) is not None),
         "datasets": lambda r: dict((k, r[k]) for k in ("modality", "license", "year") if r.get(k)),
         "benchmarks": lambda r: dict((k, r[k]) for k in ("year",) if r.get(k)),
         "learning": lambda r: dict((k, r[k]) for k in ("type",) if r.get(k)),

@@ -415,7 +415,7 @@
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function subtitle(it) {
       var r = it.r;
-      if (it.k === "papers") { return [r.venue, r.year].filter(Boolean).join(" \u00b7 "); }
+      if (it.k === "papers") { return [r.venue || (r.preprint ? "preprint" : ""), r.year].filter(Boolean).join(" \u00b7 "); }
       if (it.k === "toolkits") { return r.language || ""; }
       if (it.k === "datasets") { return r.modality || ""; }
       if (it.k === "benchmarks") { return r.year == null ? "" : String(r.year); }

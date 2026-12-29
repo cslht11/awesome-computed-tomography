@@ -444,7 +444,7 @@
       if (m.pi) row("mPi", m.pi.join(", "));
       if (m.language) row("mLanguage", m.language);
       if (m.license) row("mLicense", m.license);
-      if (m.stars) row("mStars", String(m.stars));
+      if (m.stars != null) row("mStars", String(m.stars));
       if (m.modality) row("mModality", m.modality);
       if (m.type) row("mKind", m.type);
       if (m.papers) row("mPapersHere", String(m.papers));
