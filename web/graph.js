@@ -184,7 +184,7 @@
     }
     G.nodes.forEach(function (n) {
       var g = document.createElementNS(NS, "g");
-      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+      g.setAttribute("tabindex", "-1"); g.dataset.nid=n.id; g.setAttribute("role", "button");
       g.setAttribute("aria-label", label(n));
       g.style.cursor = "pointer";
       var c = document.createElementNS(NS, "circle");
@@ -195,7 +195,7 @@
       if ((degree[n.id]||0) >= 4) {
         var tx = document.createElementNS(NS, "text");
         tx.setAttribute("x", pos[n.id][0]+8); tx.setAttribute("y", pos[n.id][1]+4);
-        tx.setAttribute("font-size", "13"); tx.setAttribute("fill", "currentColor");
+        tx.setAttribute("font-size", "13"); tx.dataset.labelFor=n.id; tx.dataset.deg=degree[n.id]||0; tx.setAttribute("fill", "currentColor");
         tx.textContent = label(n).length>42 ? label(n).slice(0,40)+"…" : label(n);
         g.appendChild(tx);
       }
@@ -220,8 +220,123 @@
     svg.addEventListener("wheel", function(ev){ ev.preventDefault();
       var f = ev.deltaY<0 ? 0.85 : 1.18;
       view.x += view.w*(1-f)/2; view.y += view.h*(1-f)/2;
-      view.w*=f; view.h*=f; applyView(); }, { passive:false });
+      view.w*=f; view.h*=f; applyView(); labelBudget(); }, { passive:false });
     stage.appendChild(svg);
+    // ---- parity: label budget, roving tabindex, fly-to, type filter,
+    // search disambiguation/cycling, ResizeObserver refit.
+    var labelEls = Array.prototype.slice.call(svg.querySelectorAll("text"));
+    function labelBudget() {
+      // Grid occupancy in view coordinates: highest-degree labels first,
+      // a label shows only if its cell (and neighbours) are free.
+      var cell = Math.max(60, view.w / 9);
+      var used = {};
+      labelEls.slice().sort(function(a,b){return b.dataset.deg-a.dataset.deg;})
+        .forEach(function (tx) {
+          var n = byId[tx.dataset.labelFor];
+          var cx = Math.floor(pos[n.id][0]/cell), cy = Math.floor(pos[n.id][1]/cell);
+          var key = cx+":"+cy;
+          var free = !used[key];
+          tx.style.display = (free && selected!==n.id || selected===n.id) ? "" : "none";
+          if (free) used[key]=1;
+        });
+    }
+    var nodeList = G.nodes.map(function(n){return nodeEls[n.id];});
+    if (nodeList[0]) nodeList[0].setAttribute("tabindex","0");
+    svg.addEventListener("keydown", function(ev){
+      var cur = document.activeElement;
+      if (!cur || !cur.dataset || !cur.dataset.nid) return;
+      if (ev.key==="Escape") { highlight(null); cur.focus(); return; }
+      var dirs={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
+      var d=dirs[ev.key]; if(!d) return;
+      ev.preventDefault();
+      var p=pos[cur.dataset.nid], best=null, bestScore=1e18;
+      G.nodes.forEach(function(n){
+        if (n.id===cur.dataset.nid || nodeEls[n.id].style.display==="none") return;
+        var dx=pos[n.id][0]-p[0], dy=pos[n.id][1]-p[1];
+        var along=dx*d[0]+dy*d[1]; if (along<=0) return;
+        var score=along+Math.abs(dx*d[1]-dy*d[0])*2;
+        if (score<bestScore){bestScore=score;best=n;}
+      });
+      if (best){ cur.setAttribute("tabindex","-1");
+        nodeEls[best.id].setAttribute("tabindex","0"); nodeEls[best.id].focus(); }
+    });
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function flyTo(n) {
+      var target={x:pos[n.id][0]-view.w/6, y:pos[n.id][1]-view.h/6,
+                  w:view.w/3, h:view.h/3};
+      if (target.w>homeView.w) target={x:homeView.x,y:homeView.y,w:homeView.w,h:homeView.h};
+      if (reduced) { view=target; applyView(); labelBudget(); return; }
+      var from={x:view.x,y:view.y,w:view.w,h:view.h}, t0=performance.now();
+      (function step(now){
+        var k=Math.min(1,(now-t0)/450), e=1-Math.pow(1-k,3);
+        view={x:from.x+(target.x-from.x)*e, y:from.y+(target.y-from.y)*e,
+              w:from.w+(target.w-from.w)*e, h:from.h+(target.h-from.h)*e};
+        applyView(); if(k<1) requestAnimationFrame(step); else labelBudget();
+      })(t0);
+    }
+    // Type filter legend (SVG mode): checkboxes sync nodes/edges/counts.
+    var types={}; G.nodes.forEach(function(n){types[n.t]=1;});
+    var legend=document.createElement("div");
+    legend.className="graph-legend";
+    Object.keys(types).sort().forEach(function(tp){
+      var lab=document.createElement("label");
+      var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=true;
+      cb.dataset.type=tp;
+      cb.addEventListener("change", function(){
+        var off={};
+        legend.querySelectorAll("input").forEach(function(x){ if(!x.checked) off[x.dataset.type]=1; });
+        G.nodes.forEach(function(n){
+          nodeEls[n.id].style.display = off[n.t] ? "none" : ""; });
+        edgeEls.forEach(function(l){
+          l.style.display = (off[byId[l.dataset.a].t]||off[byId[l.dataset.b].t]) ? "none":""; });
+        var shown=G.nodes.filter(function(n){return !off[n.t];}).length;
+        var c=document.getElementById("graph-counts");
+        if(c) c.textContent=shown+" / "+(G.total||G.nodes.length);
+        labelBudget();
+      });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" "+t("type_"+tp,tp)+" "));
+      legend.appendChild(lab);
+    });
+    stage.parentNode.insertBefore(legend, stage.nextSibling);
+    // Search disambiguation + cycling, mirroring the sigma path.
+    var searchEl=document.getElementById("graph-search");
+    var listEl=document.getElementById("graph-search-list");
+    if (searchEl && listEl) {
+      var byLabel={};
+      G.nodes.forEach(function(n){
+        var k=label(n).trim().toLowerCase();
+        (byLabel[k]=byLabel[k]||[]).push(n.id); });
+      G.nodes.forEach(function(n){
+        var text=label(n);
+        if (byLabel[text.trim().toLowerCase()].length>1)
+          text+=" ("+[t("type_"+n.t,n.t), n.y||""].filter(Boolean).join(" · ")+")";
+        var o=document.createElement("option"); o.value=text; listEl.appendChild(o);
+        byLabel[text.trim().toLowerCase()]=(byLabel[text.trim().toLowerCase()]||[]);
+        if (byLabel[text.trim().toLowerCase()].indexOf(n.id)<0)
+          byLabel[text.trim().toLowerCase()].push(n.id);
+      });
+      var cycleKey=null, cycleAt=-1;
+      searchEl.addEventListener("change", function(){
+        var key=searchEl.value.trim().toLowerCase();
+        var ids=byLabel[key]; if(!ids||!ids.length) return;
+        cycleAt=(cycleKey===key)?(cycleAt+1)%ids.length:0; cycleKey=key;
+        var n=byId[ids[cycleAt]]; highlight(n.id); showPanel(n); flyTo(n);
+      });
+    }
+    if (window.ResizeObserver) {
+      var ro=new ResizeObserver(function(){
+        var r=stage.getBoundingClientRect(); if(!r.width||!r.height) return;
+        var want=r.width/r.height, have=view.w/view.h;
+        if (Math.abs(want-have)<0.01) return;
+        var cx=view.x+view.w/2, cy=view.y+view.h/2;
+        if (have<want) view.w=view.h*want; else view.h=view.w/want;
+        view.x=cx-view.w/2; view.y=cy-view.h/2; applyView(); labelBudget();
+      });
+      ro.observe(stage);
+    }
+    labelBudget();
+
     var bar=document.querySelector(".graph-bar"); if(bar) bar.hidden=false;
     var counts=document.getElementById("graph-counts");
     if (counts) counts.textContent = G.nodes.length + " / " + (G.total||G.nodes.length);
@@ -229,12 +344,6 @@
     if (reset) reset.addEventListener("click", function(){
       view={x:homeView.x,y:homeView.y,w:homeView.w,h:homeView.h};
       applyView(); highlight(null); });
-    var search=document.getElementById("graph-search");
-    if (search) search.addEventListener("change", function(){
-      var q=search.value.trim().toLowerCase();
-      var hit=G.nodes.filter(function(n){return label(n).toLowerCase()===q;})[0];
-      if (hit) { highlight(hit.id); showPanel(hit); }
-    });
   }
 
   if (typeof window.Sigma === "undefined" ||
