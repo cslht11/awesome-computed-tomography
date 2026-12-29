@@ -99,6 +99,135 @@
     });
   }
 
+
+  /* SVG renderer prototype (audit decision 2026-12-29: independent project,
+     full parity or keep sigma). Opt-in only via ?renderer=svg; the default
+     path below is untouched. Parity checklist: type colours, neighbour
+     highlight, detail panel, search, pan/zoom, keyboard-focusable nodes,
+     dark mode via currentColor/CSS variables, fallback list untouched. */
+  var USE_SVG = /[?&]renderer=svg\b/.test(window.location.search);
+  if (USE_SVG) {
+    fetch(DATA).then(function (r) { return r.json(); }).then(initSvg)
+      .catch(showLoadNote);
+    return;
+  }
+  function initSvg(G) {
+    var COLORS = { paper:"#4e79a7", toolkit:"#59a14f", dataset:"#f28e2b",
+      benchmark:"#e15759", team:"#9467bd", topic:"#17becf", venue:"#8c564b",
+      author:"#e377c2", learning:"#7f7f7f", guide:"#bcbd22" };
+    var pos = {}, byId = {}, degree = {}, neighbours = {};
+    G.nodes.forEach(function (n, i) { pos[n.id] = (G.pos || [])[i] || [0,0]; byId[n.id] = n; });
+    var EDGES = G.edges.map(function (e) { return [G.nodes[e[0]].id, G.nodes[e[1]].id, G.kinds[e[2]]]; });
+    EDGES.forEach(function (e) {
+      degree[e[0]] = (degree[e[0]]||0)+1; degree[e[1]] = (degree[e[1]]||0)+1;
+      (neighbours[e[0]] = neighbours[e[0]]||[]).push(e[1]);
+      (neighbours[e[1]] = neighbours[e[1]]||[]).push(e[0]);
+    });
+    var xs = G.nodes.map(function(n){return pos[n.id][0];}), ys = G.nodes.map(function(n){return pos[n.id][1];});
+    var minx=Math.min.apply(null,xs), maxx=Math.max.apply(null,xs),
+        miny=Math.min.apply(null,ys), maxy=Math.max.apply(null,ys);
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", t("graphTitle", "Knowledge graph"));
+    svg.style.cssText = "width:100%;height:100%;display:block;touch-action:none;cursor:grab";
+    var view = { x: minx-40, y: miny-40, w: (maxx-minx)+80, h: (maxy-miny)+80 };
+    function applyView(){ svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h); }
+    applyView();
+    var edgeEls = EDGES.map(function (e) {
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", pos[e[0]][0]); l.setAttribute("y1", pos[e[0]][1]);
+      l.setAttribute("x2", pos[e[1]][0]); l.setAttribute("y2", pos[e[1]][1]);
+      l.setAttribute("stroke", e[2]==="cites" ? "#e15759" : "#c3c9d4");
+      l.setAttribute("stroke-width", e[2]==="cites" ? 1.4 : 0.8);
+      l.dataset.a = e[0]; l.dataset.b = e[1];
+      svg.appendChild(l); return l;
+    });
+    var selected = null;
+    var nodeEls = {};
+    function highlight(id) {
+      selected = id;
+      var keep = {};
+      if (id) { keep[id]=1; (neighbours[id]||[]).forEach(function(x){keep[x]=1;}); }
+      Object.keys(nodeEls).forEach(function (nid) {
+        nodeEls[nid].style.opacity = (!id || keep[nid]) ? "1" : "0.18";
+      });
+      edgeEls.forEach(function (l) {
+        var on = !id || l.dataset.a===id || l.dataset.b===id;
+        l.style.opacity = on ? "1" : "0.06";
+      });
+    }
+    function showPanel(n) {
+      var panel = document.getElementById("graph-panel");
+      if (!panel) return;
+      var title = document.getElementById("gp-title");
+      if (title) title.textContent = label(n);
+      var meta = document.getElementById("gp-meta");
+      if (meta) meta.textContent = [t("type_"+n.t, n.t), n.y||""].filter(Boolean).join(" · ");
+      var open = document.getElementById("gp-open");
+      if (open) {
+        if (n.href) { open.hidden=false;
+          open.href = /^https?:/.test(n.href) ? n.href
+            : new URL(n.href, new URL(ROOT, window.location.href)).href;
+        } else open.hidden = true;
+      }
+      panel.hidden = false;
+    }
+    G.nodes.forEach(function (n) {
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+      g.setAttribute("aria-label", label(n));
+      g.style.cursor = "pointer";
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", pos[n.id][0]); c.setAttribute("cy", pos[n.id][1]);
+      c.setAttribute("r", 3 + Math.min(13, Math.sqrt(degree[n.id]||0)*1.5));
+      c.setAttribute("fill", COLORS[n.t] || "#999");
+      g.appendChild(c);
+      if ((degree[n.id]||0) >= 4) {
+        var tx = document.createElementNS(NS, "text");
+        tx.setAttribute("x", pos[n.id][0]+8); tx.setAttribute("y", pos[n.id][1]+4);
+        tx.setAttribute("font-size", "13"); tx.setAttribute("fill", "currentColor");
+        tx.textContent = label(n).length>42 ? label(n).slice(0,40)+"…" : label(n);
+        g.appendChild(tx);
+      }
+      function pick(){ highlight(n.id); showPanel(n); }
+      g.addEventListener("click", function(ev){ ev.stopPropagation(); pick(); });
+      g.addEventListener("keydown", function(ev){
+        if (ev.key==="Enter" || ev.key===" ") { ev.preventDefault(); pick(); }});
+      g.addEventListener("mouseenter", function(){ if(!selected) highlight(n.id); });
+      g.addEventListener("mouseleave", function(){ if(!selected) highlight(null); });
+      svg.appendChild(g); nodeEls[n.id] = g;
+    });
+    svg.addEventListener("click", function(){ highlight(null);
+      var p=document.getElementById("graph-panel"); if(p) p.hidden=true; });
+    var drag=null;
+    svg.addEventListener("pointerdown", function(ev){ drag={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y};
+      svg.setPointerCapture(ev.pointerId); });
+    svg.addEventListener("pointermove", function(ev){ if(!drag) return;
+      var r=svg.getBoundingClientRect();
+      view.x=drag.vx-(ev.clientX-drag.x)*view.w/r.width;
+      view.y=drag.vy-(ev.clientY-drag.y)*view.h/r.height; applyView(); });
+    svg.addEventListener("pointerup", function(){ drag=null; });
+    svg.addEventListener("wheel", function(ev){ ev.preventDefault();
+      var f = ev.deltaY<0 ? 0.85 : 1.18;
+      view.x += view.w*(1-f)/2; view.y += view.h*(1-f)/2;
+      view.w*=f; view.h*=f; applyView(); }, { passive:false });
+    stage.appendChild(svg);
+    var bar=document.querySelector(".graph-bar"); if(bar) bar.hidden=false;
+    var counts=document.getElementById("graph-counts");
+    if (counts) counts.textContent = G.nodes.length + " / " + (G.total||G.nodes.length);
+    var reset=document.getElementById("graph-reset");
+    if (reset) reset.addEventListener("click", function(){
+      view={x:minx-40,y:miny-40,w:(maxx-minx)+80,h:(maxy-miny)+80};
+      applyView(); highlight(null); });
+    var search=document.getElementById("graph-search");
+    if (search) search.addEventListener("change", function(){
+      var q=search.value.trim().toLowerCase();
+      var hit=G.nodes.filter(function(n){return label(n).toLowerCase()===q;})[0];
+      if (hit) { highlight(hit.id); showPanel(hit); }
+    });
+  }
+
   if (typeof window.Sigma === "undefined" ||
       typeof window.graphology === "undefined") {
     // Library failed to load: say so instead of leaving a white box.
