@@ -315,7 +315,7 @@
       var rects = [];
       var shown = 0;
       function overlaps(a, b) {
-        var pad = 3*unit;
+        var pad = 4*unit;
         return a.x < b.x+b.w+pad && a.x+a.w+pad > b.x &&
                a.y < b.y+b.h+pad && a.y+a.h+pad > b.y;
       }
@@ -325,7 +325,10 @@
           var show = selected===n.id;
           if (!show && shown<maxLabels) {
             var radius = 2.6 + Math.min(13, Math.sqrt(degree[n.id]||0)*1.5);
-            var w = Math.min(220, (tx.textContent||"").length*7.2)*unit;
+            var textWidth = Array.prototype.reduce.call(tx.textContent||"", function (sum, ch) {
+              return sum + (/[\u2e80-\u9fff]/.test(ch) ? 13 : 7.2);
+            }, 0);
+            var w = Math.min(220, textWidth)*unit;
             var h = 18*unit;
             var r = { x: pos[n.id][0]+(radius+4)*unit,
                       y: pos[n.id][1]-h+4*unit, w: w, h: h };
