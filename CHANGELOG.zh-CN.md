@@ -9,6 +9,10 @@
 ## 2026-12-29 — 综合审查修复：内容准确性、检索与图谱计数
 <!-- en: Comprehensive audit fixes: content accuracy, search and graph counts -->
 
+### 新增
+
+- **待定候选窗口三篇论文**：ADAPT（AAAI 2027，低剂量 CT 恢复）、2D-LInFBP（连续 FBP，只进库）与 GeXCo（双平面 X 光到 CT，只进库，代码 Apache-2.0）。论文库 737 → 740 篇。
+
 ### 修复
 
 - **数据集许可与访问**：ToothFairy2、KiTS23、FICS PCB X-ray、CT-RATE 与 HECKTOR 已按真实许可/访问条件标注（门禁或关闭访问不再在结构化数据中标记为免费）；已撤回的 LIDC-RealPairs 记录已删除；Helsinki Tomography Challenge 组成更正为 5 个训练体模 + 21 个挑战体模；仅图像数据集已正确标注。

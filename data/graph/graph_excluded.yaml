@@ -12,6 +12,7 @@
 # 2026-12-22: 1 newly added preprint (streak2inverse) excluded on entry.
 # 2026-12-27: 2 newly added preprints (neuradon, holotomography-inr-probe-estimation) excluded on entry.
 # 2026-12-29: lpo-fp-limited-angle-diffusion excluded on entry (preprint).
+# 2026-12-29: unified-continuous-fbp-2d-linfbp, gexco-biplanar-xray-to-ct excluded on entry (preprints, W1).
 # The library is untouched: these papers stay in the directory and in search.
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
@@ -102,6 +103,8 @@ excluded:
   - paper: geometry-aware-diffusion-approximate-posterior-sampling-for-
     reason: preprint
   - paper: geometry-bridge-flow-matching
+    reason: preprint
+  - paper: gexco-biplanar-xray-to-ct
     reason: preprint
   - paper: haru-net-hybrid-attention-residual-u-net-for-edge-preserving
     reason: weak-zero-cite
@@ -226,6 +229,8 @@ excluded:
   - paper: toward-ct-equivalent-image-quality-in-low-dose-radiotherapy-
     reason: preprint
   - paper: ultrafast-deep-learning-based-scatter-estimation-in-cone-bea
+    reason: preprint
+  - paper: unified-continuous-fbp-2d-linfbp
     reason: preprint
   - paper: unisino
     reason: preprint

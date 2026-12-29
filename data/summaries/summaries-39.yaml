@@ -1,0 +1,7 @@
+# Batch: 2026-12-29 W1 EN quick-reads.
+adapt-low-dose-ct: >-
+  ADAPT restores a low-dose CT slice at test time without pretraining, using its noisy observation plus at least one noisy neighbour slice. A sparse residual estimated after alignment corrects registration error, and its magnitude gates how much the denoiser learns from the neighbour, avoiding cross-slice hallucination where anatomy has no counterpart. Accepted to AAAI 2027; code not yet public.
+unified-continuous-fbp-2d-linfbp: >-
+  2D-LInFBP makes filtered backprojection continuous with a 2D learnable interpolation network, targeting discrete FBP errors from detector sampling and discrete angular summation that become severe under sparse views. Pure arXiv preprint from the Ma/Meng groups, no public code; library only.
+gexco-biplanar-xray-to-ct: >-
+  GeXCo reconstructs a 3D CT volume from a pair of 2D chest radiographs with a latent diffusion model conditioned on acquisition geometry, aiming for less blurry and less anatomically generic results than pixel-fidelity training. Submitted preprint, code public under Apache-2.0; library only.

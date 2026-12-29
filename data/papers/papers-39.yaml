@@ -1,0 +1,24 @@
+# Batch: 2026-12-29 user-approved W1 content window (ADAPT, 2D-LInFBP, GeXCo).
+- id: "adapt-low-dose-ct"
+  abbr: "ADAPT"
+  title: "ADAPT: Adaptive Discrepancy Alignment for Pretraining-Free Test-Time Low-Dose CT Restoration"
+  year: 2027
+  venue: "AAAI"
+  topics: [low-dose, self-supervised]
+  paper: "https://arxiv.org/abs/2612.08723"
+  note: "Pretraining-free test-time low-dose CT restoration (Cho, Jang and Yoo): a target slice is restored from its noisy observation and at least one noisy neighbour slice, estimating a sparse residual after alignment whose magnitude gates how much the denoiser learns from the neighbour, so anatomy without a counterpart on the next slice is not hallucinated across. Accepted to AAAI 2027 (arXiv comment); code not yet public, code field left blank."
+- id: "unified-continuous-fbp-2d-linfbp"
+  abbr: "2D-LInFBP"
+  title: "Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network"
+  year: 2026
+  topics: [classical, sparse-view]
+  paper: "https://arxiv.org/abs/2612.12914"
+  note: "Unified continuous filtered backprojection via a 2D learnable interpolation network (Lin, Zeng, Mao, Xie, Ma and Meng): targets the reconstruction errors of discrete FBP from detector sampling and discrete angular summation, which become severe in sparse-view scenarios, by learning continuous interpolation inside the backprojection. Pure arXiv preprint, no public code; library only, excluded from the knowledge graph."
+- id: "gexco-biplanar-xray-to-ct"
+  abbr: "GeXCo"
+  title: "GeXCo: Geometry-Aware World Model Conditioning for Biplanar X-ray-to-CT Reconstruction"
+  year: 2026
+  topics: [diffusion, other]
+  paper: "https://arxiv.org/abs/2612.05724"
+  code: "https://github.com/danielemolino/GeXCo"
+  note: "Geometry-aware world-model conditioning for biplanar X-ray-to-CT reconstruction (Molino et al.): a latent diffusion framework whose conditioning encodes the acquisition geometry of a pair of 2D chest radiographs, aiming at less blurry, less anatomically generic volumes than pixel-fidelity training. Scope exception admitted by the maintainer; submitted preprint (not yet published), code public (Apache-2.0, verified); library only, excluded from the knowledge graph."

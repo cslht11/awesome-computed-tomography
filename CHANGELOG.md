@@ -15,6 +15,10 @@ may be reformatted at any time.
 
 ## 2026-12-29 — Comprehensive audit fixes: content accuracy, search and graph counts
 
+### Added
+
+- **Three papers from the pending-candidate window**: ADAPT (AAAI 2027, low-dose CT restoration), 2D-LInFBP (continuous FBP, library only) and GeXCo (biplanar X-ray-to-CT, library only, Apache-2.0 code). Library 737 → 740 papers.
+
 ### Fixed
 
 - **Dataset licences and access**: ToothFairy2, KiTS23, FICS PCB X-ray, CT-RATE and HECKTOR now state their real licence/access terms (gated or closed access is no longer marked free in structured data); the withdrawn LIDC-RealPairs record was removed; Helsinki Tomography Challenge composition corrected to 5 training + 21 challenge phantoms; image-only datasets are labelled as such.
