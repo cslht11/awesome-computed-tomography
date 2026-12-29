@@ -651,10 +651,10 @@ for (const L of LANGS) {
   }
   // Named cases from the audit, checked directly so a rename cannot
   // silently drop the coverage above.
-  const lidc = jsonld(read("datasets/lidc-realpairs/index.html"))
+  const gated = jsonld(read("datasets/ct-rate/index.html"))
     .find((b) => b["@type"] === "Dataset") || {};
-  if (lidc.isAccessibleForFree !== false)
-    bad.push("LIDC-RealPairs isAccessibleForFree=" + lidc.isAccessibleForFree);
+  if (gated.isAccessibleForFree !== false)
+    bad.push("CT-RATE isAccessibleForFree=" + gated.isAccessibleForFree);
   const cc0 = jsonld(read("datasets/ct-cmm-benchmark/index.html"))
     .find((b) => b["@type"] === "Dataset") || {};
   if (cc0.license !== "https://creativecommons.org/publicdomain/zero/1.0/")
