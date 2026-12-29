@@ -433,8 +433,8 @@ async function testLineage() {
   win.close();
 }
 
-/* P0-4: a graph slice page. jsdom has no WebGL and no file:// fetch, so
-   the sigma renderer cannot take over here by design; what must hold is
+/* P0-4: a graph slice page. jsdom has no file:// fetch, so the interactive
+   renderer cannot take over here by design; what must hold is
    the graceful path — the static fallback list stays in charge, the load
    note shows, no page script throws — plus the P0-1 label check: the
    Chinese slice's topic entry reads Chinese, not English. */
@@ -497,7 +497,8 @@ async function testGraphSlice() {
 }
 
 
-/* SVG renderer (?renderer=svg): jsdom can run it (no WebGL needed) with a
+/* SVG renderer (default, ?renderer=svg, and unknown-value fallback): jsdom
+   can run it (no WebGL needed) with a
    stubbed fetch serving the slice data.json from disk. Covers the parity
    blockers: nodes render, click opens the panel with a title, fallback
    collapses into details, legend checkboxes exist, no nested-interactive
@@ -505,8 +506,9 @@ async function testGraphSlice() {
 async function testGraphSvg() {
   console.log("\n[graph] SVG renderer");
   const cases = [
-    { rel: path.join("graph", "topic", "sparse-view", "index.html"), prefix: "[svg]" },
-    { rel: path.join("graph", "datasets", "index.html"), prefix: "[svg datasets]" },
+    { rel: path.join("graph", "topic", "sparse-view", "index.html"), prefix: "[svg default]", query: "" },
+    { rel: path.join("graph", "datasets", "index.html"), prefix: "[svg explicit]", query: "?renderer=svg" },
+    { rel: path.join("graph", "topic", "sparse-view", "index.html"), prefix: "[svg unknown fallback]", query: "?renderer=bogus" },
   ];
   for (const c of cases) {
     const data = JSON.parse(fs.readFileSync(
@@ -517,7 +519,7 @@ async function testGraphSvg() {
     const dom = await JSDOM.fromFile(path.join(SITE, c.rel), {
       runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
       virtualConsole: vc,
-      url: "file://" + path.join(SITE, c.rel) + "?renderer=svg",
+      url: "file://" + path.join(SITE, c.rel) + c.query,
       beforeParse: (window) => {
         window.fetch = () => Promise.resolve({
           ok: true, json: () => Promise.resolve(data) });
@@ -568,7 +570,7 @@ async function testGraphSvg() {
       ok(c.prefix + " click opens panel with title",
         !!panel && panel.hidden === false && !!name && name.textContent.trim().length > 0,
         name ? name.textContent.trim() : "no gp-name");
-      if (c.prefix === "[svg]") {
+      if (c.prefix === "[svg default]") {
         const nb = doc.getElementById("gp-neighbours");
         ok(c.prefix + " panel neighbours rendered", !!nb && nb.querySelectorAll("a").length > 0);
       }

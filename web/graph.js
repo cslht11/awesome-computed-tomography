@@ -7,13 +7,12 @@
  * positions computed offline by scripts/graph_layout.py. A slice is at
  * most a few hundred nodes, so the page renders instantly and there is
  * deliberately no full-graph mode: the category split is the filter.
- * Nothing is simulated or laid out in the browser; the renderer
- * (vendored sigma.js, WebGL, batched programs) only draws, and every
- * node of the slice is visible at once. Clicking a node opens its
- * detail panel and highlights its neighbours.
+ * Nothing is simulated or laid out in the browser. SVG is the default
+ * renderer; ?renderer=sigma opts into the vendored WebGL renderer.
+ * Clicking a node opens its detail panel and highlights its neighbours.
  *
  * Plain script, no modules, in the same style as app.js/search.js. If
- * sigma/graphology or the data fails to load — or if, after a
+ * the selected renderer or the data fails to load — or if, after a
  * successful load, nothing actually lands in the viewport — the
  * server-rendered fallback list is (re)shown together with the load
  * note, never a silent white box.
@@ -49,7 +48,7 @@
   if (!stage) return;
 
   // Fallback-list search: wired here, not in init, so it works even
-  // when the canvas never starts. Without WebGL `new Sigma` throws
+  // when the renderer never starts. Without WebGL `new Sigma` throws
   // inside init (and a failed data fetch skips init entirely), so no
   // init listener would ever exist — yet the search box is still on
   // screen (`.graph-bar { display: flex }` beats its `hidden`
@@ -100,13 +99,13 @@
   }
 
 
-  /* SVG renderer prototype (audit decision 2026-12-29: independent project,
-     full parity or keep sigma). Opt-in only via ?renderer=svg; the default
-     path below is untouched. Parity checklist: type colours, neighbour
-     highlight, detail panel, search, pan/zoom, keyboard-focusable nodes,
-     dark mode via currentColor/CSS variables, fallback list untouched. */
-  var USE_SVG = /[?&]renderer=svg\b/.test(window.location.search);
-  if (USE_SVG) {
+  /* SVG is the default renderer. Sigma remains available explicitly via
+     ?renderer=sigma as a rollback path; unknown values fall back to SVG.
+     Parity checklist: type colours, neighbour highlight, detail panel,
+     search, pan/zoom, keyboard-focusable nodes, dark mode via
+     currentColor/CSS variables, fallback list untouched. */
+  var USE_SIGMA = /[?&]renderer=sigma\b/.test(window.location.search);
+  if (!USE_SIGMA) {
     fetch(DATA).then(function (r) { return r.json(); }).then(initSvg)
       .catch(showLoadNote);
     return;

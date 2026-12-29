@@ -1745,14 +1745,14 @@ def render_graph_slice_body(ov, code, title, intro, sl, back="../",
              'window.GRAPH_ROOT = "{{ROOT}}";'
              'window.GRAPH_DATA = "data.json?v=%s";</script>'
              % (safe_json(strings), esc(code), esc(data_v)),
-             # One renderer: sigma (WebGL) over a graphology graph.
-             # Missing vendor files leave window.Sigma undefined, and
-             # graph.js then leaves the static fallback in charge.
+             # SVG is the default renderer. Sigma remains an explicit
+             # rollback path via ?renderer=sigma; missing vendor files
+             # leave window.Sigma undefined and the static fallback in charge.
              # The ?v= hashes keep HTML, renderer and data from the
              # same deploy (see _asset_version).
-             # Vendor scripts load only for the default sigma renderer;
-             # ?renderer=svg must not pay their download/parse cost.
-             '<script>if(!/[?&]renderer=svg\\b/.test(location.search)){'
+             # Vendor scripts load only for the explicit sigma renderer;
+             # the default SVG path must not pay their download/parse cost.
+             '<script>if(/[?&]renderer=sigma\\b/.test(location.search)){'
              'document.write(\'<script src="{{ROOT}}graphology.min.js?v=%s"><\\/script>\');'
              'document.write(\'<script src="{{ROOT}}sigma.min.js?v=%s"><\\/script>\');}</script>'
              % (_asset_version(os.path.join("vendor", "graphology.min.js")),

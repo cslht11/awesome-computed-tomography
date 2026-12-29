@@ -13,6 +13,14 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2026-12-29 — SVG graph becomes the default renderer
+
+### Changed
+
+- **Default graph renderer**: graph pages now use SVG by default. Sigma remains available explicitly via `?renderer=sigma` as a rollback path; unknown renderer values fall back to SVG.
+- **Vendor loading**: `sigma.min.js` and `graphology.min.js` load only for `?renderer=sigma`, so the default graph path keeps the smaller transfer and lower main-thread cost.
+- **Regression coverage**: DOM tests now cover the default SVG path, explicit `?renderer=svg`, and unknown-value fallback.
+
 ## 2026-12-29 — SVG optional renderer: normalize scale and screen-space labels
 
 ### Fixed

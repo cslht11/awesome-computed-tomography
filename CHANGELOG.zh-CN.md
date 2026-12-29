@@ -6,6 +6,15 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2026-12-29 — SVG 图谱成为默认渲染器
+<!-- en: SVG graph becomes the default renderer -->
+
+### 变更
+
+- **默认图谱渲染器**：图谱页默认使用 SVG；sigma 仍可通过 `?renderer=sigma` 显式启用作为回退路径，未知 renderer 参数回退 SVG。
+- **Vendor 加载**：`sigma.min.js` 与 `graphology.min.js` 仅在 `?renderer=sigma` 时加载，默认 SVG 路径保持更小传输与更低主线程开销。
+- **回归覆盖**：DOM 测试新增默认 SVG、显式 `?renderer=svg` 与未知参数回退覆盖。
+
 ## 2026-12-29 — SVG 可选渲染器：统一尺度与屏幕空间标签
 <!-- en: SVG optional renderer: normalize scale and screen-space labels -->
 
