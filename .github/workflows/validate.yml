@@ -151,6 +151,10 @@ jobs:
       # also exercises build_site.py's canonical/CNAME self-check against the
       # origin configured in site.config.yml. site/ is git-ignored, so there is
       # nothing to diff afterwards.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
       - name: Build the site
         run: python scripts/build_site.py
 
@@ -163,10 +167,6 @@ jobs:
       # pointer-capture rule, graph slice fallback, drawer). It needs
       # jsdom from npm, installed into a scratch prefix below so the
       # checkout itself stays dependency-free.
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "22"
-
       - name: Test the search core
         run: node tests/test_search.js
 
