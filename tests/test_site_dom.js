@@ -504,55 +504,79 @@ async function testGraphSlice() {
    role=img wrapper. */
 async function testGraphSvg() {
   console.log("\n[graph] SVG renderer");
-  const rel = path.join("graph", "topic", "sparse-view", "index.html");
-  const data = JSON.parse(fs.readFileSync(
-    path.join(SITE, "graph", "topic", "sparse-view", "data.json"), "utf8"));
-  const errors = [];
-  const vc = new VirtualConsole();
-  vc.on("jsdomError", (e) => errors.push(e && e.message ? e.message : String(e)));
-  const dom = await JSDOM.fromFile(path.join(SITE, rel), {
-    runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
-    virtualConsole: vc,
-    url: "file://" + path.join(SITE, rel) + "?renderer=svg",
-    beforeParse: (window) => {
-      window.fetch = () => Promise.resolve({
-        ok: true, json: () => Promise.resolve(data) });
-      window.matchMedia = window.matchMedia || (() => ({ matches: false }));
+  const cases = [
+    { rel: path.join("graph", "topic", "sparse-view", "index.html"), prefix: "[svg]" },
+    { rel: path.join("graph", "datasets", "index.html"), prefix: "[svg datasets]" },
+  ];
+  for (const c of cases) {
+    const data = JSON.parse(fs.readFileSync(
+      path.join(SITE, path.dirname(c.rel), "data.json"), "utf8"));
+    const errors = [];
+    const vc = new VirtualConsole();
+    vc.on("jsdomError", (e) => errors.push(e && e.message ? e.message : String(e)));
+    const dom = await JSDOM.fromFile(path.join(SITE, c.rel), {
+      runScripts: "dangerously", resources: "usable", pretendToBeVisual: true,
+      virtualConsole: vc,
+      url: "file://" + path.join(SITE, c.rel) + "?renderer=svg",
+      beforeParse: (window) => {
+        window.fetch = () => Promise.resolve({
+          ok: true, json: () => Promise.resolve(data) });
+        window.matchMedia = window.matchMedia || (() => ({ matches: false }));
+      }
+    });
+    await new Promise((resolve) => {
+      if (dom.window.document.readyState === "complete") resolve();
+      else dom.window.addEventListener("load", resolve);
+    });
+    await wait(500);
+    const win = dom.window, doc = win.document;
+    const svg = doc.querySelector("#graph-stage svg");
+    ok(c.prefix + " svg renders in stage", !!svg);
+    ok(c.prefix + " svg is not role=img (nested-interactive)",
+      !!svg && svg.getAttribute("role") !== "img", svg && svg.getAttribute("role"));
+    const nodes = svg ? svg.querySelectorAll("g[data-nid]") : [];
+    ok(c.prefix + " nodes render", nodes.length > 50, nodes.length + " nodes");
+    ok(c.prefix + " roving tabindex: one tabbable node",
+      Array.prototype.filter.call(nodes, (g) => g.getAttribute("tabindex") === "0").length === 1);
+    ok(c.prefix + " legend checkboxes exist",
+      doc.querySelectorAll(".graph-legend input[type=checkbox]").length >= 3);
+    const fb = doc.getElementById("graph-fallback");
+    ok(c.prefix + " fallback collapsed into details",
+      !!fb && fb.parentNode && fb.parentNode.tagName === "DETAILS");
+    if (svg) {
+      const vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+      ok(c.prefix + " normalized viewBox span", vb.length === 4 && vb[2] <= 1200 && vb[3] <= 1200,
+        svg.getAttribute("viewBox"));
+      const circle = svg.querySelector("circle");
+      ok(c.prefix + " node radius stays screen-readable",
+        !!circle && Number(circle.getAttribute("r")) > 0.5 && Number(circle.getAttribute("r")) < 100,
+        circle && circle.getAttribute("r"));
+      const text = svg.querySelector("text");
+      ok(c.prefix + " label font stays screen-readable",
+        !!text && Number(text.getAttribute("font-size")) > 1,
+        text && text.getAttribute("font-size"));
+      const visibleLabels = Array.prototype.filter.call(svg.querySelectorAll("text"),
+        (el) => el.style.display !== "none");
+      ok(c.prefix + " label budget is bounded", visibleLabels.length <= 22,
+        visibleLabels.length + " visible labels");
     }
-  });
-  await new Promise((resolve) => {
-    if (dom.window.document.readyState === "complete") resolve();
-    else dom.window.addEventListener("load", resolve);
-  });
-  await wait(500);
-  const win = dom.window, doc = win.document;
-  const svg = doc.querySelector("#graph-stage svg");
-  ok("[svg] svg renders in stage", !!svg);
-  ok("[svg] svg is not role=img (nested-interactive)",
-    !!svg && svg.getAttribute("role") !== "img", svg && svg.getAttribute("role"));
-  const nodes = svg ? svg.querySelectorAll("g[data-nid]") : [];
-  ok("[svg] nodes render", nodes.length > 50, nodes.length + " nodes");
-  ok("[svg] roving tabindex: one tabbable node",
-    Array.prototype.filter.call(nodes, (g) => g.getAttribute("tabindex") === "0").length === 1);
-  ok("[svg] legend checkboxes exist",
-    doc.querySelectorAll(".graph-legend input[type=checkbox]").length >= 3);
-  const fb = doc.getElementById("graph-fallback");
-  ok("[svg] fallback collapsed into details",
-    !!fb && fb.parentNode && fb.parentNode.tagName === "DETAILS");
-  if (nodes.length) {
-    nodes[0].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
-    await wait(100);
-    const panel = doc.getElementById("graph-panel");
-    const name = doc.getElementById("gp-name");
-    ok("[svg] click opens panel with title",
-      !!panel && panel.hidden === false && !!name && name.textContent.trim().length > 0,
-      name ? name.textContent.trim() : "no gp-name");
-    const nb = doc.getElementById("gp-neighbours");
-    ok("[svg] panel neighbours rendered", !!nb && nb.querySelectorAll("a").length > 0);
+    if (nodes.length) {
+      nodes[0].dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+      await wait(100);
+      const panel = doc.getElementById("graph-panel");
+      const name = doc.getElementById("gp-name");
+      ok(c.prefix + " click opens panel with title",
+        !!panel && panel.hidden === false && !!name && name.textContent.trim().length > 0,
+        name ? name.textContent.trim() : "no gp-name");
+      if (c.prefix === "[svg]") {
+        const nb = doc.getElementById("gp-neighbours");
+        ok(c.prefix + " panel neighbours rendered", !!nb && nb.querySelectorAll("a").length > 0);
+      }
+    }
+    const ownErrors = errors.filter((m) => !/sigma|graphology|canvas|webgl|navigationStart/i.test(m));
+    ok(c.prefix + " no page-script errors", ownErrors.length === 0, errors.join("; ") || "clean");
+    win.close();
   }
-  const ownErrors = errors.filter((m) => !/sigma|graphology|canvas|webgl|navigationStart/i.test(m));
-  ok("[svg] no page-script errors", ownErrors.length === 0, errors.join("; ") || "clean");
-  win.close();
 }
 
 /* P0-5 (drawer half): chrome.js on a static page. */

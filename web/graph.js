@@ -115,17 +115,29 @@
     var COLORS = { paper:"#4e79a7", toolkit:"#59a14f", dataset:"#f28e2b",
       benchmark:"#e15759", team:"#9467bd", topic:"#17becf", venue:"#8c564b",
       author:"#e377c2", learning:"#7f7f7f", guide:"#bcbd22" };
-    var pos = {}, byId = {}, degree = {}, neighbours = {};
-    G.nodes.forEach(function (n, i) { pos[n.id] = (G.pos || [])[i] || [0,0]; byId[n.id] = n; });
+    var pos = {}, rawPos = {}, byId = {}, degree = {}, neighbours = {};
+    G.nodes.forEach(function (n, i) { rawPos[n.id] = (G.pos || [])[i] || [0,0]; byId[n.id] = n; });
     var EDGES = G.edges.map(function (e) { return [G.nodes[e[0]].id, G.nodes[e[1]].id, G.kinds[e[2]]]; });
     EDGES.forEach(function (e) {
       degree[e[0]] = (degree[e[0]]||0)+1; degree[e[1]] = (degree[e[1]]||0)+1;
       (neighbours[e[0]] = neighbours[e[0]]||[]).push(e[1]);
       (neighbours[e[1]] = neighbours[e[1]]||[]).push(e[0]);
     });
-    var xs = G.nodes.map(function(n){return pos[n.id][0];}), ys = G.nodes.map(function(n){return pos[n.id][1];});
+    var xs = G.nodes.map(function(n){return rawPos[n.id][0];}), ys = G.nodes.map(function(n){return rawPos[n.id][1];});
     var minx=Math.min.apply(null,xs), maxx=Math.max.apply(null,xs),
         miny=Math.min.apply(null,ys), maxy=Math.max.apply(null,ys);
+    // Normalize once so node radius, label size and stroke width mean the
+    // same thing on every slice. The datasets graph has a much larger raw
+    // coordinate span than the topic graphs; without this, its nodes and
+    // labels shrink to sub-pixel size in SVG mode.
+    var spanX = maxx-minx, spanY = maxy-miny;
+    var normScale = 1000 / (Math.max(spanX, spanY) || 1);
+    G.nodes.forEach(function (n) {
+      pos[n.id] = [(rawPos[n.id][0]-minx)*normScale,
+                   (rawPos[n.id][1]-miny)*normScale];
+    });
+    minx=0; maxx=spanX*normScale;
+    miny=0; maxy=spanY*normScale;
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("role", "group");
@@ -144,7 +156,27 @@
       view.x = cx0 - view.w / 2; view.y = cy0 - view.h / 2;
     }
     var homeView = { x: view.x, y: view.y, w: view.w, h: view.h };
-    function applyView(){ svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h); }
+    function applyView(){ svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h); updateScreenSizes(); }
+    function updateScreenSizes(){
+      if (!nodeEls || !edgeEls) return;
+      var stageW = stage.clientWidth || 1024;
+      var unit = view.w / stageW; // view units per screen pixel
+      Object.keys(nodeEls).forEach(function (id) {
+        var n = byId[id], deg = degree[id] || 0;
+        var radius = 2.6 + Math.min(13, Math.sqrt(deg)*1.5);
+        var c = nodeEls[id].querySelector("circle");
+        var tx = nodeEls[id].querySelector("text");
+        if (c) c.setAttribute("r", radius*unit);
+        if (tx) {
+          tx.setAttribute("x", pos[id][0]+(radius+4)*unit);
+          tx.setAttribute("y", pos[id][1]+4*unit);
+          tx.setAttribute("font-size", 13*unit);
+        }
+      });
+      edgeEls.forEach(function (l) {
+        l.setAttribute("stroke-width", (l.dataset.kind==="cites" ? 0.9 : 0.5)*unit);
+      });
+    }
     applyView();
     var edgeEls = EDGES.map(function (e) {
       var l = document.createElementNS(NS, "line");
@@ -152,6 +184,7 @@
       l.setAttribute("x2", pos[e[1]][0]); l.setAttribute("y2", pos[e[1]][1]);
       l.setAttribute("stroke", e[2]==="cites" ? "#e15759" : "#c3c9d4");
       l.setAttribute("stroke-width", e[2]==="cites" ? 1.4 : 0.8);
+      l.dataset.kind = e[2];
       l.dataset.a = e[0]; l.dataset.b = e[1];
       svg.appendChild(l); return l;
     });
@@ -251,6 +284,7 @@
       g.addEventListener("mouseleave", function(){ if(!selected) highlight(null); });
       svg.appendChild(g); nodeEls[n.id] = g;
     });
+    updateScreenSizes();
     svg.addEventListener("click", function(){ highlight(null);
       var p=document.getElementById("graph-panel"); if(p) p.hidden=true; });
     var drag=null;
@@ -273,18 +307,35 @@
     // search disambiguation/cycling, ResizeObserver refit.
     var labelEls = Array.prototype.slice.call(svg.querySelectorAll("text"));
     function labelBudget() {
-      // Grid occupancy in view coordinates: highest-degree labels first,
-      // a label shows only if its cell (and neighbours) are free.
-      var cell = Math.max(60, view.w / 9);
-      var used = {};
+      // Screen-space budget: highest-degree labels first, then reject
+      // overlaps and labels that would be clipped by the current view.
+      var stageW = stage.clientWidth || 1024;
+      var unit = view.w / stageW;
+      var maxLabels = Math.max(6, Math.min(22, Math.round(stageW/70)));
+      var rects = [];
+      var shown = 0;
+      function overlaps(a, b) {
+        var pad = 3*unit;
+        return a.x < b.x+b.w+pad && a.x+a.w+pad > b.x &&
+               a.y < b.y+b.h+pad && a.y+a.h+pad > b.y;
+      }
       labelEls.slice().sort(function(a,b){return b.dataset.deg-a.dataset.deg;})
         .forEach(function (tx) {
           var n = byId[tx.dataset.labelFor];
-          var cx = Math.floor(pos[n.id][0]/cell), cy = Math.floor(pos[n.id][1]/cell);
-          var key = cx+":"+cy;
-          var free = !used[key];
-          tx.style.display = (free && selected!==n.id || selected===n.id) ? "" : "none";
-          if (free) used[key]=1;
+          var show = selected===n.id;
+          if (!show && shown<maxLabels) {
+            var radius = 2.6 + Math.min(13, Math.sqrt(degree[n.id]||0)*1.5);
+            var w = Math.min(220, (tx.textContent||"").length*7.2)*unit;
+            var h = 18*unit;
+            var r = { x: pos[n.id][0]+(radius+4)*unit,
+                      y: pos[n.id][1]-h+4*unit, w: w, h: h };
+            var inside = r.x>=view.x && r.y>=view.y &&
+                         r.x+r.w<=view.x+view.w && r.y+r.h<=view.y+view.h;
+            if (inside && !rects.some(function (other) { return overlaps(r, other); })) {
+              rects.push(r); shown++; show = true;
+            }
+          }
+          tx.style.display = show ? "" : "none";
         });
     }
     var nodeList = G.nodes.map(function(n){return nodeEls[n.id];});

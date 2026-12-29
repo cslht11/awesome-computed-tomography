@@ -6,6 +6,14 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2026-12-29 — SVG 可选渲染器：统一尺度与屏幕空间标签
+<!-- en: SVG optional renderer: normalize scale and screen-space labels -->
+
+### 修复
+
+- **SVG 图谱尺度**：渲染前统一切片坐标尺度，节点半径、标签字号与边宽按屏幕空间单位维持。数据集图谱不再因原始布局跨度远大于主题图谱而缩成近乎不可见的点。
+- **SVG 标签预算**：标签数量受视口宽度约束，重叠或会被裁切的标签不再显示，缩放与窗口变化时尺寸保持一致。DOM 回归覆盖已扩展到 sparse-view 与 datasets 两个 SVG 切片。
+
 ## 2026-12-29 — 综合审查修复：内容准确性、检索与图谱计数
 <!-- en: Comprehensive audit fixes: content accuracy, search and graph counts -->
 

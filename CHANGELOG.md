@@ -13,6 +13,13 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2026-12-29 — SVG optional renderer: normalize scale and screen-space labels
+
+### Fixed
+
+- **SVG graph scaling**: slice coordinates are normalized before rendering, and node radius, label size and edge width are kept in screen-space units. The datasets graph no longer collapses to sub-pixel dots because its raw layout span is much larger than the topic graphs.
+- **SVG label budget**: labels are limited by viewport width, rejected when they overlap or would be clipped, and resized consistently on zoom and resize. DOM regression coverage now includes both the sparse-view and datasets SVG slices.
+
 ## 2026-12-29 — Comprehensive audit fixes: content accuracy, search and graph counts
 
 ### Added
