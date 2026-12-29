@@ -121,7 +121,7 @@ ui:
   tableToolkit: "Toolkit"
   tableLanguage: "Language"
   tableLicense: "License"
-  tableStars: "Stars (2026-12-02 snapshot)"
+  tableStars: "Stars (2026-12-29 snapshot)"
   tableNotes: "Notes"
   toolkitGroupEngines: "Reconstruction engines"
   toolkitGroupClassical: "Operators, solvers & classical algorithms"

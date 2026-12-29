@@ -256,6 +256,11 @@ def main():
                 if not v or not str(v).startswith("http"):
                     continue
                 rows.append((label, eid, title, k, str(v)))
+            # URLs embedded in prose (note/intro) are links readers follow
+            # too; harvest them so a dead one is not invisible (audit M-04).
+            for k in ("note", "intro"):
+                for u in re.findall(r"https?://[^\s)\]]+", str(e.get(k) or "")):
+                    rows.append((label, eid, title, k, u.rstrip(".,;")))
 
     # Every GitHub repo the data links to, deduplicated: `code` / `url` /
     # `homepage` fields carry full github.com URLs, while toolkits carry
@@ -287,6 +292,8 @@ def main():
                 owner, name = r.split("/", 1)
                 repos.setdefault((owner, name), (label, eid, title))
 
+    seen = set()
+    rows = [r for r in rows if not (r[4] in seen or seen.add(r[4]))]
     out = []
     out.append("checking %d URLs ..." % len(rows))
     print(out[-1] + "\n")

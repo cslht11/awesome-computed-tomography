@@ -1,6 +1,6 @@
 # Toolkits & libraries for CT / tomographic reconstruction.
 # Fields: name, repo | url, homepage?, language, license, stars, tags, note
-# `stars` is a snapshot refreshed 2026-12-02 (partial) and refreshed by hand.
+# `stars` is a snapshot refreshed 2026-12-29 and refreshed by hand.
 # `group` (one of scripts/build.py TOOLKIT_GROUPS) is what the site groups by;
 # the section comments below are the file's history, not the grouping.
 
@@ -10,7 +10,7 @@
   repo: CERN/TIGRE
   language: MATLAB / Python
   license: BSD-3-Clause
-  stars: 814
+  stars: 841
   tags: [CBCT, micro-CT, GPU, iterative, FDK]
   note: GPU-accelerated (CUDA) toolbox for cone-beam and parallel-beam CT; FDK, SART, SIRT, CGLS and TV variants.
 
@@ -20,7 +20,7 @@
   homepage: https://astra-toolbox.com/
   language: C++ / Python / MATLAB
   license: GPL-3.0
-  stars: 653
+  stars: 667
   tags: [parallel-beam, fan-beam, cone-beam, GPU, iterative]
   note: Long-standing research toolbox with a large set of projectors and algorithms; the reference CPU/GPU baseline.
 
@@ -29,7 +29,7 @@
   repo: cicwi/tomosipo
   language: Python
   license: GPL-3.0
-  stars: 107
+  stars: 109
   tags: [geometry, cone-beam, differentiable, PyTorch]
   note: Painless specification of 2D/3D projection geometries; wraps ASTRA and integrates with PyTorch.
 
@@ -39,7 +39,7 @@
   homepage: https://odlgroup.github.io/odl/
   language: Python
   license: MPL-2.0
-  stars: 434
+  stars: 436
   tags: [operator-discretisation, variational, iterative]
   note: Operator Discretization Library — a functional-analytic framework for inverse problems, with CT geometries built in.
 
@@ -49,7 +49,7 @@
   homepage: https://www.ccpi.ac.uk/cil
   language: Python
   license: Apache-2.0
-  stars: 156
+  stars: 161
   tags: [variational, regularisation, optimisation]
   note: CCPi framework for variational CT reconstruction with a large catalogue of optimisation algorithms.
 
@@ -58,7 +58,7 @@
   repo: TomographicImaging/CCPi-Regularisation-Toolkit
   language: C / Python
   license: Apache-2.0
-  stars: 63
+  stars: 65
   tags: [TV, TGV, regularisation, GPU]
   note: CPU/GPU implementations of TV, TGV, directional TV and other regularisers used by CIL.
 
@@ -67,7 +67,7 @@
   repo: llnl/LEAP
   language: CUDA / Python
   license: MIT
-  stars: 257
+  stars: 268
   tags: [CBCT, MBIR, GPU, high-performance]
   note: LLNL's LivermorE AI Projector for Computed Tomography (LEAP); production-grade model-based iterative reconstruction for 3D transmission CT.
 
@@ -76,7 +76,7 @@
   repo: cabouman/svmbir
   language: C / Python
   license: BSD-3-Clause
-  stars: 28
+  stars: 29
   tags: [MBIR, parallel-beam, fan-beam, proximal]
   note: Fast Super-Voxel Model Based Iterative Reconstruction with proximal-map plug-ins.
 
@@ -86,7 +86,7 @@
   homepage: https://www.openrtk.org/
   language: C++
   license: Apache-2.0
-  stars: 298
+  stars: 314
   tags: [CBCT, ITK, filtering, FDK]
   note: Reconstruction Toolkit built on ITK; widely used in clinical CBCT and interventional research.
 
@@ -95,7 +95,7 @@
   repo: PyTomography/PyTomography
   language: Python
   license: MIT
-  stars: 178
+  stars: 192
   tags: [SPECT, PET, CT, quantification]
   note: End-to-end medical image reconstruction with quantification, including CT-based attenuation correction.
 
@@ -104,7 +104,7 @@
   repo: villekf/OMEGA
   language: MATLAB / Python
   license: GPL-3.0
-  stars: 111
+  stars: 114
   tags: [PET, SPECT, CT, iterative]
   note: Open-source multi-dimensional tomographic reconstruction software covering PET/SPECT/CT.
 
@@ -113,7 +113,7 @@
   repo: tomopy/tomopy
   language: Python
   license: BSD-3-Clause
-  stars: 396
+  stars: 398
   tags: [synchrotron, gridrec, phase-contrast]
   note: Reference toolkit for synchrotron micro/nano tomography; gridrec, FBP and phase retrieval.
 
@@ -149,7 +149,7 @@
   repo: ufo-kit/tofu
   language: Python
   license: LGPL-3.0
-  stars: 20
+  stars: 19
   tags: [GPU, filtering, pipeline]
   note: Helper layer on top of the UFO framework for fast GPU tomographic reconstruction pipelines.
 
@@ -158,7 +158,7 @@
   repo: mikgroup/sigpy
   language: Python
   license: BSD-3-Clause
-  stars: 339
+  stars: 338
   tags: [iterative, proximal, GPU, MRI]
   note: Signal-processing package for iterative image reconstruction; proximal operators and NUFFT primitives.
 
@@ -169,7 +169,7 @@
   homepage: https://deepinv.github.io/
   language: Python
   license: BSD-3-Clause
-  stars: 835
+  stars: 873
   tags: [PyTorch, plug-and-play, unrolling, benchmark]
   note: PyTorch library for imaging inverse problems — physics operators, learned denoisers, unrolled networks and benchmarks.
 
@@ -178,7 +178,7 @@
   repo: matteo-ronchetti/torch-radon
   language: Python
   license: GPL-3.0
-  stars: 281
+  stars: 282
   tags: [differentiable, PyTorch, radon]
   note: Differentiable Radon transform and filtered backprojection in PyTorch. Unmaintained since 2022; needs old PyTorch/CUDA — see the community fork carterbox/torch-radon.
 
@@ -187,7 +187,7 @@
   repo: cat-imaging/LION
   language: Python
   license: GPL-3.0
-  stars: 64
+  stars: 66
   tags: [learned-iterative, unrolling, PET, CT]
   note: Learned Iterative Optimization Networks — unrolled reconstruction with PyTorch, used in CT and PET.
 
@@ -197,7 +197,7 @@
   repo: dkazanc/TomoPhantom
   language: Python
   license: Apache-2.0
-  stars: 134
+  stars: 137
   tags: [phantom, simulation, 2D, 3D, 4D]
   note: Analytical 2D/3D/4D phantom generation plus forward projection for controlled reconstruction experiments. Also listed under Learning.
 
@@ -207,7 +207,7 @@
   homepage: https://github.com/tschoonj/xraylib/wiki
   language: C / Python
   license: BSD-3-Clause
-  stars: 174
+  stars: 178
   tags: [physics, cross-sections, spectroscopy]
   note: X-ray matter interaction cross sections, fluorescence yields and Compton profiles; the physics layer for realistic simulation.
 
@@ -218,7 +218,7 @@
   homepage: https://pydicom.github.io/
   language: Python
   license: MIT
-  stars: 2225
+  stars: 2256
   tags: [DICOM, I/O]
   note: Read, modify and write DICOM files — the standard entry point for clinical CT data.
 
@@ -228,7 +228,7 @@
   homepage: https://monai.dev/
   language: Python
   license: Apache-2.0
-  stars: 8797
+  stars: 8939
   tags: [PyTorch, medical-imaging, deep-learning]
   note: PyTorch-based framework for medical imaging with CT reconstruction transforms and pretrained models.
 
@@ -238,7 +238,7 @@
   homepage: https://tomviz.org/
   language: C++
   license: BSD-3-Clause
-  stars: 367
+  stars: 372
   tags: [visualisation, tomography]
   note: Cross-platform application for tomographic data visualisation and processing.
 
@@ -248,7 +248,7 @@
   repo: JeffFessler/MIRT.jl
   language: Julia
   license: MIT
-  stars: 126
+  stars: 127
   tags: [statistical, MBIR, regularisation, teaching]
   note: Michigan Image Reconstruction Toolbox. Reference implementations of a very wide range of classical, statistical and penalised-likelihood reconstruction methods; the Julia port of the long-standing MATLAB MIRT.
 
@@ -275,7 +275,7 @@
   repo: algotom/algotom
   language: Python
   license: Apache-2.0
-  stars: 69
+  stars: 73
   tags: [synchrotron, artefact-removal, ring-artifact, denoising]
   note: "Data-processing algorithms for tomography — ring and artefact removal, distortion correction, denoising, phase retrieval and reconstruction. Developed for synchrotron beamlines."
 
@@ -284,7 +284,7 @@
   repo: nghia-vo/sarepy
   language: Python
   license: Apache-2.0
-  stars: 63
+  stars: 64
   tags: [ring-artifact, post-processing]
   note: Numerical techniques for ring-artefact removal in tomography — the most complete open collection of stripe/ring filters.
 
@@ -293,7 +293,7 @@
   repo: LAVI-USP/DBT-Reconstruction
   language: MATLAB
   license: GPL-3.0
-  stars: 62
+  stars: 63
   tags: [breast-tomosynthesis, FBP, iterative, geometry]
   note: Open-source reconstruction toolbox for digital breast tomosynthesis, covering DBT-specific geometry alongside FBP and iterative solvers.
 
@@ -302,7 +302,7 @@
   repo: DiamondLightSource/discorpy
   language: Python
   license: Apache-2.0
-  stars: 93
+  stars: 92
   tags: [geometry, calibration, distortion]
   note: Sub-pixel camera and lens distortion calibration; used to correct detector/geometry distortions before reconstruction.
 
@@ -312,7 +312,7 @@
   repo: adler-j/learned_primal_dual
   language: Python
   license: No license file
-  stars: 110
+  stars: 112
   tags: [unrolling, primal-dual, reference]
   note: Reference implementation of Learned Primal-Dual reconstruction — the canonical unrolled primal-dual scheme, originally applied to CT.
 
@@ -321,7 +321,7 @@
   repo: adler-j/learned_gradient_tomography
   language: Python
   license: No license file
-  stars: 96
+  stars: 97
   tags: [unrolling, learned-gradient, reference]
   note: Reference implementation of learned gradient descent for ill-posed tomography (Adler & Öktem); the origin of many later unrolled CT networks. Last commit August 2018.
 
@@ -359,7 +359,7 @@
   homepage: https://www.slicer.org/
   language: C++
   license: BSD-style (see repository)
-  stars: 2678
+  stars: 2806
   tags: [platform, visualisation, DICOM, segmentation]
   note: The dominant open platform for medical image computing; used to inspect, segment and register CT volumes and to prototype reconstruction pipelines as extensions.
 
@@ -368,7 +368,7 @@
   repo: junforge-dev/voxplane
   language: Python
   license: No license file
-  stars: 308
+  stars: 277
   tags: [viewer, DICOM, visualisation]
   note: Cross-platform DICOM viewer for CT, MRI and PET/CT with multiplanar reformatting, 3D volume rendering and fusion — handy for eyeballing reconstruction output.
 
@@ -380,7 +380,7 @@
   homepage: https://pylops.readthedocs.io/
   language: Python
   license: LGPL-3.0
-  stars: 541
+  stars: 546
   tags: [operator, solver, radon, PyTorch, JAX]
   note: Linear-operator library with a Radon transform and a large set of solvers (CGLS, LSQR, TV, sparsity-promoting). The cleanest way to prototype a variational CT problem without writing your own matrix-free operators.
 
@@ -400,7 +400,7 @@
   homepage: https://xrayphysics.readthedocs.io/
   language: C++ / Python
   license: MIT
-  stars: 56
+  stars: 57
   tags: [physics, spectra, cross-sections, dual-energy, beam-hardening]
   note: X-ray cross sections, source-spectrum modelling, multi-material beam-hardening correction and dual-energy decomposition. From the LEAP author, and it pairs naturally with a simulator when you need a physically honest spectrum.
 
@@ -434,7 +434,7 @@
   repo: guanhuaw/MIRTorch
   language: Python
   license: BSD-3-Clause
-  stars: 148
+  stars: 150
   tags: [differentiable, GPU, iterative, reconstruction]
   note: A PyTorch-powered differentiable image reconstruction and optimization toolbox for medical imaging.
 
@@ -453,7 +453,7 @@
   homepage: https://sypsyp97.github.io/diffct/
   language: Python / CUDA
   license: Apache-2.0
-  stars: 65
+  stars: 67
   tags: [differentiable, GPU, projector, FBP, FDK, arbitrary-trajectory]
   note: "Differentiable CUDA CT projectors from FAU (Maier group): arbitrary per-view trajectories, autograd through volume and acquisition geometry, exact-adjoint project/backproject pairs, multi-GPU/multi-node. Technical report 2026-10-14 (doi:10.20944/preprints202605.1446.v2)."
 
@@ -462,7 +462,7 @@
   repo: csyben/PYRO-NN
   language: Python / CUDA
   license: Apache-2.0
-  stars: 121
+  stars: 122
   tags: [differentiable, GPU, projector, reconstruction, TensorFlow, PyTorch]
   note: "Python Reconstruction Operators in Neural Networks (FAU Maier group): known-operator CT projectors as neural network layers for end-to-end learned reconstruction, with fan/cone-beam geometries."
 
@@ -471,7 +471,7 @@
   repo: zezeaaa/X-Splat
   language: Python
   license: Gaussian-Splatting License (non-commercial)
-  stars: 5
+  stars: 9
   tags: [gaussian, 3D-reconstruction, x-ray, multi-view]
   note: "Unified Gaussian splatting for joint RGB and X-ray 3D reconstruction: shared geometry across primitives, cross-modal registration via X-ray geometric proxies. Code of the SIGGRAPH Asia 2026 paper (also listed under Papers)."
 
@@ -481,7 +481,7 @@
   repo: xcist/main
   language: Python
   license: BSD-3-Clause
-  stars: 82
+  stars: 85
   tags: [simulation, CatSim, spectra, detector]
   note: Open-source X-ray CT simulator with reconstruction, in the CatSim lineage; models geometry, spectra, detector response and physics, and generated the AAPM CT-MAR challenge data.
 
@@ -491,7 +491,7 @@
   homepage: https://mbirjax.readthedocs.io
   language: Python
   license: BSD-3-Clause
-  stars: 23
+  stars: 24
   tags: [MBIR, JAX, GPU, cone-beam, parallel-beam]
   note: Model-based iterative reconstruction in JAX from Bouman's group, running on CPU or GPU; the successor to svmbir.
 
@@ -510,7 +510,7 @@
   repo: akmaier/CONRAD
   language: Java
   license: GPL-3.0
-  stars: 72
+  stars: 73
   tags: [cone-beam, simulation, phantoms, OpenCL]
   note: Java framework for cone-beam CT research from FAU Erlangen, covering simulation, phantoms and reconstruction, with GPU acceleration.
 
@@ -538,7 +538,7 @@
   repo: DIDSR/MCGPU
   language: CUDA
   license: Public domain (FDA)
-  stars: 107
+  stars: 106
   tags: [Monte Carlo, scatter, GPU, simulation]
   note: GPU Monte Carlo simulation of X-ray transport from the FDA, used to generate realistic CT and breast-imaging projections including scatter.
 
@@ -548,7 +548,7 @@
   homepage: https://gate.uca.fr/
   language: Python
   license: LGPL-3.0
-  stars: 158
+  stars: 168
   tags: [Monte Carlo, Geant4, CT, dose]
   note: The Python generation of GATE, the Geant4-based Monte Carlo platform for medical imaging and radiotherapy; simulates CT acquisition, scatter and dose.
 
@@ -557,7 +557,7 @@
   repo: 4burakfe/SlicerDICOMCBCTRecon
   language: Python
   license: MIT
-  stars: 0
+  stars: 2
   tags: [cbct, c-arm, FDK, SART, DICOM, slicer]
   note: 3D Slicer extension reconstructing rotational C-arm runs (GE Innova 3D, Siemens DynaCT and Philips XperCT multi-frame XA/XRF DICOM) into a 3D volume from the DICOM browser, with FDK (Parker short-scan weights), FDK+SART refinement or SART only on PyTorch — GPU makes FDK take seconds. Tests so far are synthetic-phantom only.
 
@@ -576,7 +576,7 @@
   homepage: https://molloilab.github.io/BasisSimulator.jl/
   language: Julia
   license: MIT
-  stars: 5
+  stars: 8
   tags: [spectral, photon-counting, polychromatic, simulation, FDK, iterative, GPU]
   note: Open-source polychromatic CT simulation and reconstruction in Julia from UC Irvine (Molloi Lab), running on CPU and GPU (CUDA, Metal, ROCm). Models energy-integrating and photon-counting scanners from the source spectrum to detector counts, with vendor-realistic detector response (GE Gemstone scintillator, Siemens NAEOTOM Alpha CdTe), cone-beam FDK, helical WFBP and hybrid iterative reconstruction, beam-hardening correction, spectral denoising and virtual monoenergetic imaging. The distance-driven projector (ported from CatSim/XCIST) is the default forward projector, with a Siddon projector (ported from TIGRE) as an alternative. Published in SoftwareX 2026 (DOI 10.1016/j.softx.2026.102910); very actively developed (v0.16.8, Nov 2026).
 
@@ -596,7 +596,7 @@
   homepage: https://tomojax.dev
   language: Python
   license: GPL-3.0
-  stars: 1
+  stars: 7
   tags: [JAX, GPU, parallel-beam, cone-beam, differentiable, iterative, FDK]
   note: JAX-based differentiable reconstruction library from Diamond Light Source for parallel-beam, laminography and lab cone-beam CT, with FBP/FDK and iterative solvers (CGLS, SIRT/OS-SART, MLEM/OSEM, FISTA-TV, SPDHG-TV) and joint pose alignment; first released 2026-11-22 (v1.0.0rc1). Official benchmarks claim a 2.35x geometric-mean speedup over ASTRA when warm.
 
@@ -624,7 +624,7 @@
   homepage: https://webct.io/
   language: TypeScript / Python
   license: GPL-3.0
-  stars: 40
+  stars: 43
   tags: [simulation, GUI, cone-beam, GPU]
   note: "Browser-based GUI for real-time X-ray CT simulation and reconstruction (Bangor University gVXR team; Mitchell et al., Tomography of Materials and Structures 8, 2025): upload a CAD model with editable materials, configure spectrum, filters and geometry, simulate radiographs with gVirtualXray and reconstruct in the same session (CIL/TIGRE/ASTRA backends), with exportable configurations for batch work. Still in development; hosting requires an NVIDIA GPU."
 

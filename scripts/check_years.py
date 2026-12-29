@@ -67,6 +67,17 @@ def crossref(doi):
     raise RuntimeError("Crossref unreachable for " + doi)
 
 
+def openalex(doi):
+    url = "https://api.openalex.org/works/doi:" + urllib.parse.quote(doi, safe="/") \
+        + "?select=title,publication_year"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
 def year_of(msg, field):
     parts = (msg.get(field) or {}).get("date-parts") or [[None]]
     return parts[0][0] if parts and parts[0] else None
@@ -86,7 +97,19 @@ def main():
             continue
         rows += 1
         if msg is None:
-            bad.append("%s: DOI %s is not in Crossref" % (p["id"], doi))
+            # Crossref misses some proceedings/book DOIs; OpenAlex is the
+            # second opinion before calling the DOI wrong (audit M-07).
+            oa = openalex(doi)
+            if oa is None:
+                bad.append("%s: DOI %s is in neither Crossref nor OpenAlex"
+                           % (p["id"], doi))
+            else:
+                if oa.get("publication_year") and p["year"] != oa["publication_year"]:
+                    bad.append("%s: year %s, OpenAlex says %s (not in Crossref)"
+                               % (p["id"], p["year"], oa["publication_year"]))
+                if oa.get("title") and similar(p["title"], oa["title"]) < 0.6:
+                    bad.append("%s: title differs from OpenAlex DOI record: %r"
+                               % (p["id"], oa["title"][:90]))
             continue
         if msg.get("type") == "journal-article":
             want = year_of(msg, "published-print") or year_of(msg, "issued")

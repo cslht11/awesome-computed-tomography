@@ -104,7 +104,7 @@ ui:
   tableToolkit: "工具包"
   tableLanguage: "语言"
   tableLicense: "许可"
-  tableStars: "星标（2026-12-02 快照）"
+  tableStars: "星标（2026-12-29 快照）"
   tableNotes: "说明"
   toolkitGroupEngines: "重建引擎"
   toolkitGroupClassical: "算子、求解器与经典算法"
