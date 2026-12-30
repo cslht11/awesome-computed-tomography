@@ -1,0 +1,16 @@
+# Batch: 2026-12-30 user-approved (QRECON library only, Layer-Based GS WACV 2027).
+- id: "qrecon-queue-theoretic-fbp"
+  abbr: "QRECON"
+  title: "A Queue-Theoretic Framework for High-Throughput Computed Tomography"
+  year: 2026
+  topics: [classical, other]
+  paper: "https://arxiv.org/abs/2612.40873"
+  note: "Queue-theoretic high-throughput FBP framework (Meng, Zeng, Ma et al., incl. Bicer, Wahib and Chen): the FBP pipeline is formulated as a binary-controlled queueing system with queue-aware online scheduling that dynamically offloads filtering from GPU to CPU and fully overlaps CPU/GPU computation with data movement; the GPU kernel fuses cuFFTDx filtering and mixed-precision Tensor Core back-projection. 1.82x/1.84x faster than prior state-of-the-art implementations on a single A100/H100 and a further 1.2-2.3x on multi-GPU systems, near real-time high-resolution CT. Pure arXiv preprint, no public code; library only, excluded from the knowledge graph."
+- id: "layer-based-gaussian-splatting-3d-error-guidance"
+  abbr: "Layer-Based GS"
+  title: "Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction"
+  year: 2027
+  venue: "WACV"
+  topics: [gaussian, sparse-view]
+  paper: "https://arxiv.org/abs/2612.44019"
+  note: "Geometry-aware layer-based Gaussian splatting for sparse-view CT (Merinov, Li, Torcinovich and Lanz): instead of one dense initialization with local refinement, Gaussian primitives are added in successive coarse-to-fine layers, and 2D residuals are back-projected through the known scanner geometry into a 3D error field that guides placement of new primitives and fusion of redundant ones, an adaptive importance sampling in 3D directing capacity to high-error regions. Accepted to WACV 2027 (official programme); no public code yet."

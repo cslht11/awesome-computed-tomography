@@ -383,8 +383,12 @@ topics:
 papers:
   "holotomography-inr-probe-estimation":
     note: "X 射线近场全息断层端到端重建（DESY，含 Burger、Schroer）：相位恢复与断层重建耦合为一个逆问题利用三维一致性，三维体用隐式神经表示参数化、内存降 95% 以上；正则项软耦合相移与吸收，照明（含聚焦光学像差）在前向模型内一并估计。合成与实验数据均 SOTA。纯 arXiv 预印本，无代码；只进库不进图谱。"
+  "layer-based-gaussian-splatting-3d-error-guidance":
+    note: "几何感知逐层高斯泼溅稀疏视角 CT（Merinov、Li、Torcinovich、Lanz）：原语由粗到细逐层加入，2D 残差经已知扫描几何反投影成 3D 误差场，指导新原语放置与冗余融合，相当于 3D 自适应重要性采样。已录用 WACV 2027（官方日程核实）；暂无公开代码。"
   "neuradon":
     note: "三阶段神经算子把算子学习延伸到反投影本身（南方医科大学马建华组）：投影域自适应 ramp 滤波、探测器方向傅里叶谱混合、按周期求积的局部角度积分；几何条件化反投影算子结合解析标量反投影与局部物理探测器窗内连续多通道特征聚合；图像域融合初始反投影、特征图与逐像素角度覆盖图做残差细化。一套权重在 LDCT、LoDoPaB-CT、Mayo 联合训练，各几何优于 FBP 与 CT Neural Operator，零微调泛化到未见 DeepLesion 几何（PSNR 38.82→44.05 dB）。纯 arXiv 预印本，无代码；只进库不进图谱。"
+  "qrecon-queue-theoretic-fbp":
+    note: "排队理论高吞吐 FBP 框架（Meng、Zeng、Ma 等，含 Bicer、Wahib、Chen）：FBP 流水线建模为二值控制排队系统，队列感知在线调度动态把滤波卸到 CPU，计算与搬运完全重叠，GPU 端 cuFFTDx 滤波融合加混合精度 Tensor Core 反投影。单卡 A100/H100 快 1.82×/1.84×，多 GPU 再快 1.2–2.3×。纯 arXiv，无代码；只进库不进图谱。"
   "streak2inverse":
     note: "暗场 CT 逐扫描零样本信号增强（TUM Pfeiffer/Rueckert 组）：把 Noise2Inverse 原理扩展到连续旋转 Talbot-Lau 干涉仪的实测干涉图域，针对采样不完整造成的暗场重建条纹伪影。复相量表示分开不相关噪声与系统偏置，两阶段细化：交错子集构成输入-目标对做衰减引导自监督去噪，随后相位更新细化，无需群体级训练。仿真提升约 7 dB，带离体猪肺实测。纯 arXiv 预印本，无代码；只进库不进图谱。"
   "tamp":

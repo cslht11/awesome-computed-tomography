@@ -11202,3 +11202,21 @@
   to: r2-gaussian
 - from: leo-gaussian
   to: x2-gaussian
+- from: adapt-low-dose-ct
+  to: rof-tv-1992
+- from: adapt-low-dose-ct
+  to: red-cnn
+- from: adapt-low-dose-ct
+  to: sagan
+- from: adapt-low-dose-ct
+  to: ldct-grand-challenge-report-2017
+- from: adapt-low-dose-ct
+  to: noise2noise
+- from: adapt-low-dose-ct
+  to: ascon
+- from: adapt-low-dose-ct
+  to: diffusion-probabilistic-priors-zero-shot-low-dose-ct
+- from: adapt-low-dose-ct
+  to: noise-inspired-diffusion-model-for-generalizable-low-dose-ct
+- from: adapt-low-dose-ct
+  to: filter2noise

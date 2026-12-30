@@ -190,6 +190,8 @@ excluded:
     reason: preprint
   - paper: projection-volume-fidelity-divergence-diagnosing-and-control
     reason: preprint
+  - paper: qrecon-queue-theoretic-fbp
+    reason: preprint
   - paper: radioactive-3d-gaussian-ray-tracing-for-tomographic-reconstr
     reason: preprint
   - paper: radon-transforms-aleksandrov-fenchel

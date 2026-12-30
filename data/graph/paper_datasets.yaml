@@ -360,3 +360,9 @@
     - dataset: LDCT-and-Projection-data
       usage: both
       evidence: "§2.5 Datasets and degradation simulation: “Experiments used the publicly available, de-identified Mayo 2020 abdominal CT data from The Cancer Imaging Archive [18] with a patient-disjoint training–test split.” Approximately 15,600 degraded–reference image pairs for restoration training and 4,740 pairs for testing; ref [18] is Moen et al. 2021, the TCIA Low Dose CT Image and Projection Data collection."
+
+- paper: adapt-low-dose-ct
+  uses:
+    - dataset: LIDC-IDRI
+      usage: eval
+      evidence: "Abstract: ADAPT is evaluated on AAPM-Mayo, Piglet and LIDC-IDRI; on LIDC-IDRI, fitting from scratch per target beats competing clean-target-free methods at all three photon counts. AAPM-Mayo is not mapped here because the abstract does not say whether it is the 2016 challenge release or the TCIA collection; Piglet has no library entry."

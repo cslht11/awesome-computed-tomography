@@ -1,0 +1,5 @@
+# Batch: 2026-12-30 EN quick-reads.
+qrecon-queue-theoretic-fbp: >-
+  QRECON schedules the FBP pipeline as a binary-controlled queueing system: filtering is dynamically offloaded from GPU to CPU, CPU/GPU compute and data movement fully overlap, and the GPU kernel fuses cuFFTDx filtering with mixed-precision Tensor Core back-projection. It runs 1.82x/1.84x faster than prior implementations on one A100/H100, with a further 1.2-2.3x on multi-GPU. Pure arXiv, no code; library only.
+layer-based-gaussian-splatting-3d-error-guidance: >-
+  Layer-based Gaussian splatting builds the sparse-view CT volume in successive coarse-to-fine layers of primitives instead of one dense initialization. Known scanner geometry back-projects 2D residuals into a 3D error field that guides where new primitives go and which redundant ones fuse, concentrating capacity on high-error regions. WACV 2027; no public code yet.

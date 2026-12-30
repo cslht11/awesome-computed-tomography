@@ -1,0 +1,5 @@
+# Batch: 2026-12-30 ZH quick-reads.
+qrecon-queue-theoretic-fbp: >-
+  QRECON 把 FBP 流水线建模成二值控制排队系统来调度：动态把滤波从 GPU 卸到 CPU，CPU/GPU 计算与数据搬运完全重叠，GPU 端 cuFFTDx 滤波核融合加混合精度 Tensor Core 反投影。单张 A100/H100 比既有实现快 1.82×/1.84×，多 GPU 再快 1.2–2.3×。纯 arXiv，无代码；只进库不进图谱。
+layer-based-gaussian-splatting-3d-error-guidance: >-
+  逐层高斯泼溅把稀疏视角 CT 体数据由粗到细逐层叠加原语，不再一次性稠密初始化。用已知扫描几何把 2D 残差反投影成 3D 误差场，指导新原语放置与冗余原语融合，把容量压到高误差区域。WACV 2027；暂无公开代码。
