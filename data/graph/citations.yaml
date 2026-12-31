@@ -11220,3 +11220,21 @@
   to: noise-inspired-diffusion-model-for-generalizable-low-dose-ct
 - from: adapt-low-dose-ct
   to: filter2noise
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: dm4ct
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: r2-gaussian
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: sax-nerf
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: fdk-1984
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: sart-1984
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: sidky-pan-tv-2008
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: dif-net
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: nerp
+- from: layer-based-gaussian-splatting-3d-error-guidance
+  to: neat

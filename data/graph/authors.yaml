@@ -11026,3 +11026,14 @@ adapt-low-dose-ct:
     openalex_author_id: https://openalex.org/A5152624738
   - name: YoungJoon Yoo
     openalex_author_id: https://openalex.org/A5167240464
+layer-based-gaussian-splatting-3d-error-guidance:
+  openalex: https://openalex.org/W7255085382
+  authors:
+  - name: Artem Merinov
+    openalex_author_id: https://openalex.org/A5171162043
+  - name: Xia Li
+    openalex_author_id: https://openalex.org/A5171088008
+  - name: Alessandro Torcinovich
+    openalex_author_id: https://openalex.org/A5054839433
+  - name: Oswald Lanz
+    openalex_author_id: https://openalex.org/A5057476577
