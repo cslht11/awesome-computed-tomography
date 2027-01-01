@@ -6,7 +6,8 @@
   venue: "AAAI"
   topics: [low-dose, self-supervised]
   paper: "https://arxiv.org/abs/2612.08723"
-  note: "Pretraining-free test-time low-dose CT restoration (Cho, Jang and Yoo): a target slice is restored from its noisy observation and at least one noisy neighbour slice, estimating a sparse residual after alignment whose magnitude gates how much the denoiser learns from the neighbour, so anatomy without a counterpart on the next slice is not hallucinated across. Accepted to AAAI 2027 (arXiv comment); code not yet public, code field left blank."
+  code: "https://github.com/cv-cho/ADAPT"
+  note: "Pretraining-free test-time low-dose CT restoration (Cho, Jang and Yoo): a target slice is restored from its noisy observation and at least one noisy neighbour slice, estimating a sparse residual after alignment whose magnitude gates how much the denoiser learns from the neighbour, so anatomy without a counterpart on the next slice is not hallucinated across. Accepted to AAAI 2027 (arXiv comment); code public as a compact core implementation (full experiment pipeline not released, no licence declared)."
 - id: "unified-continuous-fbp-2d-linfbp"
   abbr: "2D-LInFBP"
   title: "Unified Continuous Filtered Backprojection by 2D Learnable Interpolation Network"
