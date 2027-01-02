@@ -531,6 +531,8 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
         for e in langs)
     hreflang += ('<link rel="alternate" hreflang="x-default" href="%s">'
                  % esc(i18n.url_for(root, default)))
+    hreflang += ('<link rel="alternate" type="application/rss+xml" '
+                 'title="News" href="%snews/feed.xml">' % esc(base))
     # Maintainer Person: only the existing public identity (the GitHub
     # handle), per the maintainer's 2026-12-29 decision — no real name,
     # no ORCID, no email. The project itself stays an Organization.
