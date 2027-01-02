@@ -1309,8 +1309,15 @@ def render_news_items(items, code, ov):
         body = loc.get("body") or ""
         paras = "".join("<p>%s</p>" % md_inline(p.strip())
                         for p in body.split("\n\n") if p.strip())
+        cover = ""
+        if it.get("image"):
+            cover = ('<a class="news-cover" href="%s" target="_blank" '
+                     'rel="noopener"><img src="%s" alt="" loading="lazy">'
+                     '<span class="news-cover-credit">%s</span></a>'
+                     % (esc(it["source"]), esc(it["image"]),
+                        esc(it.get("image_credit") or it.get("source_name") or "")))
         out.append(
-            '<article class="news-item" id="%s" data-cat="%s">'
+            '<article class="news-item" id="%s" data-cat="%s">%s'
             '<p class="news-meta"><time datetime="%s">%s</time> '
             '<span class="news-cat news-cat-%s">%s</span></p>'
             '<h2><a href="%s" target="_blank" rel="noopener">%s</a></h2>'
@@ -1318,7 +1325,7 @@ def render_news_items(items, code, ov):
             '<p class="news-source"><a class="news-read" href="%s" '
             'target="_blank" rel="noopener">%s</a> '
             '<span>%s %s</span></p></article>'
-            % (esc(it["id"]), esc(it["category"]),
+            % (esc(it["id"]), esc(it["category"]), cover,
                esc(str(it["date"])), esc(str(it["date"])),
                esc(it["category"]), esc(news_cat_label(ov, it["category"])),
                esc(it["source"]), esc(loc["title"]),

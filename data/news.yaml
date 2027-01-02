@@ -57,6 +57,8 @@ news:
     date: "2027-01-01"
     category: academic
     source: "https://github.com/cv-cho/ADAPT"
+    image: "https://opengraph.githubassets.com/156f12018e44a9922cf8e2452eca6d4facfe62edb8d28a7087866fb43c54a7c1/cv-cho/ADAPT"
+    image_credit: "GitHub"
     source_name: "github.com/cv-cho/ADAPT"
     en:
       title: "ADAPT (AAAI 2027) releases code"
@@ -126,6 +128,8 @@ news:
     date: "2026-12-07"
     category: industry
     source: "https://www.waygatetechnologies.com/press-release/copy-of-press-release"
+    image: "https://ichs-p-001.sitecorecontenthub.cloud/api/public/content/a-s-s-e-t---3-9-4-2-4-39424?v=67f3477f"
+    image_credit: "Waygate Technologies"
     source_name: "Waygate Technologies"
     en:
       title: "Waygate launches Phoenix Magnus, a 450 kV industrial CT for large parts"
@@ -195,6 +199,8 @@ news:
     date: "2026-11-29"
     category: industry
     source: "https://www.philips.com/about/news-and-insights/press-release/philips-announces-novion-its-vision-for-the-next-generation-modular-ct-platform-being-designed-to-offer-both-spectral-ct-and-photon-counting-ct-with-uncompromised-performance"
+    image: "https://images.philips.com/is/image/philipsconsumer/0923770a40d64347bab0b38c0108ab8e?wid=1200&hei=630&fit=stretch,1"
+    image_credit: "Philips"
     source_name: "Philips"
     en:
       title: "Philips announces Novion, a modular platform for spectral and photon-counting CT"
