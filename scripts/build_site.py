@@ -680,6 +680,7 @@ def render_sitemap(urls, lastmod):
         "    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n"
         % (esc(u), lastmod, f, pr) for u, f, pr in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + body + '</urlset>\n')
 
@@ -1361,6 +1362,31 @@ def render_news_body(items, code, ov, strings):
                esc(ov.ui("newsRss", "RSS feed")),
                render_news_items(items, code, ov), script))
 
+
+
+NEWS_FEED_XSL = """<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html" encoding="UTF-8"/>
+<xsl:template match="/">
+<html lang="zh"><head><meta charset="utf-8"/>
+<title><xsl:value-of select="rss/channel/title"/></title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1a1a1a}
+h1{font-size:26px}.hint{background:#f4f4f5;border-radius:10px;padding:12px 16px;font-size:14px}
+article{border:1px solid #e2e2e2;border-radius:12px;padding:16px 20px;margin:14px 0}
+h2{font-size:18px;margin:4px 0}h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
+.meta{color:#666;font-size:13px;margin:0}</style></head><body>
+<h1><xsl:value-of select="rss/channel/title"/></h1>
+<p><xsl:value-of select="rss/channel/description"/></p>
+<p class="hint">这是 RSS 订阅源：把本页地址粘贴到 RSS 阅读器（如 Feedly、Inoreader、Follow）即可订阅，每日动态自动送达。也可以直接看 <a><xsl:attribute name="href"><xsl:value-of select="rss/channel/link"/></xsl:attribute>动态页面</a>。This is an RSS feed: paste this URL into a feed reader to subscribe.</p>
+<xsl:for-each select="rss/channel/item">
+<article><p class="meta"><xsl:value-of select="pubDate"/> · <xsl:value-of select="category"/></p>
+<h2><a><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute><xsl:value-of select="title"/></a></h2>
+<p><xsl:value-of select="description"/></p></article>
+</xsl:for-each>
+</body></html>
+</xsl:template>
+</xsl:stylesheet>
+"""
 
 def render_news_latest(items, code, ov, limit=3):
     if not items:
@@ -2507,6 +2533,7 @@ def main():
         write(os.path.join(sub, "news", "index.html"), html_)
         write(os.path.join(sub, "news", "feed.xml"),
               render_news_rss(news_items, code, ov, lang_base, cfg))
+        write(os.path.join(sub, "news", "feed.xsl"), NEWS_FEED_XSL)
         sitemap_urls.append((n_url, "daily", "0.7"))
 
         g_url = lang_base + GRAPH_PATH
