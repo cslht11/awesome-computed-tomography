@@ -1014,3 +1014,12 @@ li.team {
 .news-cover-credit { position: absolute; right: 10px; bottom: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: 11.5px; }
 .news-meta time { font-weight: 600; letter-spacing: .02em; }
 .news-cat { margin-left: 8px; font-weight: 600; }
+
+/* Homepage slimming (P1): static topic links before JS, latest-30 heading,
+   browse-all link, per-tab index fallback links. */
+a.chip-link { text-decoration: none; display: inline-flex; align-items: center; }
+.papers-latest-head { font-size: 19px; margin: 22px 0 2px; }
+.papers-latest-head[hidden], .papers-more[hidden] { display: none; }
+.papers-more { margin: 18px 0 4px; font-weight: 600; }
+.tab-fallback { margin: 18px 0 4px; font-weight: 600; }
+.tab-fallback[hidden] { display: none; }

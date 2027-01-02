@@ -55,11 +55,33 @@ function ok(name, cond, detail) {
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* The homepage payload is external now (home.json, P1 slimming): jsdom has
+   no file:// fetch, so serve the built file from disk — the same bytes a
+   static host would return. */
+function stubHomeFetch(rel) {
+  return (window) => {
+    window.fetch = (url) => {
+      const clean = String(url).split("?")[0];
+      if (!/(^|\/)home\.json$/.test(clean)) {
+        return Promise.reject(new Error("unstubbed fetch: " + url));
+      }
+      const file = path.join(SITE, path.dirname(rel), "home.json");
+      const body = fs.readFileSync(file, "utf8");
+      return Promise.resolve({
+        ok: true, status: 200,
+        json: () => Promise.resolve(JSON.parse(body)),
+        text: () => Promise.resolve(body)
+      });
+    };
+  };
+}
+
 async function openPage(rel) {
   const dom = await JSDOM.fromFile(path.join(SITE, rel), {
     runScripts: "dangerously",
     resources: "usable",
-    pretendToBeVisual: true
+    pretendToBeVisual: true,
+    beforeParse: stubHomeFetch(rel)
   });
   await new Promise((resolve) => {
     if (dom.window.document.readyState === "complete") { resolve(); }
@@ -86,7 +108,7 @@ async function openPageErrors(rel, beforeParse) {
     resources: "usable",
     pretendToBeVisual: true,
     virtualConsole: vc,
-    beforeParse: beforeParse
+    beforeParse: beforeParse || stubHomeFetch(rel)
   });
   await new Promise((resolve) => {
     if (dom.window.document.readyState === "complete") { resolve(); }
@@ -185,7 +207,13 @@ async function testEnglish() {
   const win = dom.window, doc = win.document;
 
   ok("search.js loaded (window.CTSearch)", typeof win.CTSearch === "object" && win.CTSearch !== null);
-  ok("paper list rendered on load", paperTitles(win).length > 300, paperTitles(win).length + " rows");
+  /* P1: the plain homepage shows the latest 30 (static, upgraded in
+     place); the full catalogue renders on search/filter. */
+  ok("latest 30 papers rendered on load", paperTitles(win).length === 30,
+     paperTitles(win).length + " rows");
+  ok("browse-all link visible in the plain view",
+     !!doc.querySelector("#papers-more a[href$='papers/']") &&
+     doc.getElementById("papers-more").hidden === false);
 
   /* init() used to run every section render in sequence, so a throw in any
      one of them silently skipped every step after it — including the search
@@ -222,7 +250,9 @@ async function testEnglish() {
   const seps = Array.prototype.slice.call(doc.querySelectorAll("#papers-list li.year-sep h2"));
   const years = new Set(Array.prototype.map.call(doc.querySelectorAll("#papers-list .paper .p-meta"),
     (m) => (m.textContent.match(/\b(19|20)\d\d\b/) || [""])[0]));
-  ok("year headings: one per year in the list", seps.length > 5 && seps.length === years.size,
+  /* P1: the plain view is the latest 30, spanning only the newest
+     year or two — one heading per year present, however many that is. */
+  ok("year headings: one per year in the list", seps.length >= 1 && seps.length === years.size,
     seps.length + " headings, " + years.size + " years");
   const sumN = seps.reduce((a, h) => a + Number(h.querySelector(".n").textContent), 0);
   ok("year headings: counts add up to the rows shown", sumN === paperTitles(win).length,
@@ -335,8 +365,8 @@ async function testEnglish() {
   const filtered = paperTitles(win).length;
   dom.reconfigure({ url: "http://localhost/" });
   win.dispatchEvent(new win.PopStateEvent("popstate"));
-  ok("popstate: going back to the plain URL restores the full list",
-     paperTitles(win).length > 300 && paperTitles(win).length > filtered,
+  ok("popstate: going back to the plain URL restores the latest 30",
+     paperTitles(win).length === 30,
      paperTitles(win).length + " rows (was " + filtered + ")");
   ok("popstate: the sort box is back to Newest",
      doc.getElementById("sort").value === "new");

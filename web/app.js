@@ -1,17 +1,20 @@
 /* awesome-computed-tomography — client-side filtering.
-   Classic script (NOT a module) so the page also works when opened from
-   file://, where ES modules are blocked by CORS.
+   Classic script (NOT a module).
 
-   Search runs on web/search.js, which builds its index in the browser from the
-   payload already in the page — nothing extra to download, and no query parser
-   to trip over. Still no lunr: a general-purpose engine scores short Chinese
-   titles badly, and pulling one in would add a failure mode this list does not
-   need. */
+   The catalogue payload lives in home.json (P1 homepage slimming: the HTML
+   carries only the hero, news, topic links, latest 30 papers and team
+   cards). index.html starts the fetch and shares the promise as
+   window.CT_HOME_DATA; everything below runs once it lands. If it never
+   does (file://, offline) the static page and the per-tab index links
+   remain, and a note says search is unavailable.
 
-(function () {
+   Search runs on web/search.js, which builds its index in the browser from
+   that payload. Still no lunr: a general-purpose engine scores short
+   Chinese titles badly, and pulling one in would add a failure mode this
+   list does not need. */
+
+window.CT_HOME_DATA.then(function (DATA) {
   "use strict";
-
-  var DATA = JSON.parse(document.getElementById("site-data").textContent);
   var TOPIC = {};
   DATA.topics.forEach(function (t) { TOPIC[t.id] = t; });
 
@@ -283,8 +286,18 @@
 
   var listEl, countEl, emptyEl;
 
-  function renderPapers() {
+  /* latestOnly: the plain homepage view — newest 30, matching the static
+     list, with the "Latest papers" heading and browse-all link visible.
+     Any search/filter/sort renders the full matching set instead. */
+  var LATEST = 30;
+  function renderPapers(latestOnly) {
     var rows = selectedPapers();
+    var total = rows.length;
+    if (latestOnly) { rows = rows.slice(0, LATEST); }
+    var head = document.getElementById("papers-latest-head");
+    var more = document.getElementById("papers-more");
+    if (head) { head.hidden = !latestOnly; }
+    if (more) { more.hidden = !latestOnly; }
     var toks = queryTerms();
     var frag = document.createDocumentFragment();
     /* The row the card was describing may be about to disappear. */
@@ -398,8 +411,8 @@
       status.textContent = rows.length + " " + t("countOf", "of") + " " +
         DATA.papers.length + " " + t("countPapers", "papers");
     }
-    emptyEl.hidden = rows.length !== 0;
-    syncTopicCounts(rows);
+    emptyEl.hidden = total !== 0;
+    syncTopicCounts(latestOnly ? selectedPapers() : rows);
   }
 
   /* Topic-chip counts follow the current filter: with no filter the rows
@@ -741,7 +754,10 @@
     state.tab = name;
     showTab(name);
     if (name === "papers") {
-      if (papersStale) { apply(); }
+      if (papersStale) {
+        if (hasFilters()) { apply(); }
+        else { renderPapers(true); papersStale = false; writeUrl(); }
+      }
     } else {
       renderTab(name);
     }
@@ -771,7 +787,13 @@
 
   function reset() {
     resetState();
-    apply();
+    if (state.tab === "papers") {
+      renderPapers(true);
+      papersStale = false;
+      writeUrl();
+    } else {
+      apply();
+    }
   }
 
   /* --------------------------------------------------------------- url io */
@@ -860,7 +882,13 @@
     var byId = {};
     DATA.papers.forEach(function (p) { byId[p.id] = p; });
     var perYear = {};
-    DATA.papers.forEach(function (p) { perYear[p.year] = (perYear[p.year] || 0) + 1; });
+    /* Counts describe the rows actually shown (the latest 30), matching
+       the year headings renderPapers(latestOnly) would insert. */
+    listEl.querySelectorAll("li.paper").forEach(function (li) {
+      var span = li.querySelector(".p-titletext");
+      var p = span ? byId[span.getAttribute("data-id")] : null;
+      if (p) { perYear[p.year] = (perYear[p.year] || 0) + 1; }
+    });
     var lastYear = null;
     Array.prototype.forEach.call(listEl.querySelectorAll("li.paper"), function (li) {
       var span = li.querySelector(".p-titletext");
@@ -884,7 +912,7 @@
         span.removeAttribute("title");
       }
     });
-    countEl.textContent = DATA.papers.length;
+    countEl.textContent = listEl.querySelectorAll("li.paper").length;
     emptyEl.hidden = DATA.papers.length !== 0;
   }
 
@@ -937,9 +965,13 @@
     countEl = document.getElementById("count");
     emptyEl = document.getElementById("empty");
 
-    /* The embedded payload carries no blurbs: each one is already in the
-       server-rendered title's `title=`, so read them back from there before
-       the first render replaces that list. */
+    /* Data arrived: the per-tab index fallback links have done their job. */
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-fallback"),
+      function (el) { el.hidden = true; });
+
+    /* home.json carries every blurb; the server-rendered latest titles
+       also carry theirs as `title=` for no-JS readers. Read those back
+       only as a belt-and-braces fallback. */
     var blurbs = {};
     listEl.querySelectorAll(".p-titletext[data-id][title]").forEach(function (el) {
       blurbs[el.getAttribute("data-id")] = el.getAttribute("title");
@@ -1030,7 +1062,13 @@
       papersStale = true;
       readUrl();
       renderTopics();
-      setTab(state.tab, false);
+      if (state.tab === "papers" && !hasFilters()) {
+        showTab(state.tab);
+        renderPapers(true);
+        papersStale = false;
+      } else {
+        setTab(state.tab, false);
+      }
     });
 
     /* The URL decides the visible tab BEFORE anything heavy renders, so a
@@ -1107,4 +1145,10 @@
   } else {
     init();
   }
-})();
+}).catch(function () {
+  /* home.json unreachable (file://, offline): keep the static homepage —
+     latest papers, topic links, team cards, per-tab index links — and
+     say why search and filters do nothing. */
+  var note = document.getElementById("data-note");
+  if (note) { note.hidden = false; }
+});

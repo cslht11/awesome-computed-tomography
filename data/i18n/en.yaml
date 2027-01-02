@@ -141,9 +141,10 @@ ui:
 
   # ---- footer and no-script fallback
   noscript: >-
-    JavaScript is disabled, so search and filters are unavailable. The full list
-    of {papers} papers is still shown above in plain HTML, and
-    [data.json](./data.json) holds the complete dataset.
+    JavaScript is disabled, so search and filters are unavailable. The latest
+    papers are shown above in plain HTML; the full list of {papers} papers is
+    at [papers/](./papers/), and [data.json](./data.json) holds the complete
+    dataset.
 
   # ---- site chrome for the About / Contact / Privacy pages and the
   # rewritten header and footer (remote 9b9ab43). English copied verbatim
@@ -193,6 +194,9 @@ ui:
   pageNewsDesc: "Academic and industry news in CT reconstruction — top-venue papers, photon-counting and industrial CT products and clearances — plus deep dives on influential new papers."
   pagePapersTitle: "CT Reconstruction Papers"
   pagePapersDesc: "All {papers} papers in the directory, grouped by topic, each with its own page: venue, year, official code, summary and related work."
+  papersLatest: "Latest papers"
+  papersBrowseAll: "Browse all {papers} papers \u2192"
+  dataLoadFailed: "The full catalogue could not be loaded, so search and filters are unavailable. The latest papers above and the section indexes in the footer still work."
   papersIndexLede: "Every paper in the directory has its own page — venue, year, topics, official code, our summary, the datasets it uses and related papers. Grouped by topic below; use search on the home page to filter by venue, year or code availability."
   paperAuthors: "Authors"
   paperVenue: "Venue"

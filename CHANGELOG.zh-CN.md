@@ -6,6 +6,13 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2027-01-02 — 首页减重：最新 30 篇论文，数据外置 home.json
+<!-- en: Homepage slimming: latest 30 papers, payload in home.json -->
+
+### 变更
+
+- **首页 HTML 从 1.31 MB 降到约 138 KB**（中文版 1.17 MB 降到 131 KB）。首页现在静态渲染简介、最新动态、专题入口、最新 30 篇论文与团队卡片；完整目录数据改从同目录可缓存的 `home.json` 加载，搜索、筛选与各栏目 tab 的渲染与之前一致。完整论文列表在 `/papers/`（首页以「浏览全部 744 篇论文」链接），每个栏目 tab 在数据到达前都带静态索引链接，因此无 JavaScript 时页面仍可用——只有搜索与筛选需要 JS（且需要 http(s) 打开，直接打开本地文件将无法加载数据）。
+
 ## 2027-01-02 — 工具包独立页、数据集页加厚与五篇新指南
 <!-- en: Toolkit pages, thicker dataset pages, five new guides -->
 

@@ -124,7 +124,7 @@ ui:
 
   # ---- 页脚与无脚本回退
   noscript: >-
-    JavaScript 已禁用，因此搜索与筛选不可用。全部 {papers} 篇论文仍以上方纯 HTML 形式列出，完整数据集见 [data.json](./data.json)。
+    JavaScript 已禁用，因此搜索与筛选不可用。最新论文已在上方以纯 HTML 列出，全部 {papers} 篇见 [papers/](./papers/)，完整数据集见 [data.json](./data.json)。
 
   # ---- 站点外壳：关于 / 联系 / 隐私 三个页面与重写后的页头页脚
   menuAria: "打开导航"
@@ -179,6 +179,9 @@ ui:
   pageNewsDesc: "CT 重建方向动态：学术界顶会顶刊论文、工业界光子计数与工业 CT 产品及获批消息，以及对有影响力新论文的深度讲解。"
   pagePapersTitle: "CT 重建论文大全：稀疏视角、低剂量、有限角"
   pagePapersDesc: "收录 {papers} 篇 CT 重建论文：稀疏视角、低剂量去噪、有限角、金属伪影校正、扩散模型与高斯溅射，每篇附官方代码、中文速读与相关工作。"
+  papersLatest: "最新论文"
+  papersBrowseAll: "浏览全部 {papers} 篇论文 \u2192"
+  dataLoadFailed: "完整目录加载失败，搜索与筛选暂不可用。上方最新论文与页脚各栏目索引仍可正常使用。"
   papersIndexLede: "目录中每篇论文都有独立页面——venue、年份、主题、官方代码、速读、用过的数据集与相关论文。下方按主题分组；按 venue、年份或有无代码筛选请用首页搜索。"
   paperAuthors: "作者"
   paperVenue: "发表"

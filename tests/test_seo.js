@@ -82,17 +82,29 @@ for (const L of LANGS) {
   // The papers ItemList was dropped (off-site URLs, a third copy of every
   // title); keep it from coming back unnoticed.
   ok("no papers ItemList on the homepage", !types.includes("ItemList"));
-  // Blurbs ride in the static list's title= only; the embedded payload and
-  // the markup must still cover every paper data.json has a blurb for.
-  const embedded = JSON.parse(home.match(
-    /<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-  ok("embedded payload carries no blurbs",
-     embedded.papers.every((p) => !("blurb" in p)));
-  const withBlurb = data.papers.filter((p) => p.blurb);
-  const missing = withBlurb.filter((p) =>
-    !home.includes('data-id="' + p.id.replace(/&/g, "&amp;") + '" title="'));
-  ok("every blurb is in the static list", withBlurb.length > 0 && missing.length === 0,
-     withBlurb.length + " blurbs, missing " + missing.map((p) => p.id).slice(0, 3));
+  // P1 homepage slimming (2027-01-02): no inline payload; the catalogue
+  // loads from home.json (compact, blurbs included for the hover cards),
+  // the static list is the latest 30 papers, and the HTML stays small
+  // enough for Google to bother indexing it.
+  ok("no inline site-data payload", !home.includes('id="site-data"'));
+  const homeJson = JSON.parse(read(L.prefix + "home.json"));
+  ok("home.json carries every paper with its blurb",
+     homeJson.papers.length === data.papers.length &&
+     homeJson.papers.filter((p) => p.blurb).length ===
+       data.papers.filter((p) => p.blurb).length,
+     homeJson.papers.length + " papers");
+  ok("homepage points at a hashed home.json",
+     /home\.json\?v=[0-9a-f]{10}/.test(home));
+  const staticRows = (home.match(/<li class="paper">/g) || []).length;
+  ok("static list is the latest 30 papers", staticRows === 30, staticRows + " rows");
+  ok("browse-all link to /papers/", home.includes('href="./papers/"'));
+  const homeBytes = Buffer.byteLength(home, "utf8");
+  ok("homepage HTML under 200 KB", homeBytes < 200 * 1024,
+     Math.round(homeBytes / 1024) + " KB");
+  const inlineBytes = [...home.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+    .reduce((a, m) => a + Buffer.byteLength(m[1], "utf8"), 0);
+  ok("inline scripts under 30 KB", inlineBytes < 30 * 1024,
+     Math.round(inlineBytes / 1024) + " KB");
   const org = blocks.find((b) => b["@type"] === "Organization") || {};
   const cat = blocks.find((b) => b["@type"] === "DataCatalog") || {};
   ok("url is the page URL", cat.url === base, cat.url);
@@ -333,7 +345,9 @@ for (const L of LANGS) {
      same(homeRels, wantRels), pageRels.length + " entries + " + (G.items || []).length + " guides + index");
   const missing = homeRels.filter((r) => !fs.existsSync(path.join(SITE, L.prefix, r, "index.html")));
   ok("every homepage detail/guide link resolves to a built page", missing.length === 0, missing.join(", "));
-  const allowed = new Set(wantRels);
+  // P1: the Datasets/Benchmarks tabs also carry a static index fallback
+  // link (shown until home.json loads), so those two index rels are legal.
+  const allowed = new Set(wantRels.concat(["datasets/", "benchmarks/"]));
   // graph/... links belong to the Graph tab (graph/datasets/ is a graph page,
   // not the /datasets/ directory), so they are not counted here.
   const stray = [...homeMain.matchAll(/href="(?!https?:|graph\/)([^"]*(?:datasets|guides|benchmarks)\/[^"]*)"/g)]

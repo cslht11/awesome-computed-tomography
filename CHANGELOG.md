@@ -13,6 +13,21 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2027-01-02 — Homepage slimming: latest 30 papers, payload in home.json
+
+### Changed
+
+- **The homepage HTML dropped from 1.31 MB to about 138 KB** (Chinese:
+  1.17 MB to 131 KB). It now server-renders the introduction, latest
+  news, topic links, the latest 30 papers and the team cards; the full
+  catalogue payload loads from a cacheable `home.json` beside it, and
+  search, filters and the section tabs render from that exactly as
+  before. The complete paper list lives at `/papers/` (linked as
+  "Browse all 744 papers"), and each section tab carries a static index
+  link until the payload arrives, so the page still works without
+  JavaScript — only search and filtering need it (and an http(s) origin:
+  opening the file directly can no longer load the payload).
+
 ## 2027-01-02 — Toolkit pages, thicker dataset pages, five new guides
 
 ### Added

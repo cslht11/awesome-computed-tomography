@@ -6,8 +6,10 @@ Build the static website into site/.
 Reads data/*.yaml (via export_site_data.build_payload, so the site and
 README.md can never disagree) plus site.config.yml, and writes:
 
-    site/index.html     the page; paper list is server-rendered so it works
-                        without JavaScript and is crawlable
+    site/index.html     the page; the latest papers are server-rendered so
+                        it works without JavaScript and is crawlable, and
+                        the full payload loads from home.json (P1 slimming:
+                        the homepage HTML stays under 200 KB)
     site/styles.css
     site/search.js     the search core (shared by the paper tab and the top box)
     site/app.js
@@ -222,19 +224,34 @@ def safe_json(obj, indent=None):
 
 
 # ------------------------------------------------------------------ rendering
-def page_payload(payload):
-    """The payload as embedded in the homepage: paper blurbs left out,
-    because render_static_papers() already puts each one in its title's
-    `title=` and app.js reads them back from there. data.json keeps them."""
-    out = dict(payload)
-    out["papers"] = [dict((k, v) for k, v in p.items() if k != "blurb")
-                     for p in payload["papers"]]
-    return out
+# Papers server-rendered on the homepage. The full list lives at /papers/
+# (and in home.json for search/filter); 30 keeps the homepage HTML under
+# the 200 KB budget while the newest work is visible without JavaScript.
+HOME_LATEST = 30
+
+# Topics with no hub page of their own (also used by the topic renderer).
+TOPIC_SKIP = ("other", "related")
 
 
-def render_static_papers(payload, ov):
+def home_json(payload):
+    """The homepage payload as a standalone compact JSON file (home.json).
+
+    Unlike the old inline payload it keeps the paper blurbs: only the
+    latest HOME_LATEST titles are server-rendered with a `title=` tooltip,
+    so the hover cards for the rest need the blurb from here. Returns
+    (text, cache-buster) so the homepage can point at a hashed URL and a
+    deploy never pairs new HTML with a cached payload."""
+    text = json.dumps(payload, ensure_ascii=False,
+                      separators=(",", ":")) + "\n"
+    return text, hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+
+
+def render_static_papers(payload, ov, limit=HOME_LATEST):
+    """The latest `limit` papers as static HTML (payload order is already
+    newest first). app.js replaces this with the full filtered list once
+    home.json loads and the reader searches or filters."""
     rows = []
-    for p in payload["papers"]:
+    for p in payload["papers"][:limit]:
         name, title = abbr_title(p)
         # The title is plain text now: it used to be a link to the same URL as
         # the `paper` link below it. Where we have a blurb, `title=` gives
@@ -247,9 +264,8 @@ def render_static_papers(payload, ov):
         if blurb:
             # No aria-label: it would replace the title as the accessible
             # name, so a screen reader heard every paper as the same phrase.
-            # This `title=` is also the only copy of the blurb in the page:
-            # the embedded JSON leaves blurbs out and app.js reads them back
-            # from here by data-id (they were ~200 KB stored twice).
+            # app.js upgrades this tooltip to a hover card (data-blurb)
+            # once home.json — which carries every blurb — has loaded.
             head += ('<span class="p-titletext has-blurb" tabindex="0"'
                      ' role="button" data-id="%s" title="%s">%s</span>'
                      % (esc(p["id"]), esc(blurb), esc(title)))
@@ -280,6 +296,22 @@ def render_static_papers(payload, ov):
             '<div class="p-links">%s</div>\n'
             '</li>' % (head, "".join(meta), links))
     return "\n".join(rows)
+
+
+def render_static_topics(payload):
+    """Topic hub links for the homepage before/without JavaScript: the
+    #topics host app.js later fills with filter chips. Topics without a
+    hub page (other/related) link to the homepage filter instead."""
+    out = []
+    for t in payload["topics"]:
+        if not t.get("count"):
+            continue
+        href = ("?topic=" + t["id"]) if t["id"] in TOPIC_SKIP \
+            else ("topics/" + t["id"] + "/")
+        out.append('<a class="chip chip-link" href="%s">%s'
+                   '<span class="n">%s</span></a>'
+                   % (esc(href), esc(t["name"]), t["count"]))
+    return "".join(out)
 
 
 # --------------------------------------------------- section pages
@@ -834,7 +866,6 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
 TOPICS_FILE = os.path.join(ROOT, "data", "topics.yaml")
 # A catch-all is not a topic worth a hub page, and `related` is outside the
 # list's scope (context only), so neither gets one.
-TOPIC_SKIP = ("other", "related")
 TOPIC_PAPER_CAP = 30
 RESOURCE_TABLES = (("datasets", "tasks", "kindDataset"),
                    ("benchmarks", "tasks", "kindBenchmark"),
@@ -2872,11 +2903,14 @@ def main():
         # The homepage's own switcher: its twin is the other homepage.
         switch = i18n.switch_links(base, langs, code, "")
 
+        home_text, home_v = home_json(payload)
+        write(os.path.join(sub, "home.json"), home_text)
         subs = {
             "{{HEAD}}": render_head(cfg, payload, lang_base, base, entry, langs,
                                    ov, tokens_lang),
-            "{{DATA}}": safe_json(page_payload(payload)),
+            "{{HOME_JSON_URL}}": "./home.json?v=" + home_v,
             "{{PAPERS_STATIC}}": render_static_papers(payload, ov),
+            "{{TOPICS_STATIC}}": render_static_topics(payload),
             "{{TEAMS_STATIC}}": render_static_teams(payload, ov, "./", rp_table),
             "{{SKIP}}": "跳到主要内容" if code == "zh" else "Skip to content",
             "{{NEWS_LATEST}}": render_news_latest(news_items, code, ov),
@@ -2897,6 +2931,7 @@ def main():
             "{{COVERAGE}}": esc(shared["coverage"]),
             "{{HTML_LANG}}": esc(entry["html"]),
             "{{N_PAPERS}}": str(c["papers"]),
+            "{{N_LATEST}}": str(min(HOME_LATEST, c["papers"])),
             "{{N_TOOLKITS}}": str(c["toolkits"]),
             "{{N_DATASETS}}": str(c["datasets"]),
             "{{N_BENCHMARKS}}": str(c["benchmarks"]),

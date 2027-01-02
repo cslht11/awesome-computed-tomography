@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{HEAD}}
 <link rel="stylesheet" href="./styles.css">
+<link rel="preload" as="fetch" href="{{HOME_JSON_URL}}" crossorigin>
 <script>
 /* Colour theme. Kept in its own inline script, deliberately NOT inside app.js:
    it is applied before first paint (no flash of the wrong theme) and it stays
@@ -136,32 +137,39 @@
       </select></label>
       <span id="sort-help" class="sort-help" hidden></span>
       <span class="spacer"></span>
-      <span class="countbar"><span id="qtag" class="qtag" hidden></span><strong id="count">{{N_PAPERS}}</strong><span id="result-status" class="sr-only" aria-live="polite"></span>&nbsp;{{UI_COUNT_OF}} {{N_PAPERS}} <button type="button" id="reset" class="link-btn">{{UI_LABEL_RESET}}</button><button type="button" id="share" class="link-btn">{{UI_LABEL_SHARE}}</button></span>
+      <span class="countbar"><span id="qtag" class="qtag" hidden></span><strong id="count">{{N_LATEST}}</strong><span id="result-status" class="sr-only" aria-live="polite"></span>&nbsp;{{UI_COUNT_OF}} {{N_PAPERS}} <button type="button" id="reset" class="link-btn">{{UI_LABEL_RESET}}</button><button type="button" id="share" class="link-btn">{{UI_LABEL_SHARE}}</button></span>
     </div>
-    <div id="topics" role="group" aria-label="{{UI_TOPICS_ARIA}}"></div>
+    <div id="topics" role="group" aria-label="{{UI_TOPICS_ARIA}}">{{TOPICS_STATIC}}</div>
     <p class="panel-intro">{{PAPERS_LEGEND}}</p>
+    <h2 class="papers-latest-head" id="papers-latest-head">{{UI_PAPERS_LATEST}}</h2>
+    <p class="tab-note" id="data-note" hidden>{{UI_DATA_LOAD_FAILED}}</p>
     <ul class="papers" id="papers-list">{{PAPERS_STATIC}}</ul>
+    <p class="papers-more" id="papers-more"><a href="./papers/">{{UI_PAPERS_BROWSE_ALL}}</a></p>
     <p class="empty" id="empty" hidden>{{UI_EMPTY_TEXT}} <button type="button" class="link-btn" onclick="document.getElementById('reset').click()">{{UI_EMPTY_RESET}}</button></p>
   </section>
 
   <section id="panel-toolkits" role="tabpanel" aria-labelledby="tab-toolkits" hidden>
     <p class="tab-note" id="note-toolkits" hidden></p>
+    <p class="tab-fallback"><a href="./toolkits/">{{UI_PAGE_TOOLKITS_TITLE}} \u2192</a></p>
     <div id="t-toolkits"></div>
   </section>
 
   <section id="panel-datasets" role="tabpanel" aria-labelledby="tab-datasets" hidden>
     <p class="panel-intro">{{DATASET_LEGEND}}</p>
     <p class="tab-note" id="note-datasets" hidden></p>
+    <p class="tab-fallback"><a href="./datasets/">{{UI_TAB_DATASETS}} \u2192</a></p>
     <div id="t-datasets"></div>
   </section>
 
   <section id="panel-benchmarks" role="tabpanel" aria-labelledby="tab-benchmarks" hidden>
     <p class="tab-note" id="note-benchmarks" hidden></p>
+    <p class="tab-fallback"><a href="./benchmarks/">{{UI_TAB_BENCHMARKS}} \u2192</a></p>
     <div id="t-benchmarks"></div>
   </section>
 
   <section id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" hidden>
     <p class="tab-note" id="note-learning" hidden></p>
+    <p class="tab-fallback"><a href="./learning/">{{UI_TAB_LEARNING}} \u2192</a></p>
     <div id="t-learning"></div>
   </section>
 
@@ -210,7 +218,20 @@
   </div>
 </noscript>
 
-<script id="site-data" type="application/json">{{DATA}}</script>
+<script>
+  /* The full catalogue payload lives in home.json (P1 slimming), fetched
+     once and shared by app.js and the top-bar search below. The static
+     page above — hero, news, topic links, latest papers, team cards —
+     needs none of it, so first paint never waits on this. */
+  window.CT_HOME_DATA = fetch("{{HOME_JSON_URL}}").then(function (r) {
+    if (!r.ok) throw new Error("home.json " + r.status);
+    return r.json();
+  });
+  /* A failed load (file://, offline) is handled where it is consumed;
+     this catch only keeps the shared promise from reporting unhandled
+     when one consumer has already dealt with it. */
+  window.CT_HOME_DATA.catch(function () {});
+</script>
 <script src="./search.js"></script>
 <script src="./app.js"></script>
 <script src="./lang.js"></script>
@@ -389,8 +410,7 @@
   // Tokenising, ranking and highlighting all come from search.js, so this box
   // and the paper tab behave identically — including for Chinese, where a query
   // is matched through CJK uni-/bigrams rather than as one literal substring.
-  (function () {
-    var D = JSON.parse(document.getElementById("site-data").textContent);
+  window.CT_HOME_DATA.then(function (D) {
     var UI = D.ui || {};
     function t(k, f) { return UI[k] || f; }
     function tf(k, f, s) { var v = t(k, f); for (var i in s) if (s.hasOwnProperty(i)) v = v.split("{" + i + "}").join(s[i]); return v; }
@@ -603,7 +623,10 @@
     window.addEventListener("load", function () {
       if (q.value) { box.value = q.value; tag.hidden = false; tag.textContent = "\u201c" + q.value + "\u201d"; }
     });
-  })();
+    /* Typed before home.json arrived: show results now that we can. */
+    if (box.value.trim()) render();
+  }).catch(function () { /* static page + index links remain */ });
+
 </script>
 </body>
 </html>
