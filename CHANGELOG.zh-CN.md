@@ -6,6 +6,16 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2027-01-02 — 论文独立页与 GEO 快赢
+<!-- en: Paper pages and GEO quick wins -->
+
+### 新增
+
+- **每篇论文独立页** `/papers/<id>/`（中文 `/zh/papers/<id>/`），另加按主题分组的 `/papers/` 索引：venue、年份、已知作者、官方链接、策展速读与注记、用过的数据集与相关论文，配 ScholarlyArticle 结构化数据。744 篇全部进 sitemap。
+- **llms-full.txt**：全目录纯文本版，供 AI 回答引擎引用，llms.txt 已加链接。
+- **更新日志 RSS** `/changelog/feed.xml`（含中文版），与动态 feed 同式。
+- **专题页 FAQ**：每个专题枢纽页加数据驱动的问答与 FAQPage 结构化数据；Organization 结构化数据补 logo。
+
 ## 2027-01-02 — 动态板块
 <!-- en: News section -->
 

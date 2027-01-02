@@ -601,6 +601,66 @@ for (const L of LANGS) {
   ok("404: analytics beacon present", h.includes("cloudflareinsights.com/beacon.min.js"));
 }
 
+/* Paper pages (P2, 2027-01-02): /papers/ index + one page per paper per
+ * language, ScholarlyArticle + BreadcrumbList, hreflang pair, in sitemap;
+ * topic FAQPage matches the visible FAQ; changelog RSS + llms-full exist.
+ * Paper pages mark no top-nav section (papers live in the footer/home). */
+{
+  console.log("\npaper pages + P4 quick wins");
+  const papers = JSON.parse(read("data.json")).papers || [];
+  const bad = [];
+  for (const L of LANGS) {
+    const base = ORIGIN + L.prefix;
+    const idx = read(L.prefix + "papers/index.html");
+    if (!idx.includes('rel="canonical" href="' + base + 'papers/"'))
+      bad.push(L.code + " papers index canonical");
+    for (const p of papers) {
+      const rel = "papers/" + p.id + "/";
+      if (!sitemap.includes("<loc>" + base + rel + "</loc>"))
+        bad.push(base + rel + " not in sitemap");
+      const h = read(L.prefix + rel + "index.html");
+      const ld = jsonld(h);
+      const art = ld.find((b) => b["@type"] === "ScholarlyArticle");
+      if (!art || art.url !== base + rel) bad.push(base + rel + " ScholarlyArticle");
+      const crumbs = ld.find((b) => b["@type"] === "BreadcrumbList");
+      const items = crumbs ? crumbs.itemListElement.map((x) => x.item) : [];
+      if (!(items.length === 3 && items[1] === base + "papers/"))
+        bad.push(base + rel + " crumbs " + items.join(" > "));
+      if (!h.includes('hreflang="zh-Hans"') || !h.includes('hreflang="en"'))
+        bad.push(base + rel + " hreflang pair");
+      if (/data-nav="[^"]+" aria-current="page"/.test(h))
+        bad.push(base + rel + " marks a nav section");
+      if (!idx.includes('href="../papers/' + p.id + '/"') &&
+          !idx.includes('href="../../papers/' + p.id + '/"') &&
+          !idx.includes("papers/" + p.id + "/"))
+        bad.push(L.code + " papers index missing " + p.id);
+      if (bad.length > 8) break;
+    }
+    const topic = read(L.prefix + "topics/sparse-view/index.html");
+    if (!topic.includes('<section class="faq">') ||
+        !jsonld(topic).some((b) => b["@type"] === "FAQPage"))
+      bad.push(L.code + " topic FAQ/FAQPage missing");
+    const feed = read(L.prefix + "changelog/feed.xml");
+    if (!feed.includes("<rss") || !feed.includes("feed.xsl"))
+      bad.push(L.code + " changelog feed");
+    const cl = read(L.prefix + "changelog/index.html");
+    if (!cl.includes('type="application/rss+xml"'))
+      bad.push(L.code + " changelog autodiscovery");
+  }
+  const full = read("llms-full.txt");
+  if (!full.includes("## Papers") || !full.includes(papers[0].id))
+    bad.push("llms-full.txt incomplete");
+  if (!llms.includes(ORIGIN + "llms-full.txt")) bad.push("llms.txt -> llms-full");
+  if (!llms.includes(ORIGIN + "papers/")) bad.push("llms.txt -> papers index");
+  const home = read("index.html");
+  const org = jsonld(home).find((b) => b["@type"] === "Organization");
+  if (!org || !org.logo || !String(org.logo.url || "").endsWith("og-image.png"))
+    bad.push("Organization logo missing");
+  ok("paper pages, topic FAQ, changelog RSS, llms-full, org logo",
+     bad.length === 0, bad.slice(0, 5).join("; ") ||
+     (papers.length + " papers x2 + indexes"));
+}
+
 /* llms.txt lists every public index: the privacy page, the bare topics
  * index and one graph page per topic. */
 {

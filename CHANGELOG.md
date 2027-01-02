@@ -13,6 +13,23 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2027-01-02 — Paper pages and GEO quick wins
+
+### Added
+
+- **One page per paper** at `/papers/<id>/` (Chinese: `/zh/papers/<id>/`),
+  plus a `/papers/` index grouped by topic: venue, year, authors where
+  known, official links, the curator summary and note, datasets used and
+  related papers, with ScholarlyArticle structured data. All 744 papers
+  are in the sitemap.
+- **llms-full.txt**: the full catalogue as plain text for AI answer
+  engines, linked from llms.txt.
+- **Changelog RSS** at `/changelog/feed.xml` (and the Chinese edition),
+  mirroring the news feed.
+- **Topic-page FAQ**: data-driven questions and answers with FAQPage
+  structured data on every topic hub page; Organization structured data
+  now carries a logo.
+
 ## 2027-01-02 — News section
 
 ### Added

@@ -550,6 +550,7 @@ def render_head(cfg, payload, base, root, entry, langs, ov, tokens):
         "name": cfg["title"],
         "url": base,
         "sameAs": [cfg["repo_url"]],
+        "logo": {"@type": "ImageObject", "url": root + "og-image.png"},
         "maintainer": {"@id": base + "#maintainer"},
     }
     ld_site = {
@@ -758,11 +759,17 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "visit this site" % base,
         "- [Changelog](%schangelog/): every dated change to the list and the "
         "site, newest first (Chinese edition: %szh/changelog/)" % (base, base),
+        "- [Papers index](%spapers/): all %d papers grouped by topic, each "
+        "with its own page (venue, year, code, summary, related work; "
+        "Chinese editions under %szh/papers/<id>/)" % (base, c["papers"], base),
         "- [News](%snews/): daily academic and industry news in CT "
         "reconstruction, plus deep dives on influential new papers, newest "
         "first (Chinese edition: %szh/news/; RSS: %snews/feed.xml)"
         % (base, base, base),
         "", "## Data", "",
+        "- [llms-full.txt](%sllms-full.txt): the full catalogue as plain "
+        "text — every paper, toolkit, dataset, benchmark, team and news "
+        "item with links and notes, for AI answer engines" % base,
         "- [data.json](%sdata.json): machine-readable export of the full "
         "catalogue (English)" % base,
         "- [data.json (中文)](%szh/data.json): the same catalogue with Chinese "
@@ -806,7 +813,7 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
                   "benchmark with a page of its own (Chinese editions under %szh/)" % (base, base)]
         for pg in rp_pages:
             r = rows[(pg["table"], pg["name"])]
-            bits = [x for x in (r.get("modality"), r.get("license"),
+            bits = [str(x) for x in (r.get("modality"), r.get("license"),
                                 str(r["year"]) if pg["table"] == "benchmarks" and r.get("year") else None) if x]
             lines.append("- [%s](%s%s) (%s%s)" % (pg["name"], base, pg["rel"],
                          "dataset" if pg["table"] == "datasets" else "benchmark",
@@ -988,7 +995,8 @@ def render_topic_body(tid, tp, payload, code, s, ov, res_pages=None, guides=None
     for p in shown:
         out.append('<tr><td>%s</td><td data-label="%s">%s</td><td class="n" data-label="%s">%d</td>'
                    '<td data-label="%s">%s</td></tr>'
-                   % (ext(paper_url(p), paper_label(p)), esc(s["colVenue"]), venue(p),
+                   % ('<a href="{{ROOT}}papers/%s/">%s</a>' % (esc(p["id"]), esc(paper_label(p))),
+                      esc(s["colVenue"]), venue(p),
                       esc(s["colYear"]), p["year"], esc(s["colLinks"]), links(p)))
     out.append("</tbody></table>")
     out.append('<p><a href="{{ROOT}}?topic=%s">%s</a></p>' % (esc(tid), fmt("viewAll")))
@@ -1019,6 +1027,7 @@ def render_topic_body(tid, tp, payload, code, s, ov, res_pages=None, guides=None
             out.append('<li><a href="{{ROOT}}guides/%s/">%s</a></li>' % (esc(slug), esc(gtitle)))
         out.append("</ul>")
 
+    out.append(topic_faq_html(tid, tp, payload, code, s, ov, res_pages))
     out += ['<h2 id="topics">%s</h2>' % esc(s.get("siblings", "Other topics")),
             render_topic_links(payload, tid, "{{ROOT}}")]
     return "\n".join(out)
@@ -1240,6 +1249,8 @@ def head_extra_changelog(cfg, base, langs, entry, ov, desc):
              '<meta name="twitter:title" content="%s">' % esc(title),
              '<meta name="twitter:description" content="%s">' % esc(desc)]
     bits.append(brand_assets.head_brand(base))
+    bits.append('<link rel="alternate" type="application/rss+xml" '
+                'title="Changelog" href="%sfeed.xml">' % esc(url))
     beacon = analytics_beacon(cfg, base)
     if beacon:
         bits.append(beacon)
@@ -1436,6 +1447,382 @@ def render_news_rss(items, code, ov, lang_base, cfg):
                x(top_for(ov, code, "title", cfg["title"])),
                x(lang_base + NEWS_PATH), x(ov.ui("pageNewsDesc")),
                "".join(entries)))
+
+
+
+# ------------------------------------------------- llms-full / changelog RSS
+# P4 quick wins (2027-01-02): a full-text catalogue for AI answer engines
+# and an RSS feed for the changelog, mirroring the news feed.
+
+def _plain(text):
+    return re.sub(r"\s+", " ", re.sub(r"\*\*([^*]+)\*\*", r"\1", text or "")).strip()
+
+
+def render_llms_full(cfg, base, payload, news_items, rp_pages):
+    """site/llms-full.txt: every entry as plain text, generated from the
+    same payload as the pages so it cannot drift from them."""
+    c = payload["counts"]
+    rp_rel = dict(((pg["table"], pg["name"]), pg["rel"]) for pg in rp_pages)
+    lines = [
+        "# %s — full catalogue" % cfg["title"], "",
+        "> Every entry in the directory as plain text: %d papers, %d "
+        "toolkits, %d datasets, %d benchmarks, %d teams. Last updated %s. "
+        "Content licence: %s. Index: %sllms.txt"
+        % (c["papers"], c["toolkits"], c["datasets"], c["benchmarks"],
+           c.get("teams", 0), c["updated"], cfg["content_license"], base),
+        "", "## Papers", "",
+    ]
+    for p in payload["papers"]:
+        lines.append("### %s" % paper_label(p))
+        meta = [str(p["year"]), p["venue"] or "preprint",
+                ", ".join(p["topics"])]
+        lines.append("- " + " · ".join(meta))
+        lines.append("- Page: %spapers/%s/ (Chinese: %szh/papers/%s/)"
+                     % (base, p["id"], base, p["id"]))
+        for k in PAPER_LINK_LABELS:
+            if p["links"].get(k):
+                lines.append("- %s: %s" % (k, p["links"][k]))
+        if p.get("blurb"):
+            lines.append("- Summary: " + _plain(p["blurb"]))
+        if p.get("note"):
+            lines.append("- Note: " + _plain(p["note"]))
+        lines.append("")
+    lines += ["## Toolkits", ""]
+    for r in payload["toolkits"]:
+        bits = [str(x) for x in (r.get("language"), r.get("license"),
+                            r.get("group")) if x]
+        lines.append("### %s" % r["name"])
+        lines.append("- " + " · ".join(bits))
+        lines.append("- %s" % r["url"])
+        if r.get("note"):
+            lines.append("- " + _plain(r["note"]))
+        lines.append("")
+    for table, heading in (("datasets", "Datasets"),
+                           ("benchmarks", "Benchmarks")):
+        lines += ["## " + heading, ""]
+        for r in payload[table]:
+            lines.append("### %s" % r["name"])
+            bits = [x for x in (r.get("modality"), r.get("license"),
+                                str(r["year"]) if r.get("year") else None) if x]
+            if bits:
+                lines.append("- " + " · ".join(bits))
+            rel = rp_rel.get((table, r["name"]))
+            if rel:
+                lines.append("- Page: %s%s" % (base, rel))
+            lines.append("- %s" % r["url"])
+            if r.get("note"):
+                lines.append("- " + _plain(r["note"]))
+            lines.append("")
+    lines += ["## Research teams", ""]
+    for t in payload["teams"]:
+        lines.append("### %s" % t["name"])
+        bits = [str(x) for x in (t.get("institution"), t.get("country"),
+                            t.get("pi")) if x]
+        if bits:
+            lines.append("- " + " · ".join(bits))
+        if t.get("homepage"):
+            lines.append("- %s" % t["homepage"])
+        if t.get("intro"):
+            lines.append("- " + _plain(t["intro"]))
+        lines.append("")
+    lines += ["## News", ""]
+    for it in news_items:
+        loc = it["en"]
+        lines.append("### %s" % loc["title"])
+        lines.append("- %s · %s · %s" % (it["date"], it["category"],
+                                         it["source"]))
+        lines.append("- " + _plain(loc["summary"]))
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def render_changelog_rss(entries, code, ov, lang_base, cfg):
+    """Changelog RSS, same shape as the news feed (XSLT human view)."""
+    def x(s):
+        return esc(str(s))
+    items = []
+    for e in entries[:50]:
+        date = e["date"].isoformat()
+        link = lang_base + CHANGELOG_PATH
+        items.append(
+            "<item><title>%s</title><link>%s</link>"
+            '<guid isPermaLink="false">changelog-%s-%s</guid>'
+            "<pubDate>%sT09:00:00+08:00</pubDate>"
+            "<category>changelog</category>"
+            "<description>%s</description></item>"
+            % (x(e["title"]), x(link), x(date),
+               x(re.sub(r"[^a-z0-9]+", "-", e["title"].lower())[:60]),
+               x(date), x(e["title"])))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
+            '<rss version="2.0"><channel><title>%s — %s</title>'
+            "<link>%s</link><description>%s</description>%s"
+            "</channel></rss>\n"
+            % (x(ov.ui("pageChangelogTitle", "Changelog")),
+               x(top_for(ov, code, "title", cfg["title"])),
+               x(lang_base + CHANGELOG_PATH),
+               x(ov.ui("pageChangelogDesc")), "".join(items)))
+
+
+def topic_faq_html(tid, tp, payload, code, s, ov, res_pages=None):
+    """Data-driven FAQ for a topic page (P4 GEO): every number comes from
+    the live payload, so the answers cannot go stale. Rendered as a
+    visible <section class="faq">; faq_jsonld() turns it into FAQPage
+    JSON-LD, so the structured data says only what the page says."""
+    topic = dict((t["id"], t) for t in payload["topics"])[tid]
+    papers = [p for p in payload["papers"] if tid in p["topics"]]
+    n = len(papers)
+    n_code = sum(1 for p in papers if p["links"].get("code"))
+    years = [p["year"] for p in papers]
+    start = tp.get("start") or []
+    by_id = dict((p["id"], p) for p in payload["papers"])
+    res = topic_resources(tp, payload)
+    name = topic["name"]
+    intro_first = re.split(r"\n\s*\n", topic_text(tp, code, "intro"))[0]
+    intro_first = re.sub(r"\s+", " ", intro_first).strip()
+    if code == "zh":
+        qa = [
+            ("什么是%s？" % name, intro_first),
+            ("这个目录收了多少篇%s论文？" % name,
+             "共 %d 篇（%d–%d 年），其中 %d 篇有官方代码链接。完整列表见本页上方，"
+             "也可以在首页按主题筛选。" % (n, min(years), max(years), n_code)),
+        ]
+        if start:
+            first = by_id[start[0]["id"]]
+            qa.append(("从哪篇开始读？",
+                       "先读本页「入门阅读」的第一篇：%s（%s，%d）。"
+                       % (paper_label(first),
+                          first["venue"] or "预印本", first["year"])))
+        if res:
+            qa.append(("有哪些相关数据集、基准和工具包？",
+                       "本页「相关资源」列了 %d 项，包括 %s。"
+                       % (len(res), "、".join(r["name"] for _, r in res[:5]))))
+        qa.append(("这些论文的链接核实过吗？",
+                   "每条都对照 Crossref、arXiv 或出版方记录核验；代码链接只认作者官方仓库。"))
+        heading = "常见问题"
+    else:
+        qa = [
+            ("What is %s?" % name, intro_first),
+            ("How many %s papers are in this directory?" % name,
+             "%d papers (%d–%d), %d of them with a link to official code. "
+             "The full list is above; the home page filters by topic too."
+             % (n, min(years), max(years), n_code)),
+        ]
+        if start:
+            first = by_id[start[0]["id"]]
+            qa.append(("Where should I start reading?",
+                       "Start with the first paper in the reading list above: "
+                       "%s (%s, %d)." % (paper_label(first),
+                                          first["venue"] or "preprint",
+                                          first["year"])))
+        if res:
+            qa.append(("Which datasets, benchmarks and toolkits relate to it?",
+                       "The resources section above lists %d, including %s."
+                       % (len(res), ", ".join(r["name"] for _, r in res[:5]))))
+        qa.append(("Are these paper links verified?",
+                   "Every entry is checked against Crossref, arXiv or "
+                   "publisher records; code links point only to the "
+                   "authors' official repositories."))
+        heading = "Frequently asked questions"
+    out = ['<h2 id="faq">%s</h2>' % esc(heading), '<section class="faq">']
+    for q, a in qa:
+        out.append("<h3>%s</h3>" % esc(q))
+        out.append("<p>%s</p>" % esc(a))
+    out.append("</section>")
+    return "\n".join(out)
+
+
+# ------------------------------------------------------------ paper pages
+# One page per paper at /papers/<id>/ (and /zh/papers/<id>/), P2
+# (2027-01-02): 744 papers had no page of their own, so search engines
+# had nothing per-paper to index. Content is assembled from the payload
+# (note + summary in the page's language), the graph enrichment
+# (authors, verified paper->dataset edges) and same-topic neighbours.
+PAPERS_PATH = "papers/"
+
+
+def paper_page_url(lang_base, pid):
+    return "%spapers/%s/" % (lang_base, pid)
+
+
+def related_papers(p, payload, limit=8):
+    """Same-topic neighbours, most shared topics first, then newest."""
+    mine = set(p["topics"])
+    scored = []
+    for q in payload["papers"]:
+        if q["id"] == p["id"]:
+            continue
+        shared = len(mine & set(q["topics"]))
+        if shared:
+            scored.append((-shared, -q["year"], q["id"], q))
+    scored.sort(key=lambda x: x[:3])
+    return [q for *_x, q in scored[:limit]]
+
+
+def render_paper_body(p, payload, code, ov, authors, datasets_used,
+                      res_pages, topic_ids):
+    """The <main> of one paper page. Links relative ({{ROOT}} = ../../)."""
+    topics_by_id = dict((t["id"], t) for t in payload["topics"])
+    title = paper_label(p)
+    venue = p["venue"] or ov.ui("paperPreprint", "preprint")
+    out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+           '<a href="{{ROOT}}">%s</a> / <a href="{{ROOT}}papers/">%s</a> / %s</p></nav>'
+           % (esc("首页" if code == "zh" else "Home"),
+              esc(ov.ui("tabPapers", "Papers")), esc(p.get("abbr") or p["id"])),
+           '<h1>%s</h1>' % esc(title),
+           '<p class="lede">%s · %d</p>' % (esc(venue), p["year"])]
+    if authors:
+        out.append('<p><strong>%s:</strong> %s</p>'
+                   % (esc(ov.ui("paperAuthors", "Authors")),
+                      esc(", ".join(authors))))
+    tlinks = []
+    for tid in p["topics"]:
+        t = topics_by_id.get(tid)
+        if not t:
+            continue
+        if tid in topic_ids:
+            tlinks.append('<a href="{{ROOT}}topics/%s/">%s</a>'
+                          % (esc(tid), esc(t["name"])))
+        else:
+            tlinks.append('<a href="{{ROOT}}?topic=%s">%s</a>'
+                          % (esc(tid), esc(t["name"])))
+    if tlinks:
+        out.append('<p><strong>%s:</strong> %s</p>'
+                   % (esc(ov.ui("paperTopics", "Topics")),
+                      " · ".join(tlinks)))
+    links = ['<a href="%s" target="_blank" rel="noopener">%s</a>'
+             % (esc(p["links"][k]), paper_link_label(k, code))
+             for k in PAPER_LINK_LABELS if p["links"].get(k)]
+    if links:
+        out.append('<p><strong>%s:</strong> %s</p>'
+                   % (esc(ov.ui("paperLinks", "Links")), " · ".join(links)))
+    if p.get("blurb"):
+        out += ['<h2 id="summary">%s</h2>' % esc(ov.ui("paperSummary", "Summary")),
+                "<p>%s</p>" % md_inline(re.sub(r"\s+", " ", p["blurb"]).strip())]
+    if p.get("note"):
+        out += ['<h2 id="note">%s</h2>' % esc(ov.ui("paperNote", "Curator's note")),
+                "<p>%s</p>" % md_inline(re.sub(r"\s+", " ", p["note"]).strip())]
+    if datasets_used:
+        out.append('<h2 id="datasets">%s</h2>'
+                   % esc(ov.ui("paperDatasets", "Datasets used")))
+        out.append("<ul>")
+        for name in datasets_used:
+            rel = (res_pages or {}).get(("kindDataset", name)) \
+                or (res_pages or {}).get(("datasets", name))
+            if rel:
+                out.append('<li><a href="{{ROOT}}%s">%s</a></li>'
+                           % (esc(rel), esc(name)))
+            else:
+                out.append("<li>%s</li>" % esc(name))
+        out.append("</ul>")
+    rel_papers = related_papers(p, payload)
+    if rel_papers:
+        out.append('<h2 id="related">%s</h2>'
+                   % esc(ov.ui("paperRelated", "Related papers")))
+        out.append("<ul>")
+        for q in rel_papers:
+            out.append('<li><a href="{{ROOT}}papers/%s/">%s</a> '
+                       '<span class="sep">(%s, %d)</span></li>'
+                       % (esc(q["id"]), esc(paper_label(q)),
+                          esc(q["venue"] or ov.ui("paperPreprint", "preprint")),
+                          q["year"]))
+        out.append("</ul>")
+    out.append("<p>%s</p>" % esc(ov.ui("paperInDirectory", "").replace(
+        "{id}", p["id"])))
+    return "\n".join(out)
+
+
+def head_extra_paper(cfg, base, langs, entry, p, title, desc, ov, authors):
+    """hreflang + og + ScholarlyArticle + BreadcrumbList for a paper page."""
+    desc = desc_short(desc, entry["code"])
+    default = i18n.default_language(langs)
+    home = i18n.url_for(base, entry)
+    url = paper_page_url(home, p["id"])
+    site_title = top_for(ov, entry["code"], "title", cfg["title"])
+    og_title = "%s — %s" % (title, site_title)
+    bits = ['<link rel="alternate" hreflang="%s" href="%s">'
+            % (esc(e["hreflang"]),
+               esc(paper_page_url(i18n.url_for(base, e), p["id"])))
+            for e in langs]
+    bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
+                % esc(paper_page_url(i18n.url_for(base, default), p["id"])))
+    bits += ['<meta property="og:type" content="article">',
+             '<meta property="og:url" content="%s">' % esc(url),
+             '<meta property="og:title" content="%s">' % esc(og_title),
+             '<meta property="og:description" content="%s">' % esc(desc),
+             '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs
+                       if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">'
+                    % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">' % esc(site_title),
+             '<meta name="twitter:title" content="%s">' % esc(og_title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
+    bits.append(brand_assets.head_brand(base))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": site_title,
+                   "item": home},
+                  {"@type": "ListItem", "position": 2,
+                   "name": ov.ui("tabPapers", "Papers"),
+                   "item": home + PAPERS_PATH},
+                  {"@type": "ListItem", "position": 3, "name": title,
+                   "item": url}]}
+    art = {"@context": "https://schema.org", "@type": "ScholarlyArticle",
+           "@id": url, "url": url,
+           "headline": re.sub(r"\$([^$]+)\$", r"\1", p["title"]),
+           "name": title, "description": desc,
+           "inLanguage": entry["hreflang"],
+           "datePublished": str(p["year"]),
+           "isPartOf": {"@type": "WebSite", "name": site_title, "url": home},
+           "license": cfg["content_license_url"]}
+    if authors:
+        art["author"] = [{"@type": "Person", "name": a} for a in authors]
+    if p["venue"]:
+        art["publisher"] = {"@type": "Organization", "name": p["venue"]}
+    same = [p["links"][k] for k in ("paper", "code", "project")
+            if p["links"].get(k)]
+    if same:
+        art["sameAs"] = same
+    bits.append('<script type="application/ld+json">%s</script>'
+                % safe_json(crumbs))
+    bits.append('<script type="application/ld+json">%s</script>'
+                % safe_json(art))
+    return "\n".join(bits)
+
+
+def render_papers_index(payload, code, ov, topic_ids):
+    """The <main> of /papers/: every paper grouped by topic."""
+    out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+           '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
+           % (esc("首页" if code == "zh" else "Home"),
+              esc(ov.ui("tabPapers", "Papers"))),
+           '<h1>%s</h1>' % esc(ov.ui("pagePapersTitle", "Papers")),
+           '<p class="lede">%s</p>' % esc(ov.ui("papersIndexLede", ""))]
+    for t in payload["topics"]:
+        papers = [p for p in payload["papers"] if t["id"] in p["topics"]]
+        if not papers:
+            continue
+        if t["id"] in topic_ids:
+            head = '<a href="{{ROOT}}topics/%s/">%s</a>' % (esc(t["id"]),
+                                                            esc(t["name"]))
+        else:
+            head = esc(t["name"])
+        out.append('<h2 id="topic-%s">%s <span class="sep">(%d)</span></h2>'
+                   % (esc(t["id"]), head, len(papers)))
+        out.append("<ul>")
+        for p in papers:
+            out.append('<li><a href="{{ROOT}}papers/%s/">%s</a> '
+                       '<span class="sep">(%s, %d)</span></li>'
+                       % (esc(p["id"]), esc(paper_label(p)),
+                          esc(p["venue"] or ov.ui("paperPreprint", "preprint")),
+                          p["year"]))
+        out.append("</ul>")
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------ graph pages
@@ -2525,6 +2912,9 @@ def main():
         html_ = add_to_head(html_, cl_url, head_extra_changelog(
             cfg, base, langs, entry, ov, cl_desc))
         write(os.path.join(sub, "changelog", "index.html"), html_)
+        write(os.path.join(sub, "changelog", "feed.xml"),
+              render_changelog_rss(cl_lang, code, ov, lang_base, cfg))
+        write(os.path.join(sub, "changelog", "feed.xsl"), NEWS_FEED_XSL)
         sitemap_urls.append((cl_url, "weekly", "0.4"))
 
         n_url = lang_base + NEWS_PATH
@@ -2704,6 +3094,9 @@ def main():
                 cfg, base, langs, entry, tid,
                 "%s \u2014 %s" % (t_title, top_for(ov, code, "title", cfg["title"])),
                 t_desc, payload, ov))
+            ld, _nfaq = faq_jsonld(html_)
+            if ld:
+                html_ = add_to_head(html_, t_url, ld)
             write(os.path.join(sub, "topics", tid, "index.html"), html_)
             sitemap_urls.append((t_url, "weekly", "0.6"))
 
@@ -2777,6 +3170,45 @@ def main():
             emit(RP.GUIDES_PATH + g["slug"] + "/", rsite.guide_body(g), t_, d_,
                  lambda t, d, g=g: rsite.guide_head(g, t, d), 2)
             sitemap_urls.append((lang_base + RP.GUIDES_PATH + g["slug"] + "/", "monthly", "0.6"))
+        # Paper pages (P2): /papers/ index + one page per paper.
+        authors_by_paper = {}
+        for pid, rec in (g_authors or {}).items():
+            authors_by_paper[pid] = [a["name"] for a in rec.get("authors") or []]
+        datasets_by_paper = {}
+        for rec in (g_paper_datasets or []):
+            datasets_by_paper[rec["paper"]] = [u["dataset"]
+                                               for u in rec.get("uses") or []]
+        pidx_title = ov.ui("pagePapersTitle", "Papers")
+        pidx_desc = re.sub(r"\s+", " ", fill(
+            ov.ui("pagePapersDesc", ""), shared)).strip()
+        html_ = fill_page(tpl, render_papers_index(payload, code, ov,
+                                                   set(topic_ids)),
+                          pidx_title, pidx_desc, lang_base + PAPERS_PATH,
+                          "../", subs, "%s/papers" % code,
+                          i18n.switch_links(base, langs, code, PAPERS_PATH))
+        html_ = add_to_head(html_, lang_base + PAPERS_PATH,
+                            head_extra_graph(cfg, base, langs, entry, ov,
+                                             pidx_desc, rel=PAPERS_PATH,
+                                             title=pidx_title))
+        write(os.path.join(sub, "papers", "index.html"), html_)
+        sitemap_urls.append((lang_base + PAPERS_PATH, "weekly", "0.7"))
+        for p in payload["papers"]:
+            rel = PAPERS_PATH + p["id"] + "/"
+            p_title = paper_label(p)
+            p_desc = desc_short(re.sub(
+                r"\s+", " ", p.get("blurb") or p.get("note") or p_title).strip(),
+                code)
+            body = render_paper_body(
+                p, payload, code, ov, authors_by_paper.get(p["id"], []),
+                datasets_by_paper.get(p["id"], []), rp_res, set(topic_ids))
+            html_ = fill_page(tpl, body, p_title, p_desc, lang_base + rel,
+                              "../../", subs, "%s/%s" % (code, rel),
+                              i18n.switch_links(base, langs, code, rel))
+            html_ = add_to_head(html_, lang_base + rel, head_extra_paper(
+                cfg, base, langs, entry, p, p_title, p_desc, ov,
+                authors_by_paper.get(p["id"], [])))
+            write(os.path.join(sub, "papers", p["id"], "index.html"), html_)
+            sitemap_urls.append((lang_base + rel, "monthly", "0.5"))
         if rsite.problems:
             print("RESOURCE / GUIDE PAGES INVALID (%s):" % code)
             for x in rsite.problems:
@@ -2822,6 +3254,8 @@ def main():
                       lineages,
                       graph_papers=sum(1 for n in graph["nodes"]
                                        if n["t"] == "paper")))
+    write(os.path.join(out, "llms-full.txt"),
+          render_llms_full(cfg, base, payload_en, news_items, rp_pages))
     # Brand files: the favicon, the iOS touch icon and the share image.
     # Generated from assets/logo.svg's geometry (brand_assets), so the repo
     # carries no binary blobs and the build stays stdlib-only.
