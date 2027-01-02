@@ -1362,12 +1362,10 @@ def render_news_body(items, code, ov, strings):
     return ('<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
             '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
             '<h1>%s</h1><p class="lede">%s</p>'
-            '<div class="news-filters" role="group">%s'
-            '<a class="news-rss" href="feed.xml">%s</a></div>'
+            '<div class="news-filters" role="group">%s</div>'
             '<div class="news-list">%s</div>%s'
             % (esc(home_label), esc(title), esc(title),
                esc(ov.ui("newsLede")), "".join(filters),
-               esc(ov.ui("newsRss", "RSS feed")),
                render_news_items(items, code, ov), script))
 
 
