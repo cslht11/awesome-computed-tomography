@@ -11238,3 +11238,15 @@
   to: nerp
 - from: layer-based-gaussian-splatting-3d-error-guidance
   to: neat
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: corediff
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: dl-vif-motion
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: dolce-2023
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: motion-grad
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: red-cnn
+- from: tcgsb-tooth-contour-guided-schrodinger-bridge
+  to: two-view-topogram

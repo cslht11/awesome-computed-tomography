@@ -1,0 +1,5 @@
+# Batch: 2027-01-02 ZH quick-reads.
+tcgsb-tooth-contour-guided-schrodinger-bridge: >-
+  TCGSB 两阶段校正口腔 CBCT 的患者运动伪影：牙齿轮廓引导模块预测牙齿区域与边界响应，以融合门控调制恢复残差、构造结构引导端点，再由 image-to-image Schrödinger 桥精修。它瞄准牙髓与根管的解剖完整性；相对 I2SB，牙髓 Dice 提升 16.74 个百分点、HD95 降低 1.37 mm。AAAI 2027（arXiv comment）；代码尚未放出。
+x-foam-voronoi-multi-energy-ct: >-
+  X-Foam 把多能 CT 体积表示为自适应 3D Voronoi 剖分，每个显式单元携带一条衰减谱，经可微渲染优化并施加图正则。存储约从 500 MB 降到 10 MB，实验光子计数 CT 在 Poisson 噪声下 10 个视角即可恢复内部结构。纯 arXiv、无代码；只进库。

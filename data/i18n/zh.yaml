@@ -873,6 +873,8 @@ papers:
     note: "多任务深度学习框架围绕共享重建网络为各下游临床任务学习最优采样策略，跨扫描类型与任务改善成像质量与下游性能。"
   "tat":
     note: "任务自适应 Transformer，以任务专用权重生成与难度感知损失平衡，用于 PET 合成、CT 去噪与 MRI 超分辨率。"
+  "tcgsb-tooth-contour-guided-schrodinger-bridge":
+    note: "牙齿轮廓引导的 Schrödinger 桥，用于口腔 CBCT 运动伪影校正（Liu、Yu、Xie 等）：结构引导模块从运动污染切片与初步恢复中联合预测牙齿区域与边界响应，融合门控调制恢复残差、形成退化端点，再由 image-to-image Schrödinger 桥（I2SB）精修，瞄准牙髓与根管的解剖完整性而非仅像素保真。相对 I2SB，牙髓分割 recall 与 Dice 分别提升 25.15 与 16.74 个百分点，HD95 降低 1.37 mm（模拟+真实运动数据）。已录用 AAAI 2027（arXiv comment，未在官方日程独立核实）；代码仓库只有 README、代码未放出，代码栏留空。"
   "time-net-limited-angle-dect":
     note: "三个编码器（图像、先验、Transformer）、低能与高能解码器，以及将特征压缩为紧凑共享表示以做差分学习的特征融合模块；两个互补四分之一扫描得到高质量双能 CBCT，虚拟平扫成像与碘定量作为临床应用得到展示。"
   "tmgan":
@@ -933,6 +935,8 @@ papers:
     note: "面向有限角与稀疏视角 CT 的小波一致扩散后验采样。"
   "x-field":
     note: "首个面向 X 射线成像的三维表示：带逐物质衰减系数的三维椭球。"
+  "x-foam-voronoi-multi-energy-ct":
+    note: "自适应 3D Voronoi 单元剖分的多能 CT 重建（Senanayaka、Thompson、Hanson、Zwicker 与 Metzler，UMD）：每个显式、互不重叠的单元携带随能量变化的衰减谱，经可微渲染优化并施加图正则，空间区域与衰减谱直接对应、利于材料分解，不同于隐式神经场与重叠高斯。所选实验存储约从 500 MB 降到 10 MB；模拟能谱 CT 与实验光子计数 CT 中，Poisson 噪声下 10 个视角即可恢复内部结构。纯 arXiv 预印本、无公开代码；只进库、不进图谱。"
   "x-ray-computed-laminography-review":
     note: "X 射线计算层析三十年综述：扫描几何、重建方法、软件与应用。"
   "x-splat":

@@ -11037,3 +11037,24 @@ layer-based-gaussian-splatting-3d-error-guidance:
     openalex_author_id: https://openalex.org/A5054839433
   - name: Oswald Lanz
     openalex_author_id: https://openalex.org/A5057476577
+tcgsb-tooth-contour-guided-schrodinger-bridge:
+  openalex: https://openalex.org/W7255392323
+  authors:
+  - name: Yujie Liu
+    openalex_author_id: https://openalex.org/A5171428429
+  - name: Haijun Yu
+    openalex_author_id: https://openalex.org/A5171337444
+  - name: Kexian Xie
+    openalex_author_id: https://openalex.org/A5158725428
+  - name: Yikuang Yuluo
+    openalex_author_id: https://openalex.org/A5120467728
+  - name: Ao Wang
+    openalex_author_id: https://openalex.org/A5171402735
+  - name: Shuangyang Zhong
+    openalex_author_id: https://openalex.org/A5139253296
+  - name: Zihao Wang
+    openalex_author_id: https://openalex.org/A5171371493
+  - name: Fenglin Liu
+    openalex_author_id: https://openalex.org/A5171366049
+  - name: Yixing Huang
+    openalex_author_id: https://openalex.org/A5171441669

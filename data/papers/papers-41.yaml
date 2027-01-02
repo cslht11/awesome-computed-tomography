@@ -1,0 +1,16 @@
+# Batch: 2027-01-02 user-approved (TCGSB AAAI 2027 library+graph, X-Foam library only).
+- id: "tcgsb-tooth-contour-guided-schrodinger-bridge"
+  abbr: "TCGSB"
+  title: "TCGSB: Tooth Contour-Guided Schrödinger Bridge for Anatomy-Preserving Motion Artifact Correction in Oral CBCT"
+  year: 2027
+  venue: "AAAI"
+  topics: [cbct, diffusion]
+  paper: "https://arxiv.org/abs/2612.48302"
+  note: "Tooth contour-guided Schrödinger bridge for motion artifact correction in oral CBCT (Liu, Yu, Xie et al.): a structure-guided module jointly predicts tooth-region and boundary responses from the motion-corrupted slice and a preliminary restoration, and their fused gate modulates the restoration residual to form a degraded endpoint that an image-to-image Schrödinger bridge (I2SB) then refines, targeting anatomical completeness of the dental pulp and root canals rather than pixel fidelity alone. Versus I2SB, dental pulp segmentation recall and Dice rise by 25.15 and 16.74 percentage points and HD95 falls by 1.37 mm, on simulated and real motion data. Accepted to AAAI 2027 (arXiv comment; not independently verified in the official programme); code repository exists but holds only a README, code not yet released, code field left blank."
+- id: "x-foam-voronoi-multi-energy-ct"
+  abbr: "X-Foam"
+  title: "X-Foam: Multi-Energy Computed Tomography with Voronoi Cells"
+  year: 2026
+  topics: [spectral, sparse-view]
+  paper: "https://arxiv.org/abs/2612.45742"
+  note: "Energy-resolved CT reconstruction with an adaptive 3D Voronoi cell partition (Senanayaka, Thompson, Hanson, Zwicker and Metzler, UMD): each explicit, non-overlapping cell carries an energy-dependent attenuation profile, optimized by inverse differentiable rendering with graph-based regularization, so spatial regions map directly to attenuation spectra for material decomposition, unlike implicit neural fields or overlapping Gaussians. Storage falls from about 500 MB to 10 MB in selected experiments; on simulated spectral CT and experimental photon-counting CT it recovers internal structure from as few as 10 viewing angles under added Poisson noise. Pure arXiv preprint, no public code; library only, excluded from the knowledge graph."

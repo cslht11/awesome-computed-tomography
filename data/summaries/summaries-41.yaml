@@ -1,0 +1,5 @@
+# Batch: 2027-01-02 EN quick-reads.
+tcgsb-tooth-contour-guided-schrodinger-bridge: >-
+  TCGSB corrects patient-motion artifacts in oral CBCT in two stages: a tooth contour guidance module predicts tooth-region and boundary responses and gates the restoration residual into a structure-guided endpoint, which an image-to-image Schrödinger bridge then refines. It targets anatomical completeness of dental pulp and root canals; versus I2SB, pulp Dice rises 16.74 points and HD95 falls 1.37 mm. AAAI 2027 per arXiv comment; code not yet released.
+x-foam-voronoi-multi-energy-ct: >-
+  X-Foam represents a multi-energy CT volume as an adaptive 3D Voronoi partition whose explicit cells each carry an attenuation spectrum, optimized by inverse differentiable rendering with graph regularization. Storage drops from about 500 MB to 10 MB, and experimental photon-counting CT structure is recovered from as few as 10 angles under Poisson noise. Pure arXiv, no code; library only.

@@ -17,6 +17,7 @@
 # Datasets are never filtered by paper quality; team works in the graph show classics only.
 # reason: preprint (no formal venue) | weak-zero-cite (weak venue, zero citations) | low-value (reviewed: weak venue + low citations + few graph edges + old enough).
 updated: "2026-12-29"
+# 2027-01-02: x-foam-voronoi-multi-energy-ct excluded on entry (preprint); tcgsb admitted to graph with enrichment.
 excluded:
   - paper: 2-step-sparse-view-ct-reconstruction-with-a-domain-specifi
     reason: preprint
@@ -241,6 +242,8 @@ excluded:
   - paper: view-dependent-detector-displacement-cbct
     reason: preprint
   - paper: vsgc
+    reason: preprint
+  - paper: x-foam-voronoi-multi-energy-ct
     reason: preprint
   - paper: x-grm-large-gaussian-reconstruction-model-for-sparse-view-x-
     reason: preprint
