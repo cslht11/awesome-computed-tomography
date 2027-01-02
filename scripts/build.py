@@ -722,9 +722,14 @@ def build(meta, papers, toolkits, datasets, benchmarks, learning, ov, langs,
     # The graph is derived from the collections at build time, so unlike
     # Teams its nav entry and section are not conditional on any data file.
     nav_keys.append("graphHeading")
+    # News lives on the site only (no README section), linked like the
+    # website nav's last core entry; topics/guides stay footer-only there
+    # and are not in this nav either (2027-01-02).
+    news_url = SITE_URL + lang_path + "news/"
     nav = " \u00b7 ".join(
         ["**[{}]({})**".format(ov.readme("navWebsite", "Website"), SITE_URL)] +
-        ["[%s](#%s)" % (heads[k], anchor(k)) for k in nav_keys])
+        ["[%s](#%s)" % (heads[k], anchor(k)) for k in nav_keys] +
+        ["[%s](%s)" % (ov.ui("tabNews", "News"), news_url)])
 
     badges = " ".join([
         "[![Awesome](%s)](https://awesome.re)" % BADGE,
