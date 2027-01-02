@@ -756,6 +756,10 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "visit this site" % base,
         "- [Changelog](%schangelog/): every dated change to the list and the "
         "site, newest first (Chinese edition: %szh/changelog/)" % (base, base),
+        "- [News](%snews/): daily academic and industry news in CT "
+        "reconstruction, plus deep dives on influential new papers, newest "
+        "first (Chinese edition: %szh/news/; RSS: %snews/feed.xml)"
+        % (base, base, base),
         "", "## Data", "",
         "- [data.json](%sdata.json): machine-readable export of the full "
         "catalogue (English)" % base,
@@ -1248,6 +1252,130 @@ def head_extra_changelog(cfg, base, langs, entry, ov, desc):
     }
     bits.append('<script type="application/ld+json">%s</script>' % safe_json(crumbs))
     return "\n".join(bits)
+
+
+
+# --------------------------------------------------------------- news page
+# /news/ and /zh/news/ (user decision, 2027-01-02): a daily-updated digest
+# of academic and industry news in CT reconstruction, plus longer deep
+# dives on influential new papers. Entries live in data/news.yaml, newest
+# first, each bilingual with a verified source link; summaries are written
+# in our own words, never copied. The homepage carries the latest few and
+# each language gets an RSS feed at news/feed.xml.
+NEWS_PATH = "news/"
+NEWS_CATS = ("academic", "industry", "deep-dive")
+
+
+def load_news():
+    doc = load("news.yaml")
+    items = (doc or {}).get("news") or []
+    problems, seen = [], set()
+    for it in items:
+        nid = it.get("id") or "?"
+        if nid in seen:
+            problems.append("news %s: duplicate id" % nid)
+        seen.add(nid)
+        if it.get("category") not in NEWS_CATS:
+            problems.append("news %s: bad category %r" % (nid, it.get("category")))
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(it.get("date") or "")):
+            problems.append("news %s: bad date %r" % (nid, it.get("date")))
+        if not str(it.get("source") or "").startswith("https://"):
+            problems.append("news %s: source must be an https URL" % nid)
+        for lang in ("en", "zh"):
+            for field in ("title", "summary"):
+                if not str((it.get(lang) or {}).get(field) or "").strip():
+                    problems.append("news %s: missing %s.%s" % (nid, lang, field))
+    dates = [str(it.get("date")) for it in items]
+    if dates != sorted(dates, reverse=True):
+        problems.append("news.yaml: entries must be newest first")
+    if problems:
+        print("NEWS DATA INVALID:")
+        for x in problems:
+            print("  -", x)
+        sys.exit(1)
+    return items
+
+
+def news_cat_label(ov, cat):
+    return ov.ui("newsCat" + cat.replace("-", " ").title().replace(" ", ""), cat)
+
+
+def render_news_items(items, code, ov):
+    out = []
+    for it in items:
+        loc = it.get(code) or it["en"]
+        body = loc.get("body") or ""
+        paras = "".join("<p>%s</p>" % md_inline(p.strip())
+                        for p in body.split("\n\n") if p.strip())
+        out.append(
+            '<article class="news-item" id="%s">'
+            '<p class="news-meta"><time datetime="%s">%s</time> '
+            '<span class="news-cat news-cat-%s">%s</span></p>'
+            '<h2>%s</h2><p>%s</p>%s'
+            '<p class="news-source">%s <a href="%s" target="_blank" '
+            'rel="noopener">%s</a></p></article>'
+            % (esc(it["id"]), esc(str(it["date"])), esc(str(it["date"])),
+               esc(it["category"]), esc(news_cat_label(ov, it["category"])),
+               esc(loc["title"]), md_inline(loc["summary"].strip()), paras,
+               esc(ov.ui("newsSource", "Source:")), esc(it["source"]),
+               esc(it.get("source_name") or it["source"])))
+    return "\n".join(out)
+
+
+def render_news_body(items, code, ov, strings):
+    home_label = strings.get("home", "Home")
+    title = ov.ui("pageNewsTitle", "News")
+    return ('<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+            '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
+            '<h1>%s</h1><p class="lede">%s</p>'
+            '<p><a href="feed.xml">%s</a></p>'
+            '<div class="news-list">%s</div>'
+            % (esc(home_label), esc(title), esc(title),
+               esc(ov.ui("newsLede")), esc(ov.ui("newsRss", "RSS feed")),
+               render_news_items(items, code, ov)))
+
+
+def render_news_latest(items, code, ov, limit=3):
+    if not items:
+        return ""
+    rows = []
+    for it in items[:limit]:
+        loc = it.get(code) or it["en"]
+        rows.append('<li><time datetime="%s">%s</time> '
+                    '<span class="news-cat news-cat-%s">%s</span> '
+                    '<a href="news/#%s">%s</a></li>'
+                    % (esc(str(it["date"])), esc(str(it["date"])),
+                       esc(it["category"]),
+                       esc(news_cat_label(ov, it["category"])),
+                       esc(it["id"]), esc(loc["title"])))
+    return ('<section class="news-latest"><h2>%s</h2><ul>%s</ul>'
+            '<p><a href="news/">%s</a></p></section>'
+            % (esc(ov.ui("newsLatest", "Latest news")), "".join(rows),
+               esc(ov.ui("newsAll", "All news"))))
+
+
+def render_news_rss(items, code, ov, lang_base, cfg):
+    def x(s):
+        return esc(str(s))
+    entries = []
+    for it in items[:50]:
+        loc = it.get(code) or it["en"]
+        link = lang_base + NEWS_PATH + "#" + it["id"]
+        entries.append(
+            "<item><title>%s</title><link>%s</link>"
+            '<guid isPermaLink="false">%s</guid>'
+            "<pubDate>%sT09:00:00+08:00</pubDate>"
+            "<category>%s</category><description>%s</description></item>"
+            % (x(loc["title"]), x(link), x(it["id"]), x(it["date"]),
+               x(it["category"]), x(loc["summary"].strip())))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel><title>%s — %s</title>'
+            "<link>%s</link><description>%s</description>%s"
+            "</channel></rss>\n"
+            % (x(ov.ui("pageNewsTitle", "News")),
+               x(top_for(ov, code, "title", cfg["title"])),
+               x(lang_base + NEWS_PATH), x(ov.ui("pageNewsDesc")),
+               "".join(entries)))
 
 
 # ------------------------------------------------------------ graph pages
@@ -1818,7 +1946,7 @@ def add_to_head(page, canonical, extra):
 _NAV_SECTION = {"graph": "graph", "datasets": "datasets",
                 "benchmarks": "benchmarks", "guides": "guides",
                 "topics": "topics", "toolkits": "toolkits",
-                "learning": "learning", "teams": "teams"}
+                "learning": "learning", "teams": "teams", "news": "news"}
 
 
 def mark_nav(html_, where):
@@ -2099,6 +2227,7 @@ def main():
         print("  graph slice %-24s %3d nodes, %4d edges, %.0f KB"
               % (name, len(sl["nodes"]), len(sl["edges"]),
                  len(graph_slice_json[name].encode("utf-8")) / 1024.0))
+    news_items = load_news()
     try:
         _, cl_entries = changelog.parse()
     except changelog.ChangelogError as e:
@@ -2175,6 +2304,7 @@ def main():
             "{{PAPERS_STATIC}}": render_static_papers(payload, ov),
             "{{TEAMS_STATIC}}": render_static_teams(payload, ov, "./", rp_table),
             "{{SKIP}}": "跳到主要内容" if code == "zh" else "Skip to content",
+            "{{NEWS_LATEST}}": render_news_latest(news_items, code, ov),
             "{{GRAPH_PANEL}}": render_graph_index_body(payload, ov, code, graph_slices,
                                                        lineages, prefix="graph/", panel=True),
             "{{PAPERS_LEGEND}}": md_inline(ov.readme("legendPapers", PAPERS_LEGEND)),
@@ -2335,6 +2465,22 @@ def main():
             cfg, base, langs, entry, ov, cl_desc))
         write(os.path.join(sub, "changelog", "index.html"), html_)
         sitemap_urls.append((cl_url, "weekly", "0.4"))
+
+        n_url = lang_base + NEWS_PATH
+        n_desc = desc_short(re.sub(r"\s+", " ", fill(ov.ui("pageNewsDesc"), shared)).strip(), code)
+        html_ = fill_page(tpl, render_news_body(news_items, code, ov, strings),
+                          ov.ui("pageNewsTitle", "News"), n_desc,
+                          n_url, "../", subs, "%s/news" % code,
+                          i18n.switch_links(base, langs, code, NEWS_PATH))
+        html_ = add_to_head(html_, n_url, head_extra_changelog(
+            cfg, base, langs, entry, ov, n_desc).replace(
+                CHANGELOG_PATH, NEWS_PATH).replace(
+                ov.ui("pageChangelogTitle", "Changelog"),
+                ov.ui("pageNewsTitle", "News")))
+        write(os.path.join(sub, "news", "index.html"), html_)
+        write(os.path.join(sub, "news", "feed.xml"),
+              render_news_rss(news_items, code, ov, lang_base, cfg))
+        sitemap_urls.append((n_url, "daily", "0.7"))
 
         g_url = lang_base + GRAPH_PATH
         g_desc = re.sub(r"\s+", " ", fill(ov.ui("pageGraphDesc"), shared)).strip()

@@ -485,7 +485,7 @@ for (const L of LANGS) {
 {
   console.log("\nsub-page nav current section");
   const SECTION = { graph: "graph", datasets: "datasets", benchmarks: "benchmarks", guides: "guides", topics: "topics",
-                    toolkits: "toolkits", learning: "learning", teams: "teams" };
+                    toolkits: "toolkits", learning: "learning", teams: "teams", news: "news" };
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const bad = [];
   for (const u of urls) {

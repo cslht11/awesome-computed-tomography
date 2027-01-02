@@ -975,3 +975,15 @@ li.team {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* News digest (/news/, homepage latest strip). */
+.news-latest { margin: 18px 0 6px; padding: 14px 18px; border: 1px solid var(--border, #ddd); border-radius: 12px; }
+.news-latest h2 { margin: 0 0 8px; font-size: 17px; }
+.news-latest ul { margin: 0; padding-left: 18px; }
+.news-latest li { margin: 4px 0; }
+.news-latest p { margin: 8px 0 0; }
+.news-item { padding: 18px 0; border-bottom: 1px solid var(--border, #ddd); }
+.news-item h2 { margin: 4px 0 8px; font-size: 20px; }
+.news-meta { margin: 0; color: var(--fg-muted, #666); font-size: 13px; }
+.news-cat { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border, #ccc); font-size: 12px; }
+.news-source { font-size: 13.5px; color: var(--fg-muted, #666); }

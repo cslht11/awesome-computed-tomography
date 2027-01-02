@@ -6,6 +6,13 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2027-01-02 — 动态板块
+<!-- en: News section -->
+
+### 新增
+
+- **动态板块**上线 `/news/`（中文 `/zh/news/`），每日更新：CT 重建方向的学术与工业动态，以及对有影响力新论文的深度讲解；每条中英双语、附经核实的来源链接，并提供 RSS 订阅（`news/feed.xml`）。首页展示最新三条。条目存于 `data/news.yaml`，构建时校验类别、日期、排序与双语完整性。
+
 ## 2026-12-29 — SVG 图谱成为默认渲染器
 <!-- en: SVG graph becomes the default renderer -->
 

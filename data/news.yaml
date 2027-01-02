@@ -1,0 +1,120 @@
+# Daily news digest for /news/ (user decision, 2027-01-02: auto-scan,
+# auto-publish, user spot-checks). Newest first. Every item needs a
+# verified https source; summaries are written in our own words.
+# category: academic | industry | deep-dive (deep dives carry a `body`).
+news:
+  - id: "2027-01-02-x-foam-deep-dive"
+    date: "2027-01-02"
+    category: deep-dive
+    source: "https://arxiv.org/abs/2612.45742"
+    source_name: "arXiv:2612.45742"
+    en:
+      title: "Deep dive: X-Foam replaces voxels with Voronoi cells for multi-energy CT"
+      summary: "A UMD team represents the scanned volume as an adaptive 3D Voronoi partition whose cells each carry an energy-dependent attenuation profile, optimized by inverse differentiable rendering — explicit geometry instead of voxels, implicit fields or overlapping Gaussians."
+      body: |-
+        Why it matters: spectral (multi-energy) CT wants, for every point in the volume, not one attenuation number but a spectrum, so materials can be told apart. Voxel grids store that spectrum per voxel and balloon in size; implicit neural fields hide it inside network weights; Gaussian splatting overlaps primitives that have no physical meaning. X-Foam's partition is explicit and non-overlapping, so each cell is a physical region with its own attenuation spectrum, which makes material decomposition a direct read-out rather than a post-hoc fit.
+
+        How it works: the volume is cut into adaptive 3D Voronoi cells — small where detail is, large where the material is uniform — and a polychromatic forward model renders projections from the cells' spectra. The whole representation is optimized against the measured projections by differentiable rendering, with graph-based regularization between neighbouring cells keeping sparse, noisy reconstructions stable.
+
+        Evidence: on simulated spectral CT and experimental photon-counting CT, storage drops from about 500 MB to 10 MB in selected experiments, and with added Poisson noise the method recovers internal structure from as few as 10 viewing angles at each of four axial positions, beating the evaluated baselines under the most severe noise.
+
+        Caveats: this is a pure arXiv preprint with no public code yet, so the claims rest on the authors' experiments. It is in our library; it joins the knowledge graph only if it lands at a formal venue.
+    zh:
+      title: "论文深讲：X-Foam 用 Voronoi 单元替代体素做多能 CT"
+      summary: "马里兰大学团队把被扫描体积表示为自适应 3D Voronoi 剖分，每个单元携带随能量变化的衰减谱，经可微渲染优化——显式几何，替代体素、隐式场与重叠高斯。"
+      body: |-
+        为什么重要：能谱（多能）CT 想要的不是每个位置一个衰减数值，而是一条谱，这样才能区分材料。体素网格逐体素存谱，体积迅速膨胀；隐式神经场把谱藏进网络权重；高斯泼溅的原语互相重叠、没有物理意义。X-Foam 的剖分显式且互不重叠，每个单元就是一个带自身衰减谱的物理区域，材料分解因此是直接读出，而不是事后拟合。
+
+        怎么做：体积被切成自适应 3D Voronoi 单元——细节处小、材料均匀处大——多色前向模型由各单元的谱渲染投影。整个表示通过可微渲染对实测投影优化，相邻单元间的图正则让稀疏、含噪重建保持稳定。
+
+        证据：在模拟能谱 CT 与实验光子计数 CT 上，所选实验存储约从 500 MB 降到 10 MB；加入 Poisson 噪声后，四个轴向位置各 10 个视角即可恢复内部结构，在最严重噪声下优于所评基线。
+
+        注意：这是纯 arXiv 预印本，尚无公开代码，结论以作者实验为准。已收录进本站论文库；正式发表后才进知识图谱。
+  - id: "2027-01-02-tcgsb-aaai-2027"
+    date: "2027-01-02"
+    category: academic
+    source: "https://arxiv.org/abs/2612.48302"
+    source_name: "arXiv:2612.48302"
+    en:
+      title: "TCGSB: Schrödinger-bridge motion correction for oral CBCT, accepted to AAAI 2027"
+      summary: "Tooth-contour guidance builds a structure-aware endpoint that an image-to-image Schrödinger bridge refines, lifting dental-pulp Dice by 16.74 points over I2SB. Acceptance is per the arXiv comment; code is not yet released."
+    zh:
+      title: "TCGSB：口腔 CBCT 运动伪影的 Schrödinger 桥校正，录用 AAAI 2027"
+      summary: "牙齿轮廓引导构造结构感知端点，再由 image-to-image Schrödinger 桥精修，牙髓 Dice 较 I2SB 提升 16.74 个百分点。录用信息来自 arXiv comment，代码尚未放出。"
+  - id: "2027-01-01-adapt-code-release"
+    date: "2027-01-01"
+    category: academic
+    source: "https://github.com/cv-cho/ADAPT"
+    source_name: "github.com/cv-cho/ADAPT"
+    en:
+      title: "ADAPT (AAAI 2027) releases code"
+      summary: "The low-dose CT method ADAPT now has public code: a compact core implementation (the full experiment pipeline is not released and no licence is declared yet)."
+    zh:
+      title: "ADAPT（AAAI 2027）放出代码"
+      summary: "低剂量 CT 方法 ADAPT 已公开代码：为紧凑核心实现，完整实验管线未放出，许可证尚未声明。"
+  - id: "2026-12-20-neusoft-neuviz-p10-shipments"
+    date: "2026-12-20"
+    category: industry
+    source: "https://www.ln.gov.cn/web/ywdt/zymtkln/2026122309354268864/index.shtml"
+    source_name: "辽宁省人民政府"
+    en:
+      title: "Neusoft ships three NeuViz P10 photon-counting CT systems in one day; orders pass ten"
+      summary: "Neusoft Medical dispatched three NeuViz P10 systems from Shenyang to hospitals in Dalian, Shizuishan and Lishui on Dec 20, bringing commercial orders above ten units. The 8 cm wide-coverage system uses a self-developed CZT detector; reported specs include 50 lp/cm spatial and 19 ms temporal resolution, with dose up to 90% below conventional CT (company figures)."
+    zh:
+      title: "东软医疗三台 NeuViz P10 光子计数 CT 同日发机，商业化订单达十余台"
+      summary: "12 月 20 日，东软医疗三台 NeuViz P10 从沈阳同日发往大连、石嘴山、丽水三家医院，商业化订单达十余台。该 8 cm 宽体系统搭载自研碲锌镉（CZT）探测器，报道参数为空间分辨率 50 lp/cm、时间分辨率 19 ms，剂量较传统 CT 最高降低 90%（厂商口径）。"
+  - id: "2026-12-10-leo-gaussian-aaai-2027"
+    date: "2026-12-10"
+    category: academic
+    source: "https://arxiv.org/abs/2612.16541"
+    source_name: "arXiv:2612.16541"
+    en:
+      title: "LEO-Gaussian for continuous-time tomographic reconstruction, accepted to AAAI 2027"
+      summary: "The structure-first Lagrangian-Eulerian radiative Gaussian model splits center corrections and localized covariance residuals to keep dynamic anatomy from drifting under sparse projections, improving fidelity, temporal coherence and runtime on public 4D CT benchmarks. Acceptance per the arXiv comment."
+    zh:
+      title: "LEO-Gaussian 连续时间断层重建，录用 AAAI 2027"
+      summary: "该结构优先的拉格朗日-欧拉辐射高斯模型分离中心校正与局部协方差残差，抑制稀疏投影下动态解剖漂移，在公开 4D CT 基准上提升保真度、时间一致性与速度。录用信息来自 arXiv comment。"
+  - id: "2026-12-07-waygate-phoenix-magnus"
+    date: "2026-12-07"
+    category: industry
+    source: "https://www.waygatetechnologies.com/press-release/copy-of-press-release"
+    source_name: "Waygate Technologies"
+    en:
+      title: "Waygate launches Phoenix Magnus, a 450 kV industrial CT for large parts"
+      summary: "Hexagon's Waygate Technologies introduced Phoenix Magnus, a 450 kV industrial CT handling parts up to 900 mm diameter, 1,200 mm height and 200 kg in a ~16 m2 footprint. Variable focus-detector distance cut a 100 um scan from ~30 to ~20 minutes in internal testing; mini/mesofocus tube options reach 15 um detail detectability. Available now."
+    zh:
+      title: "Waygate 发布 Phoenix Magnus：面向大部件的 450 kV 工业 CT"
+      summary: "Hexagon 旗下 Waygate Technologies 发布 Phoenix Magnus，一台 450 kV 工业 CT，可检直径 900 mm、高 1,200 mm、重 200 kg 的部件，占地约 16 平方米。可变焦距-探测器距离使内部测试中 100 微米扫描由约 30 分钟缩至约 20 分钟；微/中焦斑管选项细节可探测性达 15 微米。已上市销售。"
+  - id: "2026-12-02-siemens-naeotom-alpha-pure"
+    date: "2026-12-02"
+    category: industry
+    source: "https://www.siemens-healthineers.com/en-uk/press-room/press-features/rsna-naeotom-alpha-pure"
+    source_name: "Siemens Healthineers"
+    en:
+      title: "Siemens Healthineers introduces NAEOTOM Alpha.Pure to widen photon-counting CT access"
+      summary: "At RSNA 2026 Siemens introduced Alpha.Pure, a planned single-source, 4 cm-detector addition to its photon-counting CT class aimed at broader deployment, noting over five million patients scanned on its PCCT systems since 2021. It is planned to carry Synion AI workflow automation including Deep Resolve deep-learning reconstruction. Not yet commercially available."
+    zh:
+      title: "西门子医疗推出 NAEOTOM Alpha.Pure，扩大光子计数 CT 可及性"
+      summary: "西门子医疗在 RSNA 2026 推出 Alpha.Pure——其光子计数 CT 家族规划中的单源、4 cm 探测器型号，面向更广泛部署，并称 2021 年以来其 PCCT 已扫描逾 500 万患者。该机规划搭载 Synion AI 工作流自动化，包括 Deep Resolve 深度学习重建。尚未上市。"
+  - id: "2026-12-01-neusoft-rsna-2026-portfolio"
+    date: "2026-12-01"
+    category: industry
+    source: "https://www.kcau9.com/business/press-releases/cision/20261201CN10163/neusoft-medical-systems-showcases-full-matrix-photon-counting-ct-portfolio-and-ai-driven-innovations-at-rsna-2026/"
+    source_name: "Neusoft Medical (Cision)"
+    en:
+      title: "Neusoft showcases five-system photon-counting CT portfolio at RSNA 2026"
+      summary: "Neusoft Medical presented five photon-counting CT systems spanning 8/6/4 cm detector coverage, built on the NeuViz P10, alongside the 1024-slice NeuViz 1024 and AI-powered NeuViz Prime Max+. The company also reported 29 accepted RSNA 2026 abstracts with partner hospitals. Some products remain subject to regulatory approval."
+    zh:
+      title: "东软医疗在 RSNA 2026 展出五款光子计数 CT 全矩阵产品"
+      summary: "东软医疗在 RSNA 展出五款光子计数 CT，覆盖 8/6/4 cm 探测器配置，以 NeuViz P10 为基础，同台展出 1024 层 NeuViz 1024 与 AI 驱动的 NeuViz Prime Max+。公司称与合作医院共有 29 篇摘要被 RSNA 2026 录用。部分产品仍待监管批准。"
+  - id: "2026-11-29-philips-novion"
+    date: "2026-11-29"
+    category: industry
+    source: "https://www.philips.com/about/news-and-insights/press-release/philips-announces-novion-its-vision-for-the-next-generation-modular-ct-platform-being-designed-to-offer-both-spectral-ct-and-photon-counting-ct-with-uncompromised-performance"
+    source_name: "Philips"
+    en:
+      title: "Philips announces Novion, a modular platform for spectral and photon-counting CT"
+      summary: "Philips announced Novion at RSNA 2026, a next-generation modular platform designed to host both detector-based spectral CT and photon-counting CT configurations, with a new high-speed gantry, wide coverage for single-beat spectral cardiac imaging, AI workflows and in-room upgrades. Philips states it is a work in progress, not a final product and not for sale."
+    zh:
+      title: "飞利浦发布 Novion：兼顾能谱与光子计数 CT 的模块化平台"
+      summary: "飞利浦在 RSNA 2026 发布 Novion——下一代模块化平台，设计上可承载探测器能谱 CT 与光子计数 CT 两种配置，含新高速机架、支持单心跳能谱心脏成像的宽覆盖、AI 工作流与机房内升级。飞利浦声明其为研发中项目，非最终产品、未上市销售。"

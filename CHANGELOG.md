@@ -13,6 +13,17 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2027-01-02 — News section
+
+### Added
+
+- **News digest** at `/news/` (Chinese: `/zh/news/`), updated daily: academic
+  and industry news in CT reconstruction plus deep dives on influential new
+  papers, each item bilingual with a verified source link and an RSS feed
+  (`news/feed.xml`). The homepage carries the latest three items. Entries
+  live in `data/news.yaml`; the build validates categories, dates, ordering
+  and bilingual completeness.
+
 ## 2026-12-29 — SVG graph becomes the default renderer
 
 ### Changed
