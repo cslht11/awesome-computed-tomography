@@ -539,6 +539,8 @@ class Site(object):
         self.known.update("topics/%s/" % t for t in topic_ids)
         self.known.update(pg["rel"] for pg in pages)
         self.known.update(GUIDES_PATH + g["slug"] + "/" for g in self.guides())
+        self.known.update("toolkits/%s/" % slugify(r["name"])
+                          for r in payload.get("toolkits") or [])
         self.home_name = (self.h.top_for(i18n_overlay(self.code), self.code, "title", cfg_site["title"]))
 
     # ------------------------------------------------------------ helpers
@@ -704,6 +706,34 @@ class Site(object):
                               self.paper_links(p)))
             out.append("</tbody></table>")
 
+        if pg["table"] == "datasets":
+            dom_key = {"both": "accessDomainBoth", "projection": "accessDomainProjection",
+                       "image": "accessDomainImage"}.get(pg["domain"], "accessDomainUnknown")
+            lic_txt = ""
+            if license_known(r.get("license")):
+                lic_txt = fmt(s["accessLicense"], license=r["license"]) + " "
+            if restricted_access(self.rows_en[(pg["table"], pg["name"])]):
+                lic_txt += s["accessRestricted"] + " "
+            out += ['<h2 id="access">%s</h2>' % esc(s["access"]),
+                    "<p>%s</p>" % esc(fmt(s["accessLede"], domain=s[dom_key],
+                                          license=lic_txt))]
+            verified = [pid for pid in
+                        (getattr(self, "verified_by_dataset", {}) or {}).get(pg["name"], [])
+                        if pid in self.papers]
+            if verified:
+                out += ['<h2 id="verified-papers">%s</h2>' % esc(s["verifiedPapers"]),
+                        "<p>%s</p>" % esc(s["verifiedPapersLede"]), "<ul>"]
+                for pid in verified:
+                    p = self.papers[pid]
+                    out.append('<li><a href="%spapers/%s/">%s</a> <span class="sep">(%s, %d)</span></li>'
+                               % (root, esc(pid), esc(self.h.paper_label(p)),
+                                  self.venue(p), p["year"]))
+                out.append("</ul>")
+            bib = self.bibtex(pg)
+            if bib:
+                out += ['<h2 id="bibtex">%s</h2>' % esc(s["bibtex"]),
+                        '<pre class="bibtex">%s</pre>' % esc(bib)]
+
         if pg["topics"]:
             out += ['<h2 id="topics">%s</h2>' % esc(s["topics"]), "<p>%s</p>" % esc(s["topicsLede"]), "<ul>"]
             for tid in pg["topics"]:
@@ -746,6 +776,22 @@ class Site(object):
                 out.append(d)
         return out
 
+    def bibtex(self, pg):
+        """BibTeX from the descriptor paper / DOI on record; nothing invented."""
+        lines = []
+        for pid in pg["cite"]:
+            p = self.papers[pid]
+            title = re.sub(r"\$([^$]+)\$", r"\1", p["title"])
+            lines.append("@misc{%s,\n  title = {%s},\n  year = {%d}%s\n}"
+                         % (pid, title, p["year"],
+                            (",\n  howpublished = {%s}" % p["venue"]) if p["venue"] else ""))
+        if not lines:
+            dois = self.dois(pg)
+            if dois:
+                lines.append("@misc{%s,\n  title = {%s},\n  doi = {%s}\n}"
+                             % (pg["slug"], pg["name"], dois[0]))
+        return "\n\n".join(lines)
+
     def resource_head(self, pg, title, desc):
         url = self.lang_base + pg["rel"]
         r = self.rows[(pg["table"], pg["name"])]
@@ -785,6 +831,11 @@ class Site(object):
             # URL is not a licence, and a homepage/paper URL in its
             # place fails Schema validation.
         # Benchmarks carry no licence field at all, so none is emitted.
+        if pg["table"] == "datasets" and r.get("url"):
+            dist = {"@type": "DataDownload", "contentUrl": r["url"]}
+            if license_known(r_en.get("license")):
+                dist["license"] = license_url(r_en["license"]) or r_en["license"]
+            ds["distribution"] = dist
         dois = self.dois(pg)
         if dois:
             ds["identifier"] = ["https://doi.org/" + d for d in dois] if len(dois) > 1 else "https://doi.org/" + dois[0]

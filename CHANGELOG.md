@@ -13,6 +13,25 @@ with dates in place of version numbers. The stable public contract is the pair o
 fields — topic ids in `data/meta.yaml` and entry ids in `data/*.yaml`. Anything else
 may be reformatted at any time.
 
+## 2027-01-02 — Toolkit pages, thicker dataset pages, five new guides
+
+### Added
+
+- **One page per toolkit** at `/toolkits/<slug>/` (Chinese:
+  `/zh/toolkits/<slug>/`): language, licence, stars, group, tags,
+  repository and same-group toolkits, with SoftwareSourceCode structured
+  data. All 70 toolkits are in the sitemap; the toolkits table now links
+  each name to its page.
+- **Dataset pages**: a "How to get it" section (projection vs image data,
+  licence, gated access), BibTeX where a descriptor paper or DOI is on
+  record, papers verified to use the dataset, and Dataset
+  `distribution` structured data.
+- **Five new guides**: ASTRA vs TIGRE vs TomoPy, limited-angle CT,
+  metal artifact reduction, FBP vs iterative vs deep learning, and a
+  getting-started path (Chinese edition written for Chinese search).
+- Chinese page titles and descriptions rewritten in Chinese search
+  terms rather than literal translations.
+
 ## 2027-01-02 — Paper pages and GEO quick wins
 
 ### Added

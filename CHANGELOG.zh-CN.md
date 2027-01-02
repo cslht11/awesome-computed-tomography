@@ -6,6 +6,16 @@
 
 段落与列表项一律写在一行内：中文句子中间的换行会被当成空格。运行 `python scripts/changelog.py --status CHANGELOG.zh-CN.md` 可以列出尚未翻译的条目。
 
+## 2027-01-02 — 工具包独立页、数据集页加厚与五篇新指南
+<!-- en: Toolkit pages, thicker dataset pages, five new guides -->
+
+### 新增
+
+- **每个工具包独立页** `/toolkits/<slug>/`（中文 `/zh/toolkits/<slug>/`）：语言、许可、星标、分组、标签、代码仓库与同组工具包，配 SoftwareSourceCode 结构化数据。70 个工具包全部进 sitemap，工具包表格名称改链独立页。
+- **数据集页**：新增「获取方式」一节（投影/图像、许可、门禁访问）、有描述论文或 DOI 时的 BibTeX、经核实使用它的数据集论文，以及 Dataset 的 distribution 结构化数据。
+- **五篇新指南**：ASTRA/TIGRE/TomoPy 对比、有限角 CT、金属伪影校正、FBP 与迭代与深度学习对比，以及 CT 重建入门路径（中文版按中文检索习惯原创表述）。
+- 中文页面标题与描述改用中文检索词表述，不再逐字直译英文。
+
 ## 2027-01-02 — 论文独立页与 GEO 快赢
 <!-- en: Paper pages and GEO quick wins -->
 

@@ -323,7 +323,10 @@ def render_section_tables(payload, ov, section, root, rp_table=None):
                 (u("tableNotes", "Notes"), "note")]
 
         def row(r):
-            nm = _ext(r["url"], esc(r.get("label") or r["name"]))
+            # Name links to the toolkit's own page (P3); the repository
+            # stays one click away there and via the [site] link.
+            nm = '<a href="%stoolkits/%s/">%s</a>' % (
+                root, RP.slugify(r["name"]), esc(r.get("label") or r["name"]))
             if r.get("homepage"):
                 nm += ' <a href="%s" target="_blank" rel="noopener" title="%s"><span class="mono">[site]</span></a>' % (
                     esc(r["homepage"]), esc(u("homepageTitle", "homepage")))
@@ -725,7 +728,9 @@ def render_llms(cfg, base, c, topics, topic_pages=(), rp_pages=(), rp_guides=(),
         "- [Paper directory (English)](%s): searchable list of all papers, "
         "toolkits, datasets and benchmarks" % base,
         "- [Toolkits](%stoolkits/): %d open-source CT reconstruction "
-        "toolkits and libraries, grouped by kind" % (base, c["toolkits"]),
+        "toolkits and libraries, grouped by kind, each with its own page "
+        "under %stoolkits/<slug>/ (Chinese editions under %szh/toolkits/)"
+        % (base, c["toolkits"], base, base),
         "- [Benchmarks & challenges](%sbenchmarks/): %d CT reconstruction "
         "benchmarks and challenges" % (base, c["benchmarks"]),
         "- [Learning resources](%slearning/): %d books, courses, tutorials "
@@ -1493,6 +1498,8 @@ def render_llms_full(cfg, base, payload, news_items, rp_pages):
                             r.get("group")) if x]
         lines.append("### %s" % r["name"])
         lines.append("- " + " · ".join(bits))
+        lines.append("- Page: %stoolkits/%s/ (Chinese: %szh/toolkits/%s/)"
+                     % (base, RP.slugify(r["name"]), base, RP.slugify(r["name"])))
         lines.append("- %s" % r["url"])
         if r.get("note"):
             lines.append("- " + _plain(r["note"]))
@@ -1823,6 +1830,126 @@ def render_papers_index(payload, code, ov, topic_ids):
                           p["year"]))
         out.append("</ul>")
     return "\n".join(out)
+
+
+
+# One page per toolkit at /toolkits/<slug>/ (P3, 2027-01-02), mirroring
+# the per-paper pages: facts only from data/toolkits.yaml (language,
+# license, stars snapshot, group, tags, note) — geometry/GPU/install
+# details appear only where tags or the note already state them.
+TOOLKITS_PATH = "toolkits/"
+
+
+def toolkit_slug(r):
+    return RP.slugify(r["name"])
+
+
+def render_toolkit_body(r, payload, code, ov):
+    group_label = ov.ui("toolkitGroup" + (r.get("group") or "other").capitalize(),
+                        r.get("group") or "")
+    out = ['<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
+           '<a href="{{ROOT}}">%s</a> / <a href="{{ROOT}}toolkits/">%s</a> / %s</p></nav>'
+           % (esc("首页" if code == "zh" else "Home"),
+              esc(ov.ui("tabToolkits", "Toolkits")), esc(r["name"])),
+           '<h1>%s</h1>' % esc(r.get("label") or r["name"]),
+           '<p class="lede">%s</p>' % md_inline(r.get("note") or "")]
+    facts = []
+    if r.get("language"):
+        facts.append((ov.ui("toolkitLanguage", "Language"), esc(r["language"])))
+    if r.get("license"):
+        facts.append((ov.ui("toolkitLicense", "License"), esc(r["license"])))
+    if r.get("stars") is not None:
+        facts.append((ov.ui("toolkitStars", "GitHub stars"), str(r["stars"])))
+    if group_label:
+        facts.append((ov.ui("toolkitGroup", "Group"), esc(group_label)))
+    if r.get("tags"):
+        facts.append((ov.ui("toolkitTags", "Tags"), esc(", ".join(r["tags"]))))
+    if r.get("url"):
+        facts.append((ov.ui("toolkitRepo", "Repository"),
+                      _ext(r["url"], esc(r["url"]))))
+    if r.get("homepage"):
+        facts.append((ov.ui("toolkitHomepage", "Homepage"),
+                      _ext(r["homepage"], esc(r["homepage"]))))
+    out.append('<table class="facts"><tbody>%s</tbody></table>'
+               % "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(k), v)
+                         for k, v in facts))
+    same = [q for q in payload["toolkits"]
+            if q["name"] != r["name"] and q.get("group") == r.get("group")]
+    same.sort(key=lambda q: -(q.get("stars") or 0))
+    if same:
+        out.append('<h2 id="same-group">%s</h2>'
+                   % esc(ov.ui("toolkitSameGroup", "More in this group")))
+        out.append("<ul>")
+        for q in same[:10]:
+            out.append('<li><a href="{{ROOT}}toolkits/%s/">%s</a> '
+                       '<span class="sep">(%s, %s)</span></li>'
+                       % (esc(toolkit_slug(q)), esc(q["name"]),
+                          esc(q.get("language") or "-"),
+                          esc(q.get("license") or "-")))
+        out.append("</ul>")
+    out.append("<p>%s</p>" % esc(ov.ui("toolkitInDirectory", "")
+               .replace("{name}", r["name"])
+               .replace("{n}", str(len(payload["toolkits"])))))
+    return "\n".join(out)
+
+
+def head_extra_toolkit(cfg, base, langs, entry, r, title, desc, ov):
+    """hreflang + og + SoftwareSourceCode + BreadcrumbList."""
+    desc = desc_short(desc, entry["code"])
+    default = i18n.default_language(langs)
+    home = i18n.url_for(base, entry)
+    rel = TOOLKITS_PATH + toolkit_slug(r) + "/"
+    url = home + rel
+    site_title = top_for(ov, entry["code"], "title", cfg["title"])
+    og_title = "%s \u2014 %s" % (title, site_title)
+    bits = ['<link rel="alternate" hreflang="%s" href="%s">'
+            % (esc(e["hreflang"]), esc(i18n.url_for(base, e) + rel))
+            for e in langs]
+    bits.append('<link rel="alternate" hreflang="x-default" href="%s">'
+                % esc(i18n.url_for(base, default) + rel))
+    bits += ['<meta property="og:type" content="website">',
+             '<meta property="og:url" content="%s">' % esc(url),
+             '<meta property="og:title" content="%s">' % esc(og_title),
+             '<meta property="og:description" content="%s">' % esc(desc),
+             '<meta property="og:locale" content="%s">' % esc(entry["og_locale"])]
+    alt_locale = next((e["og_locale"] for e in langs
+                       if e["code"] != entry["code"]), None)
+    if alt_locale:
+        bits.append('<meta property="og:locale:alternate" content="%s">'
+                    % esc(alt_locale))
+    bits += ['<meta property="og:site_name" content="%s">' % esc(site_title),
+             '<meta name="twitter:title" content="%s">' % esc(og_title),
+             '<meta name="twitter:description" content="%s">' % esc(desc)]
+    bits.append(brand_assets.head_brand(base))
+    beacon = analytics_beacon(cfg, base)
+    if beacon:
+        bits.append(beacon)
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": site_title,
+                   "item": home},
+                  {"@type": "ListItem", "position": 2,
+                   "name": ov.ui("tabToolkits", "Toolkits"),
+                   "item": home + TOOLKITS_PATH},
+                  {"@type": "ListItem", "position": 3, "name": title,
+                   "item": url}]}
+    soft = {"@context": "https://schema.org", "@type": "SoftwareSourceCode",
+            "@id": url, "url": url, "name": r["name"],
+            "description": desc, "inLanguage": entry["hreflang"],
+            "isPartOf": {"@type": "WebSite", "name": site_title, "url": home}}
+    if r.get("language"):
+        soft["programmingLanguage"] = r["language"]
+    if r.get("license"):
+        soft["license"] = r["license"]
+    if r.get("url"):
+        soft["codeRepository"] = r["url"]
+    if r.get("tags"):
+        soft["keywords"] = ", ".join(r["tags"])
+    bits.append('<script type="application/ld+json">%s</script>'
+                % safe_json(crumbs))
+    bits.append('<script type="application/ld+json">%s</script>'
+                % safe_json(soft))
+    return "\n".join(bits)
 
 
 # ------------------------------------------------------------ graph pages
@@ -3123,6 +3250,13 @@ def main():
                         rp_pages, payload, payload_en, entry, langs, base,
                         meta["last_updated"], topic_ids)
         rs = rsite.s
+        # Verified paper->dataset edges (graph enrichment), reversed for
+        # the dataset pages' "papers that use it" section.
+        verified_by_dataset = {}
+        for rec in (g_paper_datasets or []):
+            for u in rec.get("uses") or []:
+                verified_by_dataset.setdefault(u["dataset"], []).append(rec["paper"])
+        rsite.verified_by_dataset = verified_by_dataset
         added = new_pages.setdefault(code, [])
         guides_for = {}
         for g in rp_guides:
@@ -3208,6 +3342,21 @@ def main():
                 cfg, base, langs, entry, p, p_title, p_desc, ov,
                 authors_by_paper.get(p["id"], [])))
             write(os.path.join(sub, "papers", p["id"], "index.html"), html_)
+            sitemap_urls.append((lang_base + rel, "monthly", "0.5"))
+        # Toolkit pages (P3): one per toolkit under /toolkits/<slug>/.
+        for r in payload["toolkits"]:
+            rel = TOOLKITS_PATH + toolkit_slug(r) + "/"
+            t_title = r.get("label") or r["name"]
+            t_desc = desc_short(re.sub(
+                r"\s+", " ", r.get("note") or t_title).strip(), code)
+            body = render_toolkit_body(r, payload, code, ov)
+            html_ = fill_page(tpl, body, t_title, t_desc, lang_base + rel,
+                              "../../", subs, "%s/%s" % (code, rel),
+                              i18n.switch_links(base, langs, code, rel))
+            html_ = add_to_head(html_, lang_base + rel, head_extra_toolkit(
+                cfg, base, langs, entry, r, t_title, t_desc, ov))
+            write(os.path.join(sub, "toolkits", toolkit_slug(r),
+                               "index.html"), html_)
             sitemap_urls.append((lang_base + rel, "monthly", "0.5"))
         if rsite.problems:
             print("RESOURCE / GUIDE PAGES INVALID (%s):" % code)

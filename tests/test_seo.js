@@ -213,7 +213,7 @@ for (const L of LANGS) {
   ok("/datasets/ and /guides/ in sitemap", mine.includes(base + "datasets/") && mine.includes(base + "guides/"));
   ok("at least one dataset and one benchmark page", resources.some((u) => u.includes("/datasets/")) &&
      resources.some((u) => u.includes("/benchmarks/")), resources.length + " pages");
-  ok("three guides", guides.length === 3, String(guides.length));
+  ok("eight guides", guides.length === 8, String(guides.length));
 
   const home = read(L.prefix + "index.html");
   const homeLd = jsonld(home).find((b) => b["@type"] === "DataCatalog") || {};
@@ -742,6 +742,41 @@ for (const L of LANGS) {
     }
   }
   ok("README topic links resolve (no hub-less 404s)", bad.length === 0, bad.join("; ") || "both READMEs");
+}
+
+
+/* Toolkit pages + dataset thickening (P3, 2027-01-02): one page per
+ * toolkit per language with SoftwareSourceCode, in sitemap; dataset
+ * pages carry distribution + access section; guides = 8. */
+{
+  console.log("\ntoolkit pages + dataset thickening");
+  const toolkits = JSON.parse(read("data.json")).toolkits || [];
+  const bad = [];
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const L of LANGS) {
+    const base = ORIGIN + L.prefix;
+    for (const r of toolkits) {
+      const rel = "toolkits/" + slugify(r.name) + "/";
+      if (!sitemap.includes("<loc>" + base + rel + "</loc>"))
+        bad.push(base + rel + " not in sitemap");
+      const h = read(L.prefix + rel + "index.html");
+      const soft = jsonld(h).find((b) => b["@type"] === "SoftwareSourceCode");
+      if (!soft || soft.url !== base + rel) bad.push(base + rel + " SoftwareSourceCode");
+      if (!h.includes('hreflang="zh-Hans"') || !h.includes('hreflang="en"'))
+        bad.push(base + rel + " hreflang pair");
+      if (bad.length > 8) break;
+    }
+    const ds = read(L.prefix + "datasets/2detect/index.html");
+    const dld = jsonld(ds).find((b) => b["@type"] === "Dataset") || {};
+    if (!dld.distribution || !dld.distribution.contentUrl)
+      bad.push(L.code + " 2DeteCT distribution missing");
+    if (!ds.includes('id="access"')) bad.push(L.code + " 2DeteCT access section");
+    const lp = read(L.prefix + "datasets/lodopab-ct/index.html");
+    if (!lp.includes('class="bibtex"')) bad.push(L.code + " LoDoPaB BibTeX missing");
+  }
+  if (!llms.includes(ORIGIN + "toolkits/")) bad.push("llms.txt -> toolkits");
+  ok("toolkit pages, dataset distribution/access/BibTeX",
+     bad.length === 0, bad.slice(0, 5).join("; ") || (toolkits.length * 2 + " toolkit pages"));
 }
 
 console.log("\nacross languages");

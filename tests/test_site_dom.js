@@ -152,8 +152,8 @@ function homeDetailLinks(doc, prefix) {
   });
   const gl = Array.prototype.map.call(doc.querySelectorAll("#t-learning tbody.grp-guides a"),
     (a) => a.getAttribute("href"));
-  ok("learning tab: Guides group lists 3 guides + /guides/",
-    gl.length === 4 && gl.indexOf("guides/") !== -1 && gl.every((h) => exists(h)), gl.join(", "));
+  ok("learning tab: Guides group lists 8 guides + /guides/",
+    gl.length === 9 && gl.indexOf("guides/") !== -1 && gl.every((h) => exists(h)), gl.join(", "));
   const first = doc.querySelector("#t-learning table tbody");
   ok("learning tab: Guides group is at the top", !!first && first.classList.contains("grp-guides"));
 }

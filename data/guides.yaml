@@ -247,3 +247,287 @@ guides:
         zh:
           q: "这里的“数据集”和“基准”有什么区别？"
           a: "数据集条目是一组扫描数据；基准条目是挑战赛、基准或标准评估协议，通常建立在某个数据集之上，例如 LoDoPaB-CT 基准就在 LoDoPaB-CT 的切分上评估。两者都列在[数据集与基准页面](/datasets/)上。"
+
+  # ------------------------------------------------------- toolkit comparison
+  - slug: astra-vs-tigre-vs-tomopy
+    topics: [classical]
+    published: 2027-01-02
+    updated: 2027-01-02
+    en:
+      title: "ASTRA vs TIGRE vs TomoPy: Which CT Reconstruction Toolkit?"
+      description: "ASTRA Toolbox, TIGRE and TomoPy compared from the directory record: language, licence, geometry, GPU support and what each is for."
+      answer: |
+        Choose by geometry and language first. [ASTRA Toolbox](/toolkits/astra-toolbox/) is the long-standing C++ core with Python and MATLAB bindings and the widest projector set for parallel, fan and cone beam; [TIGRE](/toolkits/tigre/) is the CUDA toolbox built for cone-beam and parallel-beam CT with FDK and iterative solvers; [TomoPy](/toolkits/tomopy/) is the Python reference for synchrotron micro and nano tomography, centred on gridrec, FBP and phase retrieval. The table below is generated from the directory record, so language, licence and stars stay current.
+
+        All three are reconstruction engines in a directory of {n_papers_classical} classical and iterative papers; if you need differentiable operators for learned reconstruction, look at the learning group on the [toolkits page](/toolkits/) instead.
+    zh:
+      title: "ASTRA、TIGRE、TomoPy 怎么选：CT 重建工具包对比"
+      description: "从目录记录对比 ASTRA Toolbox、TIGRE 与 TomoPy：编程语言、开源许可、支持几何、GPU 与各自定位，帮你选对 CT 重建工具。"
+      answer: |
+        选工具先看几何和语言。[ASTRA Toolbox](/toolkits/astra-toolbox/) 是老牌 C++ 内核，带 Python 与 MATLAB 接口，平行束、扇束、锥束的投影算子最全，常作 CPU/GPU 基线；[TIGRE](/toolkits/tigre/) 是为锥束与平行束 CT 做的 CUDA 工具箱，FDK 与迭代求解器齐全；[TomoPy](/toolkits/tomopy/) 是同步辐射显微/纳米断层成像的 Python 参考实现，核心是 gridrec、FBP 与相位恢复。下表由目录记录自动生成，语言、许可与星标不会过期。
+
+        三者都属重建引擎；若你要的是可微算子做学习型重建，去[工具包页](/toolkits/)看可微与学习型分组。目录中经典与迭代重建论文有 {n_papers_classical} 篇。
+    blocks:
+      - h2: {en: "Compared from the directory record", zh: "按目录记录对比"}
+        text:
+          en: |
+            Language, licence and the one-line summary are the curated record for each toolkit; stars and group are on each toolkit's own page. Licence matters if you redistribute: ASTRA is GPL-3.0, TIGRE and TomoPy are BSD-3-Clause, per the record.
+          zh: |
+            语言、许可与一句话简介来自各工具包的策展记录；星标与分组见各自的工具包页。再分发时许可要看清：按记录，ASTRA 为 GPL-3.0，TIGRE 与 TomoPy 为 BSD-3-Clause。
+        table: {type: toolkits, names: ["ASTRA Toolbox", "TIGRE", "TomoPy", "ODL", "Core Imaging Library (CIL)"]}
+      - h2: {en: "Where to start", zh: "入门论文"}
+        text:
+          en: |
+            The classical and iterative start-here picks pair naturally with any of these toolkits: implement the baseline in the toolkit, then compare against the learned methods on the topic pages.
+          zh: |
+            经典与迭代重建的入门论文与这三个工具包天然搭配：先用工具包实现基线，再到主题页与学习型方法对比。
+        table: {type: start, topic: classical}
+    faq:
+      - en:
+          q: "Which toolkit is best for cone-beam CT?"
+          a: "TIGRE was built for cone-beam (and parallel-beam) CT on CUDA GPUs, with FDK, SART, SIRT, CGLS and TV variants in the record. ASTRA also covers cone-beam among its geometries and is the usual CPU/GPU baseline."
+        zh:
+          q: "锥束 CT 用哪个工具包？"
+          a: "TIGRE 专为锥束（及平行束）CT 的 CUDA GPU 场景而建，记录中含 FDK、SART、SIRT、CGLS 与 TV 变体。ASTRA 的几何也覆盖锥束，通常作 CPU/GPU 基线。"
+      - en:
+          q: "Which one should I use for synchrotron tomography?"
+          a: "TomoPy: the directory record describes it as the reference toolkit for synchrotron micro/nano tomography, with gridrec, FBP and phase retrieval."
+        zh:
+          q: "同步辐射断层成像用哪个？"
+          a: "用 TomoPy：目录记录称其为同步辐射显微/纳米断层成像的参考工具包，含 gridrec、FBP 与相位恢复。"
+      - en:
+          q: "Can I use these toolkits commercially?"
+          a: "Check each licence: per the directory record ASTRA Toolbox is GPL-3.0 while TIGRE and TomoPy are BSD-3-Clause. The licence on each toolkit page is the toolkit's own; verify on the repository before shipping."
+        zh:
+          q: "这些工具包可以商用吗？"
+          a: "看各自许可：按目录记录，ASTRA Toolbox 为 GPL-3.0，TIGRE 与 TomoPy 为 BSD-3-Clause。工具包页上的许可是工具自身的，发布前请到仓库复核。"
+
+  # ------------------------------------------------------------ limited-angle
+  - slug: limited-angle-ct-reconstruction
+    topics: [limited-angle]
+    published: 2027-01-02
+    updated: 2027-01-02
+    en:
+      title: "Limited-Angle CT Reconstruction: Methods and Datasets"
+      description: "Limited-angle tomography explained: the missing wedge, method families in the directory, measured datasets and papers to start from."
+      answer: |
+        Limited-angle CT reconstructs from projections covering only part of the angular range, leaving a missing wedge of directions unmeasured; edges oriented inside the wedge are nearly invisible, which makes the problem more severely ill-posed than sparse-view CT. The directory lists {n_papers_limited_angle} limited-angle papers, {n_code_limited_angle} with code. For measured data, start with the [Helsinki Tomography Challenge 2022](/datasets/helsinki-tomography-challenge-2022/) sinograms, whose challenge defines the standard limited-angle protocol.
+    zh:
+      title: "有限角 CT 重建：缺失楔形、方法与数据集"
+      description: "有限角断层重建指南：什么是角度缺失楔形、目录中的方法族、实测数据集与入门论文，适合乳腺断层与术中成像方向。"
+      answer: |
+        有限角 CT 只在部分角度范围内采集投影，留下一个未测量的角度楔形；取向落在楔形内的边缘几乎不可见，因此比稀疏视角更病态。目录收录 {n_papers_limited_angle} 篇有限角论文，其中 {n_code_limited_angle} 篇附代码。实测数据先看 [Helsinki Tomography Challenge 2022](/datasets/helsinki-tomography-challenge-2022/) 的正弦图，其挑战赛定义了标准的有限角协议。
+    blocks:
+      - h2: {en: "Method families compared", zh: "方法族对比"}
+        text:
+          en: |
+            Limited-angle papers are also tagged by method family. Direction-aware priors and learned completion of the missing wedge dominate; the table counts each family and names its most recent paper with code.
+          zh: |
+            有限角论文同时按方法族标注。方向感知先验与缺失楔形的学习型补全是主流；下表统计各方法族篇数并列出最新附代码论文。
+        table: {type: families, topic: limited-angle, families: [classical, unrolling, self-supervised, diffusion, inr, gaussian]}
+      - h2: {en: "Datasets and benchmarks", zh: "数据集与基准"}
+        text:
+          en: |
+            Measured limited-angle sinograms are rare; simulated wedges cut from full scans are the usual substitute. Entries below have their own page with licence and using papers.
+          zh: |
+            实测有限角正弦图稀缺，常用做法是从完整扫描切出模拟楔形。以下条目均有独立页面，列许可与使用论文。
+        table: {type: resources, kind: datasets, topic: limited-angle}
+      - table: {type: resources, kind: benchmarks, topic: limited-angle}
+      - h2: {en: "Where to start", zh: "从哪里开始"}
+        text:
+          en: |
+            The maintainers' start-here picks from the [limited-angle topic page](/topics/limited-angle/).
+          zh: |
+            [有限角主题页](/topics/limited-angle/)中维护者挑选的入门论文。
+        table: {type: start, topic: limited-angle}
+    faq:
+      - en:
+          q: "What is limited-angle CT?"
+          a: "CT acquired over only part of the angular range, so a contiguous wedge of projection directions is missing. Structures whose edges fall in the wedge are poorly determined, producing directional blur and streaks under FBP."
+        zh:
+          q: "什么是有限角 CT？"
+          a: "只在部分角度范围内采集的 CT，缺失的是连续的一段投影方向。边缘取向落在楔形内的结构难以确定，FBP 下会出现方向性模糊与条纹。"
+      - en:
+          q: "Limited-angle or sparse-view: which is harder?"
+          a: "Limited-angle, for the same view count: sparse-view gaps are spread out and interpolation-like priors can bridge them, while a contiguous missing wedge removes whole orientations of information."
+        zh:
+          q: "有限角和稀疏视角哪个更难？"
+          a: "同等视角数下有限角更难：稀疏视角的间隔是分散的，类插值先验能桥接；连续缺失楔形则整段取向的信息都不存在。"
+      - en:
+          q: "Which dataset defines the limited-angle protocol?"
+          a: "The Helsinki Tomography Challenge 2022: real limited-angle fan-beam sinograms of 26 phantoms, with the challenge defining the standard protocol, per the directory record."
+        zh:
+          q: "哪个数据集定义了有限角协议？"
+          a: "Helsinki Tomography Challenge 2022：26 个体模的真实有限角扇束正弦图，配套挑战赛定义标准协议（据目录记录）。"
+
+  # ------------------------------------------------------------ metal artifact
+  - slug: metal-artifact-reduction-ct
+    topics: [metal-artifact]
+    published: 2027-01-02
+    updated: 2027-01-02
+    en:
+      title: "Metal Artifact Reduction in CT: Methods, Data and Benchmarks"
+      description: "CT metal artifact reduction (MAR) compared: projection completion, image-domain and dual-domain methods, challenge data and papers with code."
+      answer: |
+        Metal artifact reduction removes the streaks and shading that implants, dental fillings and surgical hardware cause through beam hardening, scatter and photon starvation. The directory lists {n_papers_metal_artifact} metal-artifact papers, {n_code_metal_artifact} with code. Methods split into projection-domain completion of the metal trace, image-domain correction, and dual-domain networks that do both; the AAPM CT-MAR challenge data are the common reference point in the directory's dataset pages.
+    zh:
+      title: "CT 金属伪影校正（MAR）：方法、数据与基准"
+      description: "CT 金属伪影去除指南：投影补全、图像域与双域方法对比，AAPM CT-MAR 挑战数据与附代码论文，面向牙科与骨科植入物场景。"
+      answer: |
+        金属伪影校正要去除植入物、牙科充填与手术器械因射束硬化、散射与光子饥饿造成的条纹与阴影。目录收录 {n_papers_metal_artifact} 篇金属伪影论文，其中 {n_code_metal_artifact} 篇附代码。方法分三路：投影域补全金属轨迹、图像域校正、双域网络两者兼做；目录数据集中 AAPM CT-MAR 挑战数据是常用参照。
+    blocks:
+      - h2: {en: "Method families compared", zh: "方法族对比"}
+        text:
+          en: |
+            Metal-artifact papers tagged by method family, with the most recent paper with code in each.
+          zh: |
+            按方法族统计金属伪影论文，并列出各族最新附代码论文。
+        table: {type: families, topic: metal-artifact, families: [classical, unrolling, self-supervised, diffusion, inr]}
+      - h2: {en: "Datasets and benchmarks", zh: "数据集与基准"}
+        text:
+          en: |
+            Simulated metal insertion on clean scans is the standard training recipe; challenge data with real metal test whether a method survives clinical acquisitions.
+          zh: |
+            在干净扫描上模拟插入金属是标准训练配方；带真实金属的挑战数据检验方法在临床采集下是否站得住。
+        table: {type: resources, kind: datasets, topic: metal-artifact}
+      - table: {type: resources, kind: benchmarks, topic: metal-artifact}
+      - h2: {en: "Where to start", zh: "从哪里开始"}
+        text:
+          en: |
+            The maintainers' start-here picks from the [metal artifact topic page](/topics/metal-artifact/).
+          zh: |
+            [金属伪影主题页](/topics/metal-artifact/)中维护者挑选的入门论文。
+        table: {type: start, topic: metal-artifact}
+    faq:
+      - en:
+          q: "What causes metal artifacts in CT?"
+          a: "Beam hardening, scatter, partial volume and photon starvation around dense metal corrupt the projections through it, which reconstruction spreads into streaks and dark shading across the image."
+        zh:
+          q: "CT 金属伪影是怎么产生的？"
+          a: "致密金属周围的射束硬化、散射、部分容积与光子饥饿污染穿过金属的投影，重建时扩散为全图条纹与暗影。"
+      - en:
+          q: "Projection-domain or image-domain MAR?"
+          a: "Projection completion fixes the metal trace before reconstruction but can erase real structure near metal; image-domain methods are simpler to deploy but cannot recover unmeasured information. Dual-domain networks combine both and dominate recent directory entries."
+        zh:
+          q: "投影域还是图像域 MAR？"
+          a: "投影补全在重建前修复金属轨迹，但可能抹掉金属附近真实结构；图像域易部署，却补不回未测信息。双域网络兼顾两者，是目录近年的主流。"
+      - en:
+          q: "How is MAR evaluated?"
+          a: "Mostly on simulated metal inserted into clean scans, where ground truth exists, plus challenge data such as the AAPM CT-MAR set listed in the directory. Always check whether reported gains hold on real metal."
+        zh:
+          q: "MAR 怎么评测？"
+          a: "多在干净扫描模拟插入金属上评测（有真值），加上目录中的 AAPM CT-MAR 等挑战数据。报告增益时务必确认在真实金属上是否成立。"
+
+  # ------------------------------------------------- FBP vs iterative vs DL
+  - slug: fbp-vs-iterative-vs-deep-learning-ct
+    topics: [classical, unrolling]
+    published: 2027-01-02
+    updated: 2027-01-02
+    en:
+      title: "FBP vs Iterative vs Deep-Learning CT Reconstruction"
+      description: "Filtered back-projection, iterative reconstruction and deep learning for CT compared: assumptions, data needs, compute and when each wins, from the directory."
+      answer: |
+        Filtered back-projection (FBP) is the closed-form baseline: fast, exact for complete noiseless data, and the first thing to implement with any toolkit. Iterative reconstruction trades compute for a prior (TV, smoothness, a physics model) and handles sparse, limited-angle and low-dose data far better. Deep learning learns the prior from data — post-processing, unrolled networks, diffusion priors — and leads on benchmarks, at the cost of training data and generalisation risk. The directory lists {n_papers_classical} classical and iterative papers and {n_papers_unrolling} unrolling papers, {n_code_unrolling} of the latter with code.
+    zh:
+      title: "FBP、迭代重建与深度学习 CT 重建对比"
+      description: "滤波反投影、迭代重建与深度学习三种 CT 重建路线对比：假设、数据需求、算力与各自适用场景，附目录论文与工具入口。"
+      answer: |
+        滤波反投影（FBP）是闭式基线：快、完整无噪声数据下精确，任何工具包都应先实现它。迭代重建用算力换先验（TV、平滑、物理模型），处理稀疏、有限角与低剂量数据明显更强。深度学习从数据中学先验——后处理、展开网络、扩散先验——基准上领先，代价是训练数据与泛化风险。目录收录经典与迭代论文 {n_papers_classical} 篇、展开式论文 {n_papers_unrolling} 篇，后者 {n_code_unrolling} 篇附代码。
+    blocks:
+      - h2: {en: "Toolkits for each route", zh: "各路线的工具入口"}
+        text:
+          en: |
+            Engines such as ASTRA and TIGRE give FBP/FDK and iterative solvers; ODL and CIL frame variational iterative methods; differentiable libraries support unrolled and learned reconstruction. Rows are the directory record.
+          zh: |
+            ASTRA、TIGRE 等引擎提供 FBP/FDK 与迭代求解器；ODL、CIL 承载变分迭代方法；可微库支撑展开与学习型重建。表中为目录记录。
+        table: {type: toolkits, names: ["ASTRA Toolbox", "TIGRE", "TomoPy", "ODL", "Core Imaging Library (CIL)"]}
+      - h2: {en: "Where to start: classical", zh: "入门：经典路线"}
+        text:
+          en: |
+            Start-here picks from the [classical topic page](/topics/classical/).
+          zh: |
+            [经典重建主题页](/topics/classical/)的入门挑选。
+        table: {type: start, topic: classical}
+      - h2: {en: "Where to start: unrolled deep learning", zh: "入门：展开式深度学习"}
+        text:
+          en: |
+            Start-here picks from the [unrolling topic page](/topics/unrolling/): model-based networks that keep the projector in the loop.
+          zh: |
+            [深度展开主题页](/topics/unrolling/)的入门挑选：把投影算子留在回路里的模型驱动网络。
+        table: {type: start, topic: unrolling}
+    faq:
+      - en:
+          q: "Is FBP still used?"
+          a: "Yes: it is the reference baseline in nearly every reconstruction paper and the reconstruction inside most clinical scanners' fast modes. Its failures on sparse or noisy data are what iterative and learned methods are measured against."
+        zh:
+          q: "FBP 现在还用吗？"
+          a: "用：它是几乎每篇重建论文的参照基线，也是多数临床扫描仪快速模式的内部重建。迭代与学习方法正是拿它在稀疏/噪声数据上的失败作对照。"
+      - en:
+          q: "When does iterative reconstruction beat deep learning?"
+          a: "When training data are scarce or the geometry/protocol shifts: a physics model plus a hand prior does not need paired data and degrades predictably, while a network can hallucinate outside its training distribution."
+        zh:
+          q: "什么时候迭代重建胜过深度学习？"
+          a: "训练数据稀缺或几何/协议变化时：物理模型加手工先验不需要成对数据、退化可预测；网络在训练分布外可能幻觉。"
+      - en:
+          q: "What is an unrolled network?"
+          a: "An iterative solver whose steps become network layers, with the CT projector and backprojector kept explicit and the prior (denoiser or regulariser) learned. It is the bridge between the iterative and deep-learning routes."
+        zh:
+          q: "什么是展开式网络？"
+          a: "把迭代求解器的每一步变成网络层，CT 投影/反投影算子显式保留，先验（去噪器或正则项）由学习得到，是迭代与深度学习两条路线的桥梁。"
+
+  # ------------------------------------------------- zh-first getting started
+  - slug: ct-reconstruction-getting-started
+    topics: [sparse-view, low-dose]
+    published: 2027-01-02
+    updated: 2027-01-02
+    en:
+      title: "Getting Started with CT Reconstruction: Papers, Data and Tools"
+      description: "A first-week path into CT reconstruction research: pick a problem, a dataset with projections, a toolkit baseline and papers with code, from the verified directory."
+      answer: |
+        Start from the problem, not the model. Pick one acquisition problem (sparse-view, low-dose, limited-angle or metal artifacts), one dataset that ships raw projections, and one toolkit baseline you can run today; then read the start-here papers of that topic. The directory holds {n_papers_sparse_view} sparse-view and {n_papers_low_dose} low-dose papers, and {n_proj} datasets with projection data — enough to reproduce a baseline before designing anything new.
+    zh:
+      title: "CT 重建入门：论文、数据集与工具怎么选"
+      description: "CT 重建新手一周路径：先选问题、再选带投影的数据集、用开源工具跑通基线、读附代码的入门论文，全部来自核验过的目录，适合研究生与转方向工程师。"
+      answer: |
+        入门 CT 重建，先选问题、别先选模型。稀疏视角、低剂量、有限角、金属伪影四选一；数据集认准带原始投影的（目录 {n_dataset_pages} 个有独立页的数据集中 {n_proj} 个带投影），没有投影就只能做图像后处理；工具先用 ASTRA 或 TIGRE 把 FBP 与迭代基线跑通，再去读该主题的入门论文。目录里稀疏视角论文 {n_papers_sparse_view} 篇、低剂量 {n_papers_low_dose} 篇，足够先复现一个基线再谈创新。
+    blocks:
+      - h2: {en: "Datasets with projections", zh: "带投影的数据集先看这些"}
+        text:
+          en: |
+            Projection data is the scarce resource; the table lists every dataset page, projection data first.
+          zh: |
+            投影数据是稀缺资源；下表列全部数据集页，带投影的排前面。选数据先看三件事：几何对不对（扇束/锥束）、实测还是仿真、许可允不允许你的用途。
+        table: {type: resources, kind: datasets, all: true}
+      - h2: {en: "Toolkits to run a baseline", zh: "跑基线用的工具"}
+        text:
+          en: |
+            Engines for FBP and iterative baselines, from the directory record.
+          zh: |
+            跑 FBP 与迭代基线的引擎，来自目录记录。Python 优先选 ASTRA 或 TomoPy，锥束 GPU 选 TIGRE，变分方法选 ODL/CIL。
+        table: {type: toolkits, names: ["ASTRA Toolbox", "TIGRE", "TomoPy", "ODL", "Core Imaging Library (CIL)"]}
+      - h2: {en: "First papers: sparse-view", zh: "第一批论文：稀疏视角"}
+        text:
+          en: |
+            Start-here picks from the sparse-view topic page.
+          zh: |
+            稀疏视角主题页的入门挑选：从 TV 基线读到神经场与高斯溅射，每篇都注明为什么值得先读。
+        table: {type: start, topic: sparse-view}
+    faq:
+      - en:
+          q: "I am new to CT reconstruction. Where do I start?"
+          a: "Pick one problem (sparse-view is the most documented), a dataset with raw projections such as LoDoPaB-CT or 2DeteCT, run an FBP and a TV baseline in ASTRA or TIGRE, then read that topic's start-here papers."
+        zh:
+          q: "CT 重建新手从哪开始？"
+          a: "先选一个问题（稀疏视角资料最全），配带原始投影的数据集（如 LoDoPaB-CT、2DeteCT），用 ASTRA 或 TIGRE 跑通 FBP 与 TV 基线，再读该主题的入门论文。"
+      - en:
+          q: "Do I need a GPU?"
+          a: "For 2D fan-beam baselines, no. Cone-beam iterative and learned methods effectively need one; TIGRE and ASTRA both have CUDA paths in the directory record."
+        zh:
+          q: "需要 GPU 吗？"
+          a: "二维扇束基线不需要。锥束迭代与学习型方法基本需要；目录记录中 TIGRE 与 ASTRA 都有 CUDA 路径。"
+      - en:
+          q: "Which papers have code?"
+          a: "Each topic page counts them; sparse-view alone has {n_code_sparse_view} papers with code in the directory, and every paper page links the official repository when one exists."
+        zh:
+          q: "哪些论文有代码？"
+          a: "每个主题页都有计数；仅稀疏视角目录里就有 {n_code_sparse_view} 篇附代码，每篇论文页在有官方仓库时都会链出。"
