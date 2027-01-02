@@ -680,7 +680,6 @@ def render_sitemap(urls, lastmod):
         "    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n"
         % (esc(u), lastmod, f, pr) for u, f, pr in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + body + '</urlset>\n')
 
@@ -1422,6 +1421,7 @@ def render_news_rss(items, code, ov, lang_base, cfg):
             % (x(loc["title"]), x(link), x(it["id"]), x(it["date"]),
                x(it["category"]), x(loc["summary"].strip())))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
             '<rss version="2.0"><channel><title>%s — %s</title>'
             "<link>%s</link><description>%s</description>%s"
             "</channel></rss>\n"
