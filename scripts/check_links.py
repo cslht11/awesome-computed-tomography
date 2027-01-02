@@ -96,6 +96,11 @@ KNOWN_BOT_403 = {
     # 403 with this script's browser UA; the center page is live.
     "https://www.mayo.edu/research/centers-programs/ct-clinical-innovation-center/overview":
         "Mayo Clinic 403s automated clients",
+    # 2027-01-02: Nature/Springer answer 503 to automated clients while
+    # doi.org resolves (302) and Crossref has the records; verified by hand
+    # on s41467/s42256/s41598 and Springer LNCS DOIs from issue #10.
+    "https://doi.org/10.1038/": "Nature (nature.com) 503s automated clients",
+    "https://doi.org/10.1007/": "Springer (link.springer.com) 503s automated clients",
 }
 
 # arXiv's API guidelines ask for at least 3 seconds between requests. Going
@@ -330,7 +335,7 @@ def main():
             # 202 is what IEEE's DOI resolver returns to non-browser clients;
             # the DOI itself is valid (verified separately against Crossref).
             ok += 1
-        elif st in (403, 405, 429):
+        elif st in (403, 405, 429, 503):
             note = next((v for k, v in KNOWN_BOT_403.items()
                          if url.startswith(k)), None)
             if note:
