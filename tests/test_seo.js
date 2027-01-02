@@ -484,7 +484,7 @@ for (const L of LANGS) {
  * the nav used to be plain links with no current-state at all.) */
 {
   console.log("\nsub-page nav current section");
-  const SECTION = { graph: "graph", datasets: "datasets", benchmarks: "benchmarks", guides: "guides", topics: "topics",
+  const SECTION = { graph: "graph", datasets: "datasets", benchmarks: "benchmarks",
                     toolkits: "toolkits", learning: "learning", teams: "teams", news: "news" };
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const bad = [];

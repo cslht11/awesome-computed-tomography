@@ -2003,9 +2003,10 @@ def add_to_head(page, canonical, extra):
 # Sub-page nav section for the underline: first path segment -> the nav
 # item that counts as "you are here". Pages with no entry (changelog,
 # about, contact, privacy) get no underline, honestly.
+# Topics/guides live in the footer only (2027-01-02): top nav keeps the
+# core sections, so their pages mark no nav section.
 _NAV_SECTION = {"graph": "graph", "datasets": "datasets",
-                "benchmarks": "benchmarks", "guides": "guides",
-                "topics": "topics", "toolkits": "toolkits",
+                "benchmarks": "benchmarks", "toolkits": "toolkits",
                 "learning": "learning", "teams": "teams", "news": "news"}
 
 
