@@ -199,6 +199,8 @@ ui:
   newsLatest: "Latest news"
   newsAll: "All news →"
   newsRss: "RSS feed"
+  newsRead: "Read the source ↗"
+  newsFilterAll: "All"
   pageChangelogDesc: "Every dated change to Awesome Computed Tomography, newest first: papers and datasets added, records corrected, and changes to the site."
   pageGraphTitle: "Knowledge Graph"
   pageGraphDesc: "How everything in this CT reconstruction directory connects, as small per-category graphs: a team backbone, dataset relations, and one graph per topic."

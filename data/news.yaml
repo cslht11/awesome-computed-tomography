@@ -38,9 +38,21 @@ news:
     en:
       title: "TCGSB: Schrödinger-bridge motion correction for oral CBCT, accepted to AAAI 2027"
       summary: "Tooth-contour guidance builds a structure-aware endpoint that an image-to-image Schrödinger bridge refines, lifting dental-pulp Dice by 16.74 points over I2SB. Acceptance is per the arXiv comment; code is not yet released."
+      body: |-
+        Patient motion is the everyday failure mode of oral CBCT: a swallow or drift during the scan blurs tooth contours and can erase the dental pulp and root canals that treatment planning depends on. Standard scores (PSNR, SSIM) reward pixel fidelity and can look fine while those small structures are gone, so the authors evaluate anatomical completeness directly, via pulp segmentation.
+
+        TCGSB works in two stages. First, a tooth-contour guidance module predicts tooth-region and boundary responses from both the motion-corrupted slice and a preliminary restoration; their fused gate modulates the restoration residual, producing a structure-guided degraded endpoint. An image-to-image Schrödinger bridge (I2SB) then stochastically refines that endpoint, suppressing residual artifacts while recovering local detail. Versus I2SB alone, pulp recall rises 25.15 points, Dice 16.74 points, and HD95 falls 1.37 mm, on simulated and real motion data.
+
+        The paper is in our library and knowledge graph. Its code repository currently holds only a README, so there is nothing to run yet; acceptance to AAAI 2027 is stated in the arXiv comment and has not been independently verified in the official programme.
     zh:
       title: "TCGSB：口腔 CBCT 运动伪影的 Schrödinger 桥校正，录用 AAAI 2027"
       summary: "牙齿轮廓引导构造结构感知端点，再由 image-to-image Schrödinger 桥精修，牙髓 Dice 较 I2SB 提升 16.74 个百分点。录用信息来自 arXiv comment，代码尚未放出。"
+      body: |-
+        患者运动是口腔 CBCT 的日常失效模式：扫描中吞咽或漂移会模糊牙齿轮廓，甚至抹掉治疗规划所依赖的牙髓与根管。PSNR、SSIM 等常规指标奖励像素保真，小结构消失时分数仍可能好看，因此作者直接以牙髓分割评估解剖完整性。
+
+        TCGSB 分两阶段：先由牙齿轮廓引导模块从运动污染切片与初步恢复中联合预测牙齿区域与边界响应，融合门控调制恢复残差，构造结构引导的退化端点；再由 image-to-image Schrödinger 桥（I2SB）随机精修，抑制残余伪影并恢复局部细节。相对单独 I2SB，牙髓 recall 提升 25.15 个百分点、Dice 提升 16.74 个百分点、HD95 降低 1.37 mm（模拟+真实运动数据）。
+
+        该论文已收录进本站论文库与知识图谱。代码仓库目前只有 README，尚无可运行代码；AAAI 2027 录用信息来自 arXiv comment，未在官方日程独立核实。
   - id: "2027-01-01-adapt-code-release"
     date: "2027-01-01"
     category: academic
@@ -49,9 +61,21 @@ news:
     en:
       title: "ADAPT (AAAI 2027) releases code"
       summary: "The low-dose CT method ADAPT now has public code: a compact core implementation (the full experiment pipeline is not released and no licence is declared yet)."
+      body: |-
+        ADAPT restores a low-dose CT slice at test time without any pretraining: it takes the noisy target slice plus one noisy neighbour and adapts a denoiser on the spot. The key is an alignment-corrected sparse residual that decides how much the denoiser should learn from the neighbour slice, so anatomical differences between slices are not copied over as if they were signal.
+
+        The released repository is a compact core implementation — the adaptation modules, a runner and tests — rather than the full experiment pipeline, and it declares no licence yet, so reuse terms are unclear. On AAPM-Mayo the paper reports 32 update steps and 0.47 s per subsequent slice.
+
+        ADAPT is in our library and knowledge graph (AAAI 2027 per the arXiv comment); its entry now links the code with these limits stated plainly.
     zh:
       title: "ADAPT（AAAI 2027）放出代码"
       summary: "低剂量 CT 方法 ADAPT 已公开代码：为紧凑核心实现，完整实验管线未放出，许可证尚未声明。"
+      body: |-
+        ADAPT 在测试时恢复低剂量 CT 切片，无需任何预训练：输入噪声目标切片加一张噪声邻片，现场适配去噪器。关键是对齐校正后的稀疏残差——它决定去噪器应从邻片学多少，避免把切片间的解剖差异当信号抄过来。
+
+        放出的仓库是紧凑核心实现（适配模块、运行脚本与测试），不是完整实验管线，且尚未声明许可证，复用条款不明确。论文报告在 AAPM-Mayo 上每张后续切片 32 次更新、耗时 0.47 秒。
+
+        ADAPT 已收录进本站论文库与知识图谱（AAAI 2027，arXiv comment）；条目已补代码链接并如实标注上述限制。
   - id: "2026-12-20-neusoft-neuviz-p10-shipments"
     date: "2026-12-20"
     category: industry
@@ -60,9 +84,21 @@ news:
     en:
       title: "Neusoft ships three NeuViz P10 photon-counting CT systems in one day; orders pass ten"
       summary: "Neusoft Medical dispatched three NeuViz P10 systems from Shenyang to hospitals in Dalian, Shizuishan and Lishui on Dec 20, bringing commercial orders above ten units. The 8 cm wide-coverage system uses a self-developed CZT detector; reported specs include 50 lp/cm spatial and 19 ms temporal resolution, with dose up to 90% below conventional CT (company figures)."
+      body: |-
+        Photon-counting CT has been a Siemens-led niche since the NAEOTOM Alpha; a domestic Chinese vendor shipping systems commercially, in batches, is the signal here. The NeuViz P10 uses an 8 cm wide-coverage detector built on Neusoft's self-developed cadmium-zinc-telluride (CZT) crystals — the detector material is the hard part of PCCT, and owning it in-house matters for supply and cost.
+
+        Reported figures (company/government-release numbers, not independently measured): 50 lp/cm spatial resolution, 19 ms temporal resolution, and dose up to 90% below conventional CT. Treat the dose figure as a best-case marketing bound until clinical comparisons appear.
+
+        For reconstruction researchers, wider PCCT deployment means more spectral data in the wild — and more demand for reconstruction that exploits per-photon energy information rather than collapsing it to a single image.
     zh:
       title: "东软医疗三台 NeuViz P10 光子计数 CT 同日发机，商业化订单达十余台"
       summary: "12 月 20 日，东软医疗三台 NeuViz P10 从沈阳同日发往大连、石嘴山、丽水三家医院，商业化订单达十余台。该 8 cm 宽体系统搭载自研碲锌镉（CZT）探测器，报道参数为空间分辨率 50 lp/cm、时间分辨率 19 ms，剂量较传统 CT 最高降低 90%（厂商口径）。"
+      body: |-
+        光子计数 CT 自 NAEOTOM Alpha 以来一直是西门子主导的小众市场；国内厂商批量商业化发机，本身就是信号。NeuViz P10 采用 8 cm 宽体探测器，基于东软自研碲锌镉（CZT）晶体——探测器材料是 PCCT 的难关，自研对供应与成本都关键。
+
+        报道参数（厂商/政府发布口径，未经独立测量）：空间分辨率 50 lp/cm、时间分辨率 19 ms、剂量较传统 CT 最高降低 90%。剂量数字在临床对比出现前应视为最优情形的宣传上限。
+
+        对重建研究者而言，PCCT 部署越广，野外能谱数据越多——对「利用逐光子能量信息而非压成单张图像」的重建需求也越强。
   - id: "2026-12-10-leo-gaussian-aaai-2027"
     date: "2026-12-10"
     category: academic
@@ -71,9 +107,21 @@ news:
     en:
       title: "LEO-Gaussian for continuous-time tomographic reconstruction, accepted to AAAI 2027"
       summary: "The structure-first Lagrangian-Eulerian radiative Gaussian model splits center corrections and localized covariance residuals to keep dynamic anatomy from drifting under sparse projections, improving fidelity, temporal coherence and runtime on public 4D CT benchmarks. Acceptance per the arXiv comment."
+      body: |-
+        Dynamic (4D) CT reconstruction from sparse projections has a characteristic failure: anatomy drifts over time because each time point is under-determined. LEO-Gaussian attacks this with a structure-first Lagrangian-Eulerian radiative Gaussian model — center corrections track where structures move, while localized covariance residuals absorb shape change, keeping the two from corrupting each other.
+
+        On public 4D CT benchmarks the authors report better fidelity and temporal coherence with faster runtime than prior Gaussian and implicit baselines. The method is in our library and knowledge graph, with MIT-licensed code.
+
+        Acceptance to AAAI 2027 is stated in the arXiv comment; like the other AAAI 2027 items here, it has not been independently verified in the official programme.
     zh:
       title: "LEO-Gaussian 连续时间断层重建，录用 AAAI 2027"
       summary: "该结构优先的拉格朗日-欧拉辐射高斯模型分离中心校正与局部协方差残差，抑制稀疏投影下动态解剖漂移，在公开 4D CT 基准上提升保真度、时间一致性与速度。录用信息来自 arXiv comment。"
+      body: |-
+        稀疏投影下的动态（4D）CT 重建有一种典型失效：每个时间点都欠定，解剖结构随时间漂移。LEO-Gaussian 用结构优先的拉格朗日-欧拉辐射高斯模型应对：中心校正跟踪结构移动，局部协方差残差吸收形状变化，两者互不污染。
+
+        作者报告在公开 4D CT 基准上，保真度、时间一致性与速度均优于此前的高斯与隐式基线。该方法已收录进本站论文库与知识图谱，代码为 MIT 许可证。
+
+        AAAI 2027 录用信息来自 arXiv comment；与本站其他 AAAI 2027 条目一样，未在官方日程独立核实。
   - id: "2026-12-07-waygate-phoenix-magnus"
     date: "2026-12-07"
     category: industry
@@ -82,9 +130,21 @@ news:
     en:
       title: "Waygate launches Phoenix Magnus, a 450 kV industrial CT for large parts"
       summary: "Hexagon's Waygate Technologies introduced Phoenix Magnus, a 450 kV industrial CT handling parts up to 900 mm diameter, 1,200 mm height and 200 kg in a ~16 m2 footprint. Variable focus-detector distance cut a 100 um scan from ~30 to ~20 minutes in internal testing; mini/mesofocus tube options reach 15 um detail detectability. Available now."
+      body: |-
+        Industrial CT is where reconstruction meets manufacturing: castings, battery packs and aerospace parts need volumetric inspection at production speed. Phoenix Magnus targets the large-part end — 900 mm diameter, 1,200 mm height, 200 kg — in a roughly 16 m2 footprint, which is compact for a 450 kV system.
+
+        The engineering detail worth noting is the variable focus-detector distance: moving the detector changes magnification and field of view without re-fixturing the part, and Waygate's internal testing cut a 100 um scan from about 30 to about 20 minutes. Mini/mesofocus tube options claim 15 um detail detectability.
+
+        Faster scans at fixed quality are exactly what learning-based reconstruction promises on the algorithm side; systems like this set the throughput bar those methods have to beat in production.
     zh:
       title: "Waygate 发布 Phoenix Magnus：面向大部件的 450 kV 工业 CT"
       summary: "Hexagon 旗下 Waygate Technologies 发布 Phoenix Magnus，一台 450 kV 工业 CT，可检直径 900 mm、高 1,200 mm、重 200 kg 的部件，占地约 16 平方米。可变焦距-探测器距离使内部测试中 100 微米扫描由约 30 分钟缩至约 20 分钟；微/中焦斑管选项细节可探测性达 15 微米。已上市销售。"
+      body: |-
+        工业 CT 是重建与制造相遇的地方：铸件、电池包、航空部件都需要产线速度的体积检测。Phoenix Magnus 瞄准大部件端——直径 900 mm、高 1,200 mm、重 200 kg——占地约 16 平方米，对 450 kV 系统而言相当紧凑。
+
+        值得注意的工程细节是可变焦距-探测器距离：移动探测器即可改变放大倍率与视野、无需重新装夹部件；Waygate 内部测试中 100 微米扫描由约 30 分钟缩至约 20 分钟。微/中焦斑管选项宣称细节可探测性达 15 微米。
+
+        同等质量下更快的扫描，正是学习重建在算法侧的承诺；这类系统划定了这些方法在产线上必须跨过的吞吐门槛。
   - id: "2026-12-02-siemens-naeotom-alpha-pure"
     date: "2026-12-02"
     category: industry
@@ -93,9 +153,21 @@ news:
     en:
       title: "Siemens Healthineers introduces NAEOTOM Alpha.Pure to widen photon-counting CT access"
       summary: "At RSNA 2026 Siemens introduced Alpha.Pure, a planned single-source, 4 cm-detector addition to its photon-counting CT class aimed at broader deployment, noting over five million patients scanned on its PCCT systems since 2021. It is planned to carry Synion AI workflow automation including Deep Resolve deep-learning reconstruction. Not yet commercially available."
+      body: |-
+        Siemens' photon-counting line has so far been premium and dual-source. Alpha.Pure is the planned single-source, 4 cm-detector sibling aimed at broader deployment — the move that decides whether PCCT stays a flagship feature or becomes the default detector. Siemens notes over five million patients scanned on its PCCT systems since 2021.
+
+        The reconstruction angle: Alpha.Pure is planned to carry Synion AI workflow automation including Deep Resolve, Siemens' deep-learning reconstruction for CT. As PCCT spreads down-market, spectral reconstruction stops being a research speciality and becomes a shipping product feature.
+
+        Caveat: this is a planned system shown at RSNA 2026, not yet commercially available; specifications may change before launch.
     zh:
       title: "西门子医疗推出 NAEOTOM Alpha.Pure，扩大光子计数 CT 可及性"
       summary: "西门子医疗在 RSNA 2026 推出 Alpha.Pure——其光子计数 CT 家族规划中的单源、4 cm 探测器型号，面向更广泛部署，并称 2021 年以来其 PCCT 已扫描逾 500 万患者。该机规划搭载 Synion AI 工作流自动化，包括 Deep Resolve 深度学习重建。尚未上市。"
+      body: |-
+        西门子的光子计数产品线此前一直是高端双源。Alpha.Pure 是规划中的单源、4 cm 探测器型号，面向更广泛部署——这一步决定 PCCT 是停留在旗舰卖点，还是成为默认探测器。西门子称 2021 年以来其 PCCT 已扫描逾 500 万患者。
+
+        重建角度：Alpha.Pure 规划搭载 Synion AI 工作流自动化，包括西门子的 CT 深度学习重建 Deep Resolve。随着 PCCT 向下普及，能谱重建不再是研究专长，而是出厂产品功能。
+
+        注意：这是 RSNA 2026 展示的规划中系统，尚未上市，参数在发布前可能变化。
   - id: "2026-12-01-neusoft-rsna-2026-portfolio"
     date: "2026-12-01"
     category: industry
@@ -104,9 +176,21 @@ news:
     en:
       title: "Neusoft showcases five-system photon-counting CT portfolio at RSNA 2026"
       summary: "Neusoft Medical presented five photon-counting CT systems spanning 8/6/4 cm detector coverage, built on the NeuViz P10, alongside the 1024-slice NeuViz 1024 and AI-powered NeuViz Prime Max+. The company also reported 29 accepted RSNA 2026 abstracts with partner hospitals. Some products remain subject to regulatory approval."
+      body: |-
+        A five-system photon-counting portfolio spanning 8/6/4 cm detector coverage is a statement of intent: Neusoft is building a PCCT family, not a single halo product. The NeuViz P10 anchors the line; the 1024-slice NeuViz 1024 and AI-powered NeuViz Prime Max+ round out the RSNA 2026 showcase.
+
+        The company also reported 29 abstracts accepted at RSNA 2026 with partner hospitals — a useful proxy for clinical collaboration depth, if not for image quality.
+
+        Some products remain subject to regulatory approval and are not for clinical use in the US; read the portfolio as roadmap plus early commercialization (the P10 has begun shipping domestically) rather than five orderable systems.
     zh:
       title: "东软医疗在 RSNA 2026 展出五款光子计数 CT 全矩阵产品"
       summary: "东软医疗在 RSNA 展出五款光子计数 CT，覆盖 8/6/4 cm 探测器配置，以 NeuViz P10 为基础，同台展出 1024 层 NeuViz 1024 与 AI 驱动的 NeuViz Prime Max+。公司称与合作医院共有 29 篇摘要被 RSNA 2026 录用。部分产品仍待监管批准。"
+      body: |-
+        五款光子计数 CT、覆盖 8/6/4 cm 探测器配置，是一个意图声明：东软在建 PCCT 家族，而非单款光环产品。NeuViz P10 为产品线锚点，1024 层 NeuViz 1024 与 AI 驱动的 NeuViz Prime Max+ 补齐 RSNA 2026 展台。
+
+        公司称与合作医院共有 29 篇摘要被 RSNA 2026 录用——这可作为临床合作深度的参考（而非图像质量的证据）。
+
+        部分产品仍待监管批准、未在美国临床使用；应把该矩阵理解为路线图加早期商业化（P10 已在国内开始发机），而非五款均可订购。
   - id: "2026-11-29-philips-novion"
     date: "2026-11-29"
     category: industry
@@ -115,6 +199,18 @@ news:
     en:
       title: "Philips announces Novion, a modular platform for spectral and photon-counting CT"
       summary: "Philips announced Novion at RSNA 2026, a next-generation modular platform designed to host both detector-based spectral CT and photon-counting CT configurations, with a new high-speed gantry, wide coverage for single-beat spectral cardiac imaging, AI workflows and in-room upgrades. Philips states it is a work in progress, not a final product and not for sale."
+      body: |-
+        Philips has been the spectral-CT incumbent (detector-based dual-layer) while Siemens pushed photon counting. Novion is Philips' answer: a modular platform designed to host both detector-based spectral and photon-counting configurations, so a hospital can start spectral and upgrade in-room to PCCT.
+
+        The platform promises a new high-speed gantry and wide coverage for single-beat spectral cardiac imaging, plus AI workflows. For reconstruction, a dual-mode platform means algorithms must handle both spectral data models on one gantry — an interesting normalization problem.
+
+        Philips is explicit that Novion is a work in progress, not a final product and not for sale; treat timelines and specifications as directional.
     zh:
       title: "飞利浦发布 Novion：兼顾能谱与光子计数 CT 的模块化平台"
       summary: "飞利浦在 RSNA 2026 发布 Novion——下一代模块化平台，设计上可承载探测器能谱 CT 与光子计数 CT 两种配置，含新高速机架、支持单心跳能谱心脏成像的宽覆盖、AI 工作流与机房内升级。飞利浦声明其为研发中项目，非最终产品、未上市销售。"
+      body: |-
+        飞利浦一直是能谱 CT 的在位者（双层探测器），西门子则主推光子计数。Novion 是飞利浦的回应：模块化平台，设计上可承载探测器能谱与光子计数两种配置，医院可先上能谱、再在机房内升级 PCCT。
+
+        该平台宣称新高速机架、支持单心跳能谱心脏成像的宽覆盖，以及 AI 工作流。对重建而言，双模式平台意味着算法要在同一机架上处理两种能谱数据模型——一个有意思的归一化问题。
+
+        飞利浦明确声明 Novion 为研发中项目，非最终产品、未上市销售；时间表与参数应视为方向性信息。

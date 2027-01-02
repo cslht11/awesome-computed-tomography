@@ -1308,16 +1308,21 @@ def render_news_items(items, code, ov):
         paras = "".join("<p>%s</p>" % md_inline(p.strip())
                         for p in body.split("\n\n") if p.strip())
         out.append(
-            '<article class="news-item" id="%s">'
+            '<article class="news-item" id="%s" data-cat="%s">'
             '<p class="news-meta"><time datetime="%s">%s</time> '
             '<span class="news-cat news-cat-%s">%s</span></p>'
-            '<h2>%s</h2><p>%s</p>%s'
-            '<p class="news-source">%s <a href="%s" target="_blank" '
-            'rel="noopener">%s</a></p></article>'
-            % (esc(it["id"]), esc(str(it["date"])), esc(str(it["date"])),
+            '<h2><a href="%s" target="_blank" rel="noopener">%s</a></h2>'
+            '<p class="news-summary">%s</p>%s'
+            '<p class="news-source"><a class="news-read" href="%s" '
+            'target="_blank" rel="noopener">%s</a> '
+            '<span>%s %s</span></p></article>'
+            % (esc(it["id"]), esc(it["category"]),
+               esc(str(it["date"])), esc(str(it["date"])),
                esc(it["category"]), esc(news_cat_label(ov, it["category"])),
-               esc(loc["title"]), md_inline(loc["summary"].strip()), paras,
-               esc(ov.ui("newsSource", "Source:")), esc(it["source"]),
+               esc(it["source"]), esc(loc["title"]),
+               md_inline(loc["summary"].strip()), paras,
+               esc(it["source"]), esc(ov.ui("newsRead", "Read the source")),
+               esc(ov.ui("newsSource", "Source:")),
                esc(it.get("source_name") or it["source"])))
     return "\n".join(out)
 
@@ -1325,14 +1330,36 @@ def render_news_items(items, code, ov):
 def render_news_body(items, code, ov, strings):
     home_label = strings.get("home", "Home")
     title = ov.ui("pageNewsTitle", "News")
+    counts = {}
+    for it in items:
+        counts[it["category"]] = counts.get(it["category"], 0) + 1
+    filters = ['<button type="button" class="news-filter is-on" '
+               'data-filter="all">%s (%d)</button>'
+               % (esc(ov.ui("newsFilterAll", "All")), len(items))]
+    for cat in NEWS_CATS:
+        if counts.get(cat):
+            filters.append(
+                '<button type="button" class="news-filter" data-filter="%s">'
+                '%s (%d)</button>'
+                % (cat, esc(news_cat_label(ov, cat)), counts[cat]))
+    script = (
+        "<script>(function(){var bs=document.querySelectorAll("
+        "'.news-filter');bs.forEach(function(b){b.addEventListener("
+        "'click',function(){bs.forEach(function(x){x.classList.remove("
+        "'is-on')});b.classList.add('is-on');var f=b.dataset.filter;"
+        "document.querySelectorAll('.news-item').forEach(function(it){"
+        "it.style.display=(f==='all'||it.dataset.cat===f)?'':'none'})"
+        "})})})();</script>")
     return ('<nav class="crumbs" aria-label="breadcrumb"><p class="kicker">'
             '<a href="{{ROOT}}">%s</a> / %s</p></nav>'
             '<h1>%s</h1><p class="lede">%s</p>'
-            '<p><a href="feed.xml">%s</a></p>'
-            '<div class="news-list">%s</div>'
+            '<div class="news-filters" role="group">%s'
+            '<a class="news-rss" href="feed.xml">%s</a></div>'
+            '<div class="news-list">%s</div>%s'
             % (esc(home_label), esc(title), esc(title),
-               esc(ov.ui("newsLede")), esc(ov.ui("newsRss", "RSS feed")),
-               render_news_items(items, code, ov)))
+               esc(ov.ui("newsLede")), "".join(filters),
+               esc(ov.ui("newsRss", "RSS feed")),
+               render_news_items(items, code, ov), script))
 
 
 def render_news_latest(items, code, ov, limit=3):

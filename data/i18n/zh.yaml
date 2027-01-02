@@ -185,6 +185,8 @@ ui:
   newsLatest: "最新动态"
   newsAll: "全部动态 →"
   newsRss: "RSS 订阅"
+  newsRead: "阅读原文 ↗"
+  newsFilterAll: "全部"
   pageChangelogDesc: "Awesome Computed Tomography 的全部改动，按日期从新到旧排列：新增的论文与数据集、更正的条目记录，以及网站本身的变化。"
   pageGraphTitle: "知识图谱"
   pageGraphDesc: "本 CT 重建目录中一切条目的连接方式，按分类拆成小图：团队骨架、数据集关系，以及每个主题一张图。"
